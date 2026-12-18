@@ -29,7 +29,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <h1>Data Mining and Warehousing — বাংলা নোট (Part 1)</h1>
 <p>Dec 17, 2026 · @Abduz Zami · CSE 6310, RUET</p>
 <h2>কীভাবে পড়বে</h2>
-<p>নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। যে স্লাইডগুলোতে শুধু ছবি ছিল (১৮–১৯, ৩৬–৩৭, ৬১, ৬৮–৬৯, ৭৮, ১০৪–১০৬, ১০৮, ১১৫), সেগুলো কোর্সের বই (Han, Kamber ও Pei) অনুযায়ী ব্যাখ্যা করা হয়েছে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য।</p>
+<p>নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য।</p>
 <h2>অধ্যায় ১: ডেটা মাইনিং পরিচিতি (স্লাইড ১–১৬)</h2>
 <p>Data Mining মানে বিশাল ডেটা থেকে এমন প্যাটার্ন বের করা যা আগে কেউ জানত না এবং যা কাজে লাগানো যায়। শুধু ডেটা খুঁজে বের করা (retrieval) Data Mining নয়।</p>
 <h3>১.১ কোর্সের উপকরণ (স্লাইড ১–২)</h3>
@@ -352,7 +352,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tbody>
 </table>
 <p>কিছু পদ্ধতি দুই কাজেই লাগে (যেমন clustering করে পরে সেই গ্রুপ দিয়ে অনুমান)। নিয়ম: প্রশ্ন দেখে কাজ বেছে নাও, অ্যালগরিদম দেখে নয়।</p>
-<p>স্লাইড ২৩-এর ছবিতে একটি ডেটা টেবিলের চারপাশে চারটি কাজ দেখানো হয়েছে: Predictive Modeling, Clustering, Association Rules (Milk উদাহরণ), Anomaly Detection। অর্থাৎ একই ডেটা থেকে চার রকম প্রশ্নের উত্তর বের করা যায়।</p>
+<p>একই ডেটা টেবিল থেকে চার রকম প্রশ্নের উত্তর বের করা যায়: Predictive Modeling (নতুন রেকর্ডের মান অনুমান), Clustering (অনুরূপ রেকর্ডের গ্রুপ), Association Rules (যেমন Milk কিনলে আর কী কেনে), আর Anomaly Detection (বাকিদের থেকে আলাদা অস্বাভাবিক রেকর্ড)।</p>
 <h3>৩.২ অনুশীলনের উত্তর: কোন কাজ? (স্লাইড ২২)</h3>
 <p>বিশ্ববিদ্যালয়ের কাছে গ্রেড, কোর্স এনরোলমেন্ট, উপস্থিতি ও কোর্স ফিডব্যাক আছে।</p>
 <ol>
@@ -1074,7 +1074,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </table>
 <p>স্লাইড ৫৮-এর উদাহরণটি খেয়াল করো: "ডিসেম্বর মাসে ঢাকায় সকাল ৯টা–বিকাল ৫টার মধ্যে ফোন কলে গড় খরচ কত?" এটি একটি লেনদেন নয়, বরং লক্ষ লক্ষ কল-এর উপর সময়, স্থান ও মাস ধরে গড়। এমন <strong>multidimensional query</strong>-এর জন্য আলাদা ডেটা সাজানো, access method ও implementation লাগে, যা OLTP দিতে পারে না। এখানেই warehouse ও OLAP-এর দরকার।</p>
 <h3>১০.২ OLTP বনাম Data Warehouse (স্লাইড ৬১, ৭৮)</h3>
-<p>এই দুটি স্লাইডে ছবি আকারে একটি তুলনা টেবিল আছে (Han–Kamber বই অনুযায়ী):</p>
+<p>Operational database (OLTP) আর Data Warehouse (OLAP)-এর পূর্ণ তুলনা:</p>
 <table>
 <thead>
 <tr>
@@ -1210,7 +1210,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <p><em>ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales (৩D ডেটা কিউব · Product × Time × Region, measure = Sales (সংখ্যাগুলো উদাহরণ))</em></p>
 <p>সামনের মুখ (front face) হলো Dhaka-র ডেটা; পেছনের দিকে স্তরগুলো Chattogram ও Khulna। তাই একটি সংখ্যা পড়তে তিনটি প্রশ্নের উত্তর লাগে: কোন পণ্য, কোন সময়, কোন অঞ্চল।</p>
 <h3>১১.২ Data Cube Aggregation ও Cuboid (স্লাইড ৬৮–৬৯)</h3>
-<p>এই দুটি স্লাইডে ছবি আছে: একই কিউবকে ভিন্ন স্তরে যোগ (aggregate) করলে ছোট ছোট কিউব বা <strong>cuboid</strong> পাওয়া যায়। nটি dimension থাকলে মোট cuboid = 2ⁿ। তিন dimension-এ 2³ = 8টি:</p>
+<p>একই কিউবকে ভিন্ন স্তরে যোগ (aggregate) করলে ছোট ছোট কিউব বা <strong>cuboid</strong> পাওয়া যায়। nটি dimension থাকলে মোট cuboid = 2ⁿ। তিন dimension-এ 2³ = 8টি:</p>
 <table>
 <thead>
 <tr>
@@ -1242,6 +1242,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tr>
 </tbody>
 </table>
+<p><img alt="৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ" src="images/09-cuboid-lattice.png" /></p>
+<p><em>৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ (aggregate) (Cuboid lattice · ৩ dimension, ৮টি cuboid)</em></p>
+<p>প্রতিটি রেখা একটি roll-up: নিচের cuboid থেকে একটি dimension বাদ দিয়ে যোগ করলে উপরের cuboid পাওয়া যায়। যেমন (product, time, region) থেকে region বাদ দিলে (product, time), আর সব বাদ দিলে শুধু একটি মোট সংখ্যা, all।</p>
 <p>উদাহরণ: ছবির Dhaka স্তরে Phone-এর চার quarter যোগ করলে 300 + 280 + 350 + 410 = 1340, এটি (product, region) cuboid-এর একটি cell।</p>
 <h3>১১.৩ OLAP Operations (স্লাইড ৭০, ৭২)</h3>
 <table>
@@ -1459,7 +1462,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <p>ব্যবহারকারী চাইলে প্যাটার্নের একটি ছাঁচ (template) দিতে পারে, একে বলে <strong>metapattern</strong> (metarule বা metaquery)। উদাহরণ: “P(X, Y) ∧ Q(X, W) ⇒ buys(X, laptop)” দিলে সিস্টেম খুঁজবে এমন দুটি শর্ত যার পরে laptop কেনা হয়, যেমন age(X, 20..29) ∧ income(X, 40K..49K) ⇒ buys(X, laptop)।</p>
 <h3>১২.৪ Background Knowledge ও Concept Hierarchy (স্লাইড ৯০–৯১)</h3>
 <p>Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো <strong>concept hierarchy</strong>: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।</p>
-<p><img alt="শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ" src="images/09-concept-hierarchy.png" /></p>
+<p><img alt="শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ" src="images/10-concept-hierarchy.png" /></p>
 <p><em>শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)</em></p>
 <p>দোকান ক্রেতার শহর (Level 3) লিখে রাখে, কিন্তু বিশ্লেষণে সেটিকে রাজ্য (Level 2) বা দেশ (Level 1) পর্যন্ত সাধারণ করা যায়। বাংলাদেশের উদাহরণ: উপজেলা → জেলা → বিভাগ → দেশ।</p>
 <h3>১২.৫ Concept Hierarchy-এর চার ধরন (স্লাইড ৯২–৯৬)</h3>
@@ -1545,7 +1548,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </ul>
 <p>গুরুত্ব তিনটি কারণে: mining কাজগুলোকে একই নিয়মে লেখা যায়; task-relevant ডেটা (attribute ও শর্ত) নির্দিষ্ট করা যায়; অনাকর্ষণীয় ফল ছাঁকা যায়।</p>
 <h3>১৩.২ DMQL-এর উপাদান (স্লাইড ১০৪)</h3>
-<p>এই স্লাইডে ছবি আছে। মূল কথা: DMQL-এর প্রতিটি অংশ একটি primitive-কে প্রকাশ করে (Han–Kamber অনুযায়ী):</p>
+<p>DMQL-এর প্রতিটি অংশ একটি primitive-কে প্রকাশ করে (Han–Kamber অনুযায়ী):</p>
 <table>
 <thead>
 <tr>
@@ -1583,7 +1586,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tbody>
 </table>
 <h3>১৩.৩ DMQL-এর Syntax: উদাহরণ (স্লাইড ১০৫–১০৬)</h3>
-<p>এই স্লাইডগুলোতেও কোড ছবি আকারে আছে। নিচের কোডগুলো স্লাইডের চারটি কাজের জন্য DMQL-ধরনের লেখা; লাইনগুলোর গঠন বোঝাই আসল কথা।</p>
+<p>নিচে স্লাইডের চারটি কাজের DMQL query। প্রতিটি লাইন কোন primitive প্রকাশ করছে, সেটি বোঝাই আসল কথা।</p>
 <p><strong>১. Association: “Bread কেনে যারা, Butter-ও কেনে”</strong></p>
 <pre><code class="language-sql">use database Supermarket_db
 mine associations as bread_butter_rules
@@ -1702,7 +1705,7 @@ where amount &gt; 50000
 </table>
 <p>উপমা: loose coupling = বাজার থেকে জিনিস কিনে বাড়িতে এনে রান্না; tight coupling = বাজারের ভেতরেই রান্নাঘর। কোনটি বেছে নেবে তা নির্ভর করে workload, ডেটা কোথায় আছে (data locality), ডেটার আকার (scale) ও নিয়ন্ত্রণ (governance)-এর ওপর।</p>
 <h3>১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)</h3>
-<p><img alt="ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়" src="images/10-dm-system-architecture.png" /></p>
+<p><img alt="ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়" src="images/11-dm-system-architecture.png" /></p>
 <p><em>ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)</em></p>
 <table>
 <thead>
@@ -1745,7 +1748,7 @@ where amount &gt; 50000
 </tr>
 </tbody>
 </table>
-<p>ছবির ডানের <strong>Knowledge Base</strong> (স্লাইড ১১৫-এর চিত্র, Han–Kamber অনুযায়ী) হলো background knowledge-এর ভাণ্ডার: concept hierarchy, ব্যবহারকারীর ধারণা, interestingness threshold। এটি engine, evaluation ও server-কে দিক দেখায়।</p>
+<p>ছবির ডানের <strong>Knowledge Base</strong> হলো background knowledge-এর ভাণ্ডার: concept hierarchy, ব্যবহারকারীর ধারণা, interestingness threshold। এটি engine, evaluation ও server-কে দিক দেখায়।</p>
 <p>কীভাবে একটি query চলে: ব্যবহারকারী GUI-তে "কোন পণ্য একসাথে বিক্রি হয়?" জিজ্ঞেস করে → server পরিষ্কার করা transaction ডেটা দেয় → engine Apriori চালায় → evaluation support/confidence দিয়ে দুর্বল rule বাদ দেয় → GUI বাকি rule টেবিলে দেখায়।</p>
 <h3>১৪.৩ Data Mining System-এর ধরন (স্লাইড ১১৬)</h3>
 <table>

@@ -4,7 +4,7 @@ Dec 17, 2026 · @Abduz Zami · CSE 6310, RUET
 
 ## কীভাবে পড়বে
 
-নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। যে স্লাইডগুলোতে শুধু ছবি ছিল (১৮–১৯, ৩৬–৩৭, ৬১, ৬৮–৬৯, ৭৮, ১০৪–১০৬, ১০৮, ১১৫), সেগুলো কোর্সের বই (Han, Kamber ও Pei) অনুযায়ী ব্যাখ্যা করা হয়েছে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য।
+নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য।
 
 ## অধ্যায় ১: ডেটা মাইনিং পরিচিতি (স্লাইড ১–১৬)
 
@@ -194,7 +194,7 @@ Data Mining-এর কাজ দুই ভাগে: Predictive (অজানা
 
 কিছু পদ্ধতি দুই কাজেই লাগে (যেমন clustering করে পরে সেই গ্রুপ দিয়ে অনুমান)। নিয়ম: প্রশ্ন দেখে কাজ বেছে নাও, অ্যালগরিদম দেখে নয়।
 
-স্লাইড ২৩-এর ছবিতে একটি ডেটা টেবিলের চারপাশে চারটি কাজ দেখানো হয়েছে: Predictive Modeling, Clustering, Association Rules (Milk উদাহরণ), Anomaly Detection। অর্থাৎ একই ডেটা থেকে চার রকম প্রশ্নের উত্তর বের করা যায়।
+একই ডেটা টেবিল থেকে চার রকম প্রশ্নের উত্তর বের করা যায়: Predictive Modeling (নতুন রেকর্ডের মান অনুমান), Clustering (অনুরূপ রেকর্ডের গ্রুপ), Association Rules (যেমন Milk কিনলে আর কী কেনে), আর Anomaly Detection (বাকিদের থেকে আলাদা অস্বাভাবিক রেকর্ড)।
 
 ### ৩.২ অনুশীলনের উত্তর: কোন কাজ? (স্লাইড ২২)
 
@@ -623,7 +623,7 @@ OLTP এমন এক ধরনের database system যা real time-এ ল�
 
 ### ১০.২ OLTP বনাম Data Warehouse (স্লাইড ৬১, ৭৮)
 
-এই দুটি স্লাইডে ছবি আকারে একটি তুলনা টেবিল আছে (Han–Kamber বই অনুযায়ী):
+Operational database (OLTP) আর Data Warehouse (OLAP)-এর পূর্ণ তুলনা:
 
 | বিষয় | OLTP (operational DB) | Data Warehouse / OLAP |
 | --- | --- | --- |
@@ -690,7 +690,7 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 
 ### ১১.২ Data Cube Aggregation ও Cuboid (স্লাইড ৬৮–৬৯)
 
-এই দুটি স্লাইডে ছবি আছে: একই কিউবকে ভিন্ন স্তরে যোগ (aggregate) করলে ছোট ছোট কিউব বা **cuboid** পাওয়া যায়। nটি dimension থাকলে মোট cuboid = 2ⁿ। তিন dimension-এ 2³ = 8টি:
+একই কিউবকে ভিন্ন স্তরে যোগ (aggregate) করলে ছোট ছোট কিউব বা **cuboid** পাওয়া যায়। nটি dimension থাকলে মোট cuboid = 2ⁿ। তিন dimension-এ 2³ = 8টি:
 
 | স্তর | Cuboid | অর্থ |
 | --- | --- | --- |
@@ -698,6 +698,12 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 | 1-D | (product), (time), (region) | প্রতি পণ্যের মোট, প্রতি quarter-এর মোট, প্রতি অঞ্চলের মোট |
 | 2-D | (product, time), (product, region), (time, region) | দুটি dimension ধরে টেবিল |
 | 3-D (base) | (product, time, region) | সবচেয়ে বিস্তারিত, উপরের ছবির কিউব |
+
+![৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ](images/09-cuboid-lattice.png)
+
+*৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ (aggregate) (Cuboid lattice · ৩ dimension, ৮টি cuboid)*
+
+প্রতিটি রেখা একটি roll-up: নিচের cuboid থেকে একটি dimension বাদ দিয়ে যোগ করলে উপরের cuboid পাওয়া যায়। যেমন (product, time, region) থেকে region বাদ দিলে (product, time), আর সব বাদ দিলে শুধু একটি মোট সংখ্যা, all।
 
 উদাহরণ: ছবির Dhaka স্তরে Phone-এর চার quarter যোগ করলে 300 + 280 + 350 + 410 = 1340, এটি (product, region) cuboid-এর একটি cell।
 
@@ -827,7 +833,7 @@ Primitive ইনপুট, সীমাবদ্ধতা (constraint) ও প�
 
 Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো **concept hierarchy**: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।
 
-![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/09-concept-hierarchy.png)
+![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/10-concept-hierarchy.png)
 
 *শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)*
 
@@ -886,7 +892,7 @@ DMQL হলো SQL-এর মতো একটি ভাষা, যা দিয�
 
 ### ১৩.২ DMQL-এর উপাদান (স্লাইড ১০৪)
 
-এই স্লাইডে ছবি আছে। মূল কথা: DMQL-এর প্রতিটি অংশ একটি primitive-কে প্রকাশ করে (Han–Kamber অনুযায়ী):
+DMQL-এর প্রতিটি অংশ একটি primitive-কে প্রকাশ করে (Han–Kamber অনুযায়ী):
 
 | Primitive | DMQL clause | অর্থ |
 | --- | --- | --- |
@@ -898,7 +904,7 @@ DMQL হলো SQL-এর মতো একটি ভাষা, যা দিয�
 
 ### ১৩.৩ DMQL-এর Syntax: উদাহরণ (স্লাইড ১০৫–১০৬)
 
-এই স্লাইডগুলোতেও কোড ছবি আকারে আছে। নিচের কোডগুলো স্লাইডের চারটি কাজের জন্য DMQL-ধরনের লেখা; লাইনগুলোর গঠন বোঝাই আসল কথা।
+নিচে স্লাইডের চারটি কাজের DMQL query। প্রতিটি লাইন কোন primitive প্রকাশ করছে, সেটি বোঝাই আসল কথা।
 
 **১. Association: “Bread কেনে যারা, Butter-ও কেনে”**
 
@@ -983,7 +989,7 @@ where amount > 50000
 
 ### ১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)
 
-![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/10-dm-system-architecture.png)
+![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/11-dm-system-architecture.png)
 
 *ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)*
 
@@ -996,7 +1002,7 @@ where amount > 50000
 | Pattern Evaluation | Interestingness measure দিয়ে প্যাটার্ন ছাঁকা ও র‍্যাঙ্ক করা | Association-এ support ও confidence; classification-এ information gain; clustering-এ silhouette score |
 | GUI | ব্যবহারকারীর সাথে যোগাযোগ, ফল দেখানো | Bar/line/pie/scatter চার্ট, decision tree ও cluster ছবি, custom query builder |
 
-ছবির ডানের **Knowledge Base** (স্লাইড ১১৫-এর চিত্র, Han–Kamber অনুযায়ী) হলো background knowledge-এর ভাণ্ডার: concept hierarchy, ব্যবহারকারীর ধারণা, interestingness threshold। এটি engine, evaluation ও server-কে দিক দেখায়।
+ছবির ডানের **Knowledge Base** হলো background knowledge-এর ভাণ্ডার: concept hierarchy, ব্যবহারকারীর ধারণা, interestingness threshold। এটি engine, evaluation ও server-কে দিক দেখায়।
 
 কীভাবে একটি query চলে: ব্যবহারকারী GUI-তে "কোন পণ্য একসাথে বিক্রি হয়?" জিজ্ঞেস করে → server পরিষ্কার করা transaction ডেটা দেয় → engine Apriori চালায় → evaluation support/confidence দিয়ে দুর্বল rule বাদ দেয় → GUI বাকি rule টেবিলে দেখায়।
 
