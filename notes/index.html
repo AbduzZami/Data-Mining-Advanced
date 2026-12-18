@@ -29,7 +29,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <h1>Data Mining and Warehousing — বাংলা নোট (Part 1)</h1>
 <p>Dec 17, 2026 · @Abduz Zami · CSE 6310, RUET</p>
 <h2>কীভাবে পড়বে</h2>
-<p>নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য।</p>
+<p>নোটটি স্লাইড ১ থেকে ১১৭ পর্যন্ত ক্রমানুসারে সাজানো; প্রতিটি অধ্যায়ের শিরোনামে স্লাইড নম্বর আছে। Technical শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ পরীক্ষায় এভাবেই লিখতে হবে। প্রতিটি অধ্যায়ের শেষে "মনে রাখো" অংশটি দ্রুত রিভিশনের জন্য। প্রতিটি অধ্যায়ের "সাধারণ প্রশ্নের উত্তর" অংশে পড়তে গিয়ে সাধারণত যে প্রশ্নগুলো মনে আসে তার উত্তর আছে, আর একদম শেষে শব্দকোষে প্রতিটি technical শব্দের অর্থ দেওয়া আছে।</p>
 <h2>অধ্যায় ১: ডেটা মাইনিং পরিচিতি (স্লাইড ১–১৬)</h2>
 <p>Data Mining মানে বিশাল ডেটা থেকে এমন প্যাটার্ন বের করা যা আগে কেউ জানত না এবং যা কাজে লাগানো যায়। শুধু ডেটা খুঁজে বের করা (retrieval) Data Mining নয়।</p>
 <h3>১.১ কোর্সের উপকরণ (স্লাইড ১–২)</h3>
@@ -230,6 +230,23 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>Discrimination:</strong> দুটি শ্রেণীর তুলনা। যেমন নিয়মিত ক্রেতা বনাম একবার কিনে চলে যাওয়া ক্রেতার পার্থক্য।</li>
 <li><strong>Descriptive vs Predictive:</strong> Descriptive বর্তমান ডেটার বৈশিষ্ট্য বর্ণনা করে; Predictive ভবিষ্যৎ বা অজানা মান অনুমান করে (অধ্যায় ৩)।</li>
 </ul>
+<h3>১.১০ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Data Mining আর Machine Learning কি একই জিনিস?</strong></p>
+<p>না। Machine Learning হলো ডেটা থেকে শেখার অ্যালগরিদম, যেমন decision tree বা neural network। Data Mining হলো বড় ডেটা থেকে জ্ঞান বের করার পুরো কাজ; সেখানে ML অ্যালগরিদম একটি হাতিয়ার, সাথে লাগে database (বিপুল ডেটা দ্রুত আনা) আর statistics (ফল সত্যি কি না যাচাই)।</p>
+<p><strong>প্রশ্ন: Statistics থেকে Data Mining আলাদা কোথায়?</strong></p>
+<p>Statistics সাধারণত আগে থেকে ঠিক করা একটি অনুমান (hypothesis) পরীক্ষা করে, যেমন "নতুন সার দিলে ফলন বাড়ে কি না", তুলনামূলক ছোট নমুনায়। Data Mining আগে থেকে কোনো অনুমান ছাড়াই বিশাল ডেটায় অজানা প্যাটার্ন খোঁজে, তারপর statistics দিয়ে সেটা যাচাই করে।</p>
+<p><strong>প্রশ্ন: "অক্টোবরে কয়টি অর্ডার" গোনা কেন mining নয়? এটাও তো ডেটা থেকে তথ্য বের করা।</strong></p>
+<p>কারণ প্রশ্নটা আগে থেকেই জানা, আর উত্তর শুধু একটি গণনা; ডেটায় লুকানো কোনো নতুন সম্পর্ক বেরোয় না। Mining-এ প্রশ্ন হয় খোলা, যেমন "কোন ধরনের ক্রেতা আছে?", আর উত্তরটা আগে কেউ জানত না।</p>
+<p><strong>প্রশ্ন: সংজ্ঞায় “semi-automatically” কেন, পুরো automatic নয় কেন?</strong></p>
+<p>কোন ডেটা নেওয়া হবে, কী প্রশ্ন করা হবে, কোন ফল গ্রহণযোগ্য, এগুলো মানুষ ঠিক করে। হাজার হাজার রেকর্ড ঘেঁটে হিসাবটা কম্পিউটার করে। তাই কাজটা অর্ধেক মানুষের, অর্ধেক যন্ত্রের।</p>
+<p><strong>প্রশ্ন: চারটি গুণের একটি না থাকলে কী হয়? উদাহরণ দাও।</strong></p>
+<p>"যাদের নাম A দিয়ে শুরু তারা মঙ্গলবারে বেশি কেনে" নিয়মটি novel হতে পারে, কিন্তু useful নয় (এর ভিত্তিতে কিছু করার নেই), আর সম্ভবত valid-ও নয় (একবারের কাকতাল)। আবার একটি জটিল neural network-এর ভেতরের লক্ষ লক্ষ সংখ্যা valid হলেও understandable নয়। চারটি গুণ একসাথে থাকলেই প্যাটার্নকে "জ্ঞান" বলা যায়।</p>
+<p><strong>প্রশ্ন: High dimensional মানে কী, আর এটা সমস্যা কেন?</strong></p>
+<p>Dimension মানে প্রতিটি রেকর্ডে কলাম বা attribute-এর সংখ্যা। ১০০০টি জিনের মান থাকলে ডেটা ১০০০-dimensional। Dimension খুব বেশি হলে প্রায় সব বিন্দু একে অপরের থেকে প্রায় সমান দূরে মনে হয়, তাই দূরত্বের ওপর নির্ভরশীল পদ্ধতি (যেমন clustering) দুর্বল হয়ে যায়। একে বলে <strong>curse of dimensionality</strong>।</p>
+<p><strong>প্রশ্ন: AlphaFold-এর উদাহরণ এখানে কেন?</strong></p>
+<p>AlphaFold একটি AI মডেল, যা প্রোটিনের অ্যামিনো অ্যাসিডের ক্রম দেখে তার ত্রিমাত্রিক গঠন অনুমান করে। এটি আগে জানা হাজার হাজার প্রোটিন গঠনের ডেটা থেকে শিখেছে। তাই এটি "বিপুল ডেটা থেকে নতুন জ্ঞান" ধারণার একটি বাস্তব প্রমাণ।</p>
+<p><strong>প্রশ্ন: Characterization আর classification কি একই?</strong></p>
+<p>না। Characterization একটি শ্রেণির বৈশিষ্ট্য বর্ণনা করে ("নিয়মিত ক্রেতারা কেমন?"), কোনো অনুমান করে না। Classification নতুন একজন ক্রেতা নিয়মিত হবেন কি না, তা অনুমান করে।</p>
 <p><strong>মনে রাখো:</strong> Data Mining = অজানা, valid, novel, useful, understandable প্যাটার্ন আবিষ্কার; retrieval নয়।</p>
 <h2>অধ্যায় ২: KDD প্রক্রিয়া (স্লাইড ১৭–২০)</h2>
 <p>KDD (Knowledge Discovery in Databases) হলো প্রশ্ন থেকে প্রমাণ পর্যন্ত পুরো যাত্রা; Data Mining তার কেন্দ্রীয় একটি ধাপ মাত্র।</p>
@@ -304,6 +321,49 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>সিদ্ধান্ত:</strong> উপযুক্ত ডেটায় (যেমন অন্য সেমিস্টারের ডেটায়) প্যাটার্ন যাচাই করা এবং সীমাবদ্ধতা জানানো।</li>
 </ol>
 <p>সীমাবদ্ধতার উদাহরণ: "যারা টিউটোরিয়ালে যায় তারা বেশি পাস করে" মানে এই নয় যে টিউটোরিয়ালই পাসের কারণ। হয়তো পরিশ্রমী ছাত্ররাই টিউটোরিয়ালে যায়। <strong>Association মানে causation নয়।</strong></p>
+<h3>২.৪ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: পরীক্ষায় Fayyad-এর ৫ ধাপ লিখব, না Han-এর ৭ ধাপ?</strong></p>
+<p>প্রশ্নে যেটা চাওয়া হয়েছে সেটা। না বললে Han-এর ৭ ধাপ লেখো এবং দেখাও কোনটা কোনটার সাথে মেলে:</p>
+<table>
+<thead>
+<tr>
+<th>Fayyad (৫ ধাপ)</th>
+<th>Han–Kamber (৭ ধাপ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>Data selection</td>
+</tr>
+<tr>
+<td>Preprocessing</td>
+<td>Data cleaning + Data integration</td>
+</tr>
+<tr>
+<td>Transformation</td>
+<td>Data transformation</td>
+</tr>
+<tr>
+<td>Data Mining</td>
+<td>Data mining</td>
+</tr>
+<tr>
+<td>Interpretation / Evaluation</td>
+<td>Pattern evaluation + Knowledge presentation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>প্রশ্ন: Data integration বলতে ঠিক কী করা হয়?</strong></p>
+<p>একাধিক উৎসের ডেটা একটি টেবিলে মেলানো। যেমন ভর্তি অফিসের ছাত্র তালিকা আর পরীক্ষা নিয়ন্ত্রকের ফলাফল student ID দিয়ে জোড়া লাগানো। সমস্যা আসে যখন এক উৎসে “Student_ID”, অন্যটিতে “Roll” লেখা থাকে, বা একই ছাত্রের নাম দুই জায়গায় দুই বানানে।</p>
+<p><strong>প্রশ্ন: ফাঁকা ঘর (missing value) থাকলে কী করব?</strong></p>
+<p>তিনটি সাধারণ উপায়: ফাঁকা থাকা সারি বাদ দেওয়া (ফাঁকা কম হলে), গড় বা সবচেয়ে বেশি আসা মান বসানো, অথবা "অজানা" নামে আলাদা মান রাখা। কেন ফাঁকা সেটা আগে ভাবতে হয়: যদি শুধু দুর্বল ছাত্রদের উপস্থিতি লেখা না থাকে, তাহলে তাদের বাদ দিলে ফল পক্ষপাতদুষ্ট হবে।</p>
+<p><strong>প্রশ্ন: “Iterative” প্রক্রিয়ার একটা বাস্তব উদাহরণ দাও।</strong></p>
+<p>Mining করে দেখা গেল সব ফেল করা ছাত্রের উপস্থিতি ০%। যাচাই করে বোঝা গেল ওই সেকশনের উপস্থিতি ডেটাবেসে তোলাই হয়নি। তখন preprocessing ধাপে ফিরে সেই ডেটা ঠিক করে আবার mining করতে হয়।</p>
+<p><strong>প্রশ্ন: Consent দেখার দরকার কেন?</strong></p>
+<p>ছাত্রের গ্রেড, উপস্থিতি ব্যক্তিগত তথ্য। অনুমতি ছাড়া বিশ্লেষণ করা অনৈতিক এবং অনেক দেশে আইনবিরুদ্ধ। তাই কোন উদ্দেশ্যে ডেটা সংগ্রহ হয়েছিল আর বিশ্লেষণ সেই উদ্দেশ্যের মধ্যে পড়ে কি না, তা দেখতে হয়।</p>
+<p><strong>প্রশ্ন: Association আর causation-এর পার্থক্য কীভাবে প্রমাণ করব?</strong></p>
+<p>Association বলে দুটি জিনিস একসাথে ঘটে; causation বলে একটি অন্যটি ঘটায়। কারণ প্রমাণ করতে নিয়ন্ত্রিত পরীক্ষা লাগে, যেমন এলোমেলোভাবে বাছাই করা অর্ধেক ছাত্রকে টিউটোরিয়াল দেওয়া আর বাকি অর্ধেককে না দেওয়া, তারপর তুলনা। শুধু পুরনো ডেটা দেখে কারণ বলা যায় না।</p>
 <p><strong>মনে রাখো:</strong> KDD = Selection → Preprocessing → Transformation → Data Mining → Interpretation/Evaluation, এবং এটি একবারে শেষ হয় না, বারবার ঘোরে।</p>
 <h2>অধ্যায় ৩: Predictive বনাম Descriptive, Regression (স্লাইড ২১–২৫)</h2>
 <p>Data Mining-এর কাজ দুই ভাগে: Predictive (অজানা মান অনুমান করা) ও Descriptive (ডেটার ভেতরের গঠন বর্ণনা করা)।</p>
@@ -378,6 +438,21 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>Normalization-এর প্যারামিটার কোথায় হিসাব হবে?</strong> শুধু training ডেটা থেকে (mean, std বা min, max)। পুরো ডেটা থেকে নিলে test-এর তথ্য training-এ ঢুকে যায়।</li>
 <li><strong>কোন baseline?</strong> <strong>Naive persistence forecast</strong>: "আগামীকালের মান = আজকের মান"। যদি baseline-এর গড় ভুল (MAE) ২.০°C আর মডেলের ১.৮°C হয়, তবে মডেল মাত্র ১০% ভালো। Baseline ছাড়া "ভুল ১.৮" শুনে বোঝা যায় না এটা ভালো না খারাপ।</li>
 </ol>
+<h3>৩.৫ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: একটি সমস্যা classification না regression, চিনব কীভাবে?</strong></p>
+<p>Output দেখো। উত্তর যদি কয়েকটি নির্দিষ্ট নামের একটি হয় (Pass/Fail, spam/not spam, A/B/C গ্রেড), তাহলে classification। উত্তর যদি যেকোনো সংখ্যা হতে পারে (দাম, তাপমাত্রা, নম্বর ৭৩.৫), তাহলে regression। "কাল বৃষ্টি হবে কি না" classification, "কাল কত মিলিমিটার বৃষ্টি হবে" regression।</p>
+<p><strong>প্রশ্ন: Forecasting কি আলাদা কিছু, নাকি regression?</strong></p>
+<p>Forecasting এক ধরনের regression, যেখানে ইনপুট হলো অতীতের মান (গতকাল, পরশুর বিক্রি) আর output ভবিষ্যতের মান। পার্থক্য হলো সময়ের ক্রম রক্ষা করতে হয়, তাই train/test ভাগও সময় অনুযায়ী হয়।</p>
+<p><strong>প্রশ্ন: Anomaly detection descriptive কেন, এটা তো fraud অনুমান করে?</strong></p>
+<p>সাধারণত anomaly detection-এ কোনো লেবেল থাকে না; অ্যালগরিদম শুধু খোঁজে কোন রেকর্ড বাকিদের থেকে অনেক আলাদা। তাই এটি descriptive। যদি আগের লেনদেনে “fraud” বা "ঠিক" লেবেল দেওয়া থাকে আর সেটা থেকে শেখা হয়, তখন সেটা classification হয়ে যায়।</p>
+<p><strong>প্রশ্ন: Normalization কী, আর কীভাবে করে?</strong></p>
+<p>ভিন্ন স্কেলের সংখ্যাকে একই পরিসরে আনা, যাতে বড় সংখ্যার attribute একাই ফল নিয়ন্ত্রণ না করে। সবচেয়ে সহজ পদ্ধতি min-max: নতুন মান = (x − min) / (max − min), যা সব মানকে ০ থেকে ১-এর মধ্যে আনে। যেমন বয়স ১৮–৬০ হলে ৩৯ বছর হবে (৩৯ − ১৮) / (৬০ − ১৮) = ০.৫।</p>
+<p><strong>প্রশ্ন: Normalization শুধু training ডেটা দিয়ে কেন?</strong></p>
+<p>Test ডেটা হলো "ভবিষ্যৎ", যা মডেল তৈরির সময় জানা থাকার কথা নয়। পুরো ডেটার min-max নিলে test-এর তথ্য training-এ ঢুকে যায়। Training-এর min ও max দিয়েই test ডেটাকে রূপান্তর করতে হয়।</p>
+<p><strong>প্রশ্ন: Data leakage কী?</strong></p>
+<p>মডেল এমন তথ্য দেখে ফেলা যা বাস্তবে অনুমানের সময় হাতে থাকবে না। ফলে পরীক্ষায় মডেল দারুণ দেখায়, কিন্তু বাস্তবে খারাপ করে। যেমন "ঋণ খেলাপি হবে কি না" অনুমানে "আদালতে মামলার সংখ্যা" কলাম রাখা, যা খেলাপি হওয়ার পরেই তৈরি হয়।</p>
+<p><strong>প্রশ্ন: Baseline কেন লাগে?</strong></p>
+<p>Baseline হলো সবচেয়ে সহজ একটি নিয়ম, যেমন "আগামীকালের মান = আজকের মান" (persistence forecast) বা "সবাইকে সবচেয়ে সাধারণ শ্রেণি বলা"। জটিল মডেল যদি baseline-এর চেয়ে ভালো না করে, তাহলে সেটা বানানোর কোনো মূল্য নেই।</p>
 <p><strong>মনে রাখো:</strong> সময়ভিত্তিক ডেটায় সময়ের ক্রম বজায় রাখো, শুধু training ডেটা দিয়ে normalize করো, আর সবসময় একটি baseline-এর সাথে তুলনা করো।</p>
 <h2>অধ্যায় ৪: Classification (স্লাইড ২৬–২৯)</h2>
 <p>Classification হলো আগে থেকে ঠিক করা ক্লাসগুলোর (যেমন Yes/No) মধ্যে নতুন রেকর্ড কোনটিতে পড়বে তা শেখার প্রক্রিয়া।</p>
@@ -517,6 +592,19 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <p><img alt="\text{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i| \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}" src="images/formula-02.png" width="437" height="69" /></p>
 <p>উদাহরণ: আসল মান 100 ও 200, অনুমান 110 ও 180। ভুল যথাক্রমে 10 ও 20। MAE = (10 + 20) / 2 = 15। RMSE = √((100 + 400) / 2) = √250 ≈ 15.8। RMSE বড় ভুলকে বেশি শাস্তি দেয়, কারণ ভুলকে বর্গ করা হয়। Precision, recall, F1 অধ্যায় ৭-এ উদাহরণসহ আছে।</p>
 <p>দুটোতেই দরকার বিশ্বাসযোগ্য validation design (সঠিক train/test ভাগ) ও একটি baseline।</p>
+<h3>৪.৪ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: “Model” জিনিসটা আসলে কী দেখতে?</strong></p>
+<p>Model হলো ইনপুট attribute থেকে class বের করার একটি নিয়ম বা সূত্র। এটি হতে পারে একটি decision tree (প্রশ্নের গাছ, যেমন উপরের তিন ধাপের নিয়ম), কিছু if-then নিয়ম, বা একটি গাণিতিক সূত্র। নতুন রেকর্ড এলে model সেই নিয়মে চালিয়ে উত্তর দেয়।</p>
+<p><strong>প্রশ্ন: Decision tree প্রথমে কোন প্রশ্নটা করবে, তা কীভাবে ঠিক হয়?</strong></p>
+<p>যে attribute দিয়ে ভাগ করলে Yes আর No সবচেয়ে পরিষ্কারভাবে আলাদা হয়, সেটা আগে আসে। এই "কতটা পরিষ্কার হলো" মাপার নাম <strong>information gain</strong>: ভাগের আগে ডেটা কতটা মিশ্র ছিল (entropy) আর ভাগের পরে কতটা কমল, তার পার্থক্য। উদাহরণে Refund = Yes হলেই সবাই No, তাই Refund দিয়ে শুরু করা লাভজনক।</p>
+<p><strong>প্রশ্ন: Overfitting কী, আর কীভাবে বুঝব?</strong></p>
+<p>Model যখন training ডেটা মুখস্থ করে ফেলে, এমনকি তার ভুল আর কাকতালীয় বিষয়গুলোও, তখন নতুন ডেটায় খারাপ করে। যেমন ছাত্র গত বছরের প্রশ্নের উত্তর মুখস্থ করলে নতুন প্রশ্নে পারে না। লক্ষণ: training accuracy খুব বেশি (যেমন ৯৯%) কিন্তু test accuracy অনেক কম (যেমন ৬৫%)।</p>
+<p><strong>প্রশ্ন: ডেটার কত ভাগ test-এ রাখব?</strong></p>
+<p>প্রচলিত ভাগ ৭০/৩০ বা ৮০/২০। ডেটা কম হলে <strong>cross-validation</strong> ব্যবহার হয়: ডেটাকে k ভাগে (যেমন ৫ ভাগে) ভাগ করে প্রতিবার একটি ভাগ test, বাকিগুলো training; ৫ বারের accuracy-র গড়ই চূড়ান্ত ফল।</p>
+<p><strong>প্রশ্ন: Categorical আর quantitative attribute-এর পার্থক্য কী?</strong></p>
+<p>Categorical-এর মান কয়েকটি নাম (Refund: Yes/No; Marital Status: Single/Married/Divorced); এদের মধ্যে যোগ-বিয়োগ চলে না। Quantitative-এর মান সংখ্যা (Taxable Income: 70K, 125K); এদের তুলনা করা যায় (&gt; 80K), গড় নেওয়া যায়।</p>
+<p><strong>প্রশ্ন: Credit worthiness মানে কী?</strong></p>
+<p>একজন গ্রাহক ঋণ নিলে ফেরত দেবেন কি না, তার বিশ্বাসযোগ্যতা। ব্যাংক আগের গ্রাহকদের তথ্য (আয়, চাকরি, আগের ঋণ ফেরতের ইতিহাস) আর ফলাফল (ফেরত দিয়েছেন / দেননি) দিয়ে model শেখায়, তারপর নতুন আবেদনকারীকে Good বা Bad শ্রেণিতে ফেলে।</p>
 <p><strong>মনে রাখো:</strong> Classification = লেবেল জানা ডেটা থেকে শিখে নতুন রেকর্ডের category বলা; training ও test set আলাদা।</p>
 <h2>অধ্যায় ৫: Collaborative Filtering ও Clustering (স্লাইড ৩০–৩৪)</h2>
 <p>Collaborative filtering অন্যদের পছন্দ দিয়ে তোমার পছন্দ অনুমান করে (predictive); clustering লেবেল ছাড়াই অনুরূপ রেকর্ডের গ্রুপ খোঁজে (descriptive)।</p>
@@ -615,6 +703,24 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tbody>
 </table>
 <p>সাবধান: clustering যে গ্রুপ দেয় তা সবসময় "প্রকৃত" category নয়। অ্যালগরিদমকে ৩টি গ্রুপ চাইলে সে ৩টিই দেবে, ডেটায় আসলে ৩টি গ্রুপ থাকুক বা না থাকুক।</p>
+<h3>৫.৪ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Collaborative filtering-এ দুজনের রুচি কতটা মেলে, তা কীভাবে মাপে?</strong></p>
+<p>দুজন যে মুভিগুলো দুজনেই দেখেছেন, সেগুলোর রেটিং কতটা একই দিকে যায় তা দেখে। প্রচলিত মাপ correlation বা cosine similarity; মান ১-এর কাছে মানে খুব মেলে, ০ মানে সম্পর্ক নেই, ঋণাত্মক মানে উল্টো রুচি। উদাহরণে Rahim (5, 4, 1) আর Karim (5, 5, 1) প্রায় একই, তাই similarity বেশি; Sumi (1, 2, 5) উল্টো।</p>
+<p><strong>প্রশ্ন: নতুন ব্যবহারকারী, যার কোনো রেটিং নেই, তার কী হবে?</strong></p>
+<p>একে বলে <strong>cold start</strong> সমস্যা: তুলনা করার মতো রেটিং নেই, তাই collaborative filtering কাজ করে না। তখন সবচেয়ে জনপ্রিয় জিনিস দেখানো হয়, বা শুরুতে কয়েকটি পছন্দ জিজ্ঞেস করে নেওয়া হয়।</p>
+<p><strong>প্রশ্ন: কয়টি cluster হবে, তা কে ঠিক করে?</strong></p>
+<p>K-Means অ্যালগরিদমে ব্যবহারকারী k (cluster সংখ্যা) দেন। ভালো k বাছতে কয়েকটি k দিয়ে চালিয়ে <strong>silhouette score</strong> তুলনা করা হয়: এটি −১ থেকে ১-এর মধ্যে থাকে, ১-এর কাছে মানে প্রতিটি বিন্দু নিজের cluster-এ ঘন আর অন্য cluster থেকে দূরে। DBSCAN-এর মতো কিছু অ্যালগরিদম নিজেরাই cluster সংখ্যা বের করে।</p>
+<p><strong>প্রশ্ন: K-Means কীভাবে কাজ করে?</strong></p>
+<ol>
+<li>k টি কেন্দ্র (centroid) এলোমেলো জায়গায় বসাও।</li>
+<li>প্রতিটি বিন্দুকে তার নিকটতম কেন্দ্রের গ্রুপে দাও।</li>
+<li>প্রতিটি গ্রুপের বিন্দুগুলোর গড় নিয়ে নতুন কেন্দ্র বানাও।</li>
+<li>কেন্দ্র আর না সরা পর্যন্ত ধাপ ২ ও ৩ বারবার করো।</li>
+</ol>
+<p><strong>প্রশ্ন: Euclidean distance কেন শুধু continuous attribute-এ?</strong></p>
+<p>কারণ এটি বিয়োগ করে: (p − q)²। “Married − Single” এর কোনো অর্থ নেই। Categorical attribute-এ মেলে কি না দেখা হয়: দুটি মান এক হলে দূরত্ব ০, আলাদা হলে ১।</p>
+<p><strong>প্রশ্ন: আয় আর বয়স একসাথে থাকলে সমস্যা কী?</strong></p>
+<p>আয়ের পার্থক্য হাজারে (২০,০০০ বনাম ৫০,০০০), বয়সের পার্থক্য দশকে (২৫ বনাম ৩৫)। Euclidean distance-এ আয়ই প্রায় পুরো দূরত্ব ঠিক করবে, বয়স হারিয়ে যাবে। তাই clustering-এর আগে normalization করে সব attribute-কে একই পরিসরে আনতে হয়।</p>
 <p><strong>মনে রাখো:</strong> Classification = supervised (লেবেল আছে), Clustering = unsupervised (লেবেল নেই); ভালো cluster = intra ছোট, inter বড়।</p>
 <h2>অধ্যায় ৬: Frequent Itemsets ও Association Rules (স্লাইড ৩৫–৩৭)</h2>
 <p>Association rule mining খুঁজে বের করে কোন জিনিসগুলো প্রায়ই একসাথে ঘটে, এবং তা থেকে “X থাকলে Y-ও থাকবে” ধরনের নিয়ম বানায়।</p>
@@ -687,6 +793,19 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>Rule generation:</strong> প্রতিটি frequent itemset ভেঙে rule বানানো এবং confidence ≥ minconf রাখা।</li>
 </ol>
 <p>মনে রাখার বিষয়: rule মানে কারণ নয়। Diaper কেনা Beer কেনার কারণ নয়; হয়তো দুটোই সন্ধ্যায় বাবারা কেনেন।</p>
+<h3>৬.৪ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Confidence থাকলে আবার support লাগে কেন?</strong></p>
+<p>কোনো নিয়মের confidence ১০০% হতে পারে কিন্তু সেটা হয়তো মাত্র একটি বিলে ঘটেছে, অর্থাৎ কাকতালীয়। Support দেখায় নিয়মটা কতটা সাধারণ। দুটোই যথেষ্ট বেশি হলে তবেই নিয়মটি ভরসাযোগ্য।</p>
+<p><strong>প্রশ্ন: Lift কেন দরকার, confidence ৬৭% তো অনেক?</strong></p>
+<p>Beer এমনিতেই ৬০% বিলে আছে। তাই Milk আর Diaper কেনার পর Beer-এর সম্ভাবনা ৬০% থেকে ৬৭% হলো, বৃদ্ধি সামান্য (১.১১ গুণ)। Lift না দেখলে আমরা ভাবতাম দারুণ সম্পর্ক। যদি confidence Beer-এর নিজস্ব support-এর চেয়ে কম হতো, lift একের নিচে নামত, মানে Milk আর Diaper কিনলে Beer কেনা বরং কমে।</p>
+<p><strong>প্রশ্ন: X → Y আর Y → X কি একই নিয়ম?</strong></p>
+<p>Support একই, কিন্তু confidence আলাদা। {Milk} → {Coke}: Milk আছে ৪টি বিলে, তার ২টিতে Coke, তাই confidence ২/৪ = ০.৫। {Coke} → {Milk}: Coke আছে ২টি বিলে, দুটিতেই Milk, তাই confidence ২/২ = ১.০।</p>
+<p><strong>প্রশ্ন: minsup আর minconf কে ঠিক করে, কত রাখব?</strong></p>
+<p>বিশ্লেষক নিজে ঠিক করেন। বেশি রাখলে নিয়ম কম পাওয়া যায় কিন্তু সেগুলো শক্তিশালী; কম রাখলে হাজার হাজার দুর্বল নিয়ম আসে। সাধারণত কয়েকটি মান দিয়ে চালিয়ে দেখা হয় কোনটায় কাজের সংখ্যক নিয়ম আসে।</p>
+<p><strong>প্রশ্ন: Apriori অ্যালগরিদমের মূল কৌশল কী?</strong></p>
+<p>কোনো itemset যদি frequent না হয়, তাহলে তার যেকোনো বড় সেটও frequent হতে পারে না। যেমন {Eggs} মাত্র একটি বিলে আছে, তাই {Eggs, Milk} বা {Eggs, Bread, Beer} খোঁজার দরকারই নেই। এভাবে লক্ষ লক্ষ সম্ভাব্য সেট বাদ দিয়ে খোঁজ দ্রুত হয়। ধাপে ধাপে: আগে ১-item frequent সেট, সেগুলো থেকে ২-item, তারপর ৩-item, এভাবে।</p>
+<p><strong>প্রশ্ন: FP-Growth কী?</strong></p>
+<p>আরেকটি অ্যালগরিদম, যা সব transaction-কে একটি সংক্ষিপ্ত গাছে (FP-tree) সাজিয়ে নেয় এবং candidate সেট না বানিয়েই frequent itemset বের করে। তাই বড় ডেটায় সাধারণত Apriori-র চেয়ে দ্রুত।</p>
 <p><strong>মনে রাখো:</strong> Support = σ(X∪Y)/N, Confidence = σ(X∪Y)/σ(X), Lift = Confidence/s(Y)।</p>
 <h2>অধ্যায় ৭: Evaluation, Confusion Matrix ও Challenges (স্লাইড ৩৮–৪১)</h2>
 <p>কোন মাপকাঠিতে ফলাফল বিচার হবে তা কাজের ধরনের ওপর নির্ভর করে; একটি সংখ্যা (যেমন accuracy) দিয়ে সব বোঝা যায় না।</p>
@@ -810,6 +929,21 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tr>
 </tbody>
 </table>
+<h3>৭.৫ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: “Positive” মানে কি ভালো কিছু?</strong></p>
+<p>না। আমরা যে শ্রেণিটি খুঁজছি তাকেই positive বলি। Fraud detection-এ fraud হলো positive, রোগ নির্ণয়ে রোগ থাকা হলো positive, যদিও দুটোই খারাপ খবর।</p>
+<p><strong>প্রশ্ন: FP আর FN গুলিয়ে যায়, মনে রাখার উপায় কী?</strong></p>
+<p>দ্বিতীয় শব্দটি মডেল কী বলেছে (Positive/Negative), প্রথম শব্দটি সেটা ঠিক না ভুল (True/False)। False Positive = মডেল positive বলেছে, কিন্তু ভুল বলেছে (আসলে ঠিক লেনদেন)। False Negative = মডেল negative বলেছে, কিন্তু ভুল বলেছে (আসলে fraud)।</p>
+<p><strong>প্রশ্ন: কখন precision বেশি গুরুত্বপূর্ণ, কখন recall?</strong></p>
+<p>যখন কিছু ফসকানো বিপজ্জনক, recall গুরুত্বপূর্ণ: ক্যান্সার স্ক্রিনিং, fraud ধরা। যখন ভুল alarm ক্ষতিকর, precision গুরুত্বপূর্ণ: spam filter (দরকারি মেইল spam-এ চলে গেলে ক্ষতি), বা কাউকে অপরাধী সন্দেহ করা।</p>
+<p><strong>প্রশ্ন: F1-এ সাধারণ গড় না নিয়ে harmonic mean কেন?</strong></p>
+<p>Harmonic mean দুটোর একটি খুব কম হলে নিজেও কম হয়, তাই দুর্বলতা লুকাতে পারে না। Precision ১.০ আর recall ০.১ হলে সাধারণ গড় ০.৫৫ (ভালো শোনায়), কিন্তু F1 = ২ × ১.০ × ০.১ / (১.০ + ০.১) ≈ ০.১৮, যা আসল দুর্বলতা দেখায়।</p>
+<p><strong>প্রশ্ন: Imbalanced data কী?</strong></p>
+<p>যখন একটি শ্রেণি অন্যটির চেয়ে অনেক কম থাকে, যেমন ১০০০ লেনদেনে মাত্র ১০টি fraud। তখন "সব ঠিক আছে" বলা অলস মডেলও ৯৯% accuracy পায়। তাই এমন ডেটায় precision, recall, F1 দেখতে হয়।</p>
+<p><strong>প্রশ্ন: Calibration মানে কী?</strong></p>
+<p>মডেল যে সম্ভাবনা বলে, বাস্তবে সেটা সত্যি হয় কি না। মডেল যেসব লেনদেনকে "৮০% fraud" বলে, সেগুলোর আসলেই প্রায় ৮০% fraud হলে মডেল well-calibrated। Threshold ঠিক করতে এই সম্ভাবনায় ভরসা লাগে।</p>
+<p><strong>প্রশ্ন: Out-of-sample performance কী?</strong></p>
+<p>Model যে ডেটায় শেখেনি সেই ডেটায় তার ফল। Training ডেটার ফল সবসময় বেশি আশাবাদী, তাই আসল মান বোঝা যায় শুধু out-of-sample (test) ডেটায়।</p>
 <p><strong>মনে রাখো:</strong> Precision = TP/(TP+FP), Recall = TP/(TP+FN); imbalanced ডেটায় শুধু accuracy দেখো না।</p>
 <h2>অধ্যায় ৮: Data Warehouse ও এর চার বৈশিষ্ট্য (স্লাইড ৪২–৫০)</h2>
 <p>Data Warehouse হলো নানা উৎসের ডেটা একত্র করে, পরিষ্কার ও সাজিয়ে, বহু বছরের ইতিহাসসহ রাখার একটি কেন্দ্রীয় ভাণ্ডার, যা বিশ্লেষণ ও সিদ্ধান্তের জন্য বানানো। স্লাইড ৪২ থেকে কোর্সের দ্বিতীয় ভাগ শুরু: Data Mining-এর জন্য Data Warehousing ও OLAP প্রযুক্তি।</p>
@@ -906,6 +1040,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li>মাত্র দুটি কাজ হয়: <strong>initial loading</strong> ও <strong>access</strong> (পড়া)।</li>
 </ul>
 <p>উদাহরণ: গত মাসের বিক্রির হিসাব একবার warehouse-এ গেলে কেউ সেটি বদলায় না; নতুন মাসের ডেটা নতুন সারি হিসেবে যোগ হয়।</p>
+<h3>৮.৭ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Database থাকতে আলাদা data warehouse কেন লাগে?</strong></p>
+<p>তিনটি কারণে। প্রথমত, operational database-এ বড় বিশ্লেষণ চালালে দৈনন্দিন কাজ (বিক্রি, লেনদেন) ধীর হয়ে যায়। দ্বিতীয়ত, operational database শুধু বর্তমান মান রাখে, পুরনো মান মুছে বা বদলে যায়, তাই ইতিহাস পাওয়া যায় না। তৃতীয়ত, প্রতিষ্ঠানের ডেটা নানা আলাদা সিস্টেমে থাকে, যেগুলো এক জায়গায় মেলাতে হয়।</p>
+<p><strong>প্রশ্ন: Non-volatile হলে warehouse-এ কোনো ভুল ডেটা থাকলে ঠিক করা যায় কীভাবে?</strong></p>
+<p>দৈনন্দিন update হয় না, কিন্তু পরের loading-এ সংশোধিত ডেটা যোগ করা যায় বা ভুল অংশটি পুনরায় load করা যায়। মূল কথা হলো ব্যবহারকারীরা প্রতিদিন রেকর্ড বদলায় না, ডেটা নিয়ন্ত্রিতভাবে ব্যাচে আসে।</p>
+<p><strong>প্রশ্ন: Time-variant আর non-volatile কি একই কথা?</strong></p>
+<p>না। Time-variant মানে প্রতিটি রেকর্ডে সময় থাকে এবং বহু বছরের ইতিহাস রাখা হয়। Non-volatile মানে একবার রাখা রেকর্ড আর বদলানো হয় না। দুটো মিলে warehouse প্রতিটি সময়ের একটি স্থায়ী ছবি (snapshot) ধরে রাখে।</p>
+<p><strong>প্রশ্ন: Recovery আর concurrency control কী, warehouse-এ কেন লাগে না?</strong></p>
+<p>Recovery হলো কম্পিউটার হঠাৎ বন্ধ হলে অর্ধেক হওয়া লেনদেন বাতিল বা সম্পূর্ণ করে ডেটা ঠিক অবস্থায় ফেরানো। Concurrency control হলো একই সময়ে দুইজন একই রেকর্ড বদলালে গোলমাল ঠেকানো। Warehouse-এ ব্যবহারকারীরা শুধু পড়ে, লেখে না, তাই এই জটিল ব্যবস্থার দরকার হয় না।</p>
+<p><strong>প্রশ্ন: Subject-oriented বলতে ঠিক কী বোঝায়, উদাহরণ দাও।</strong></p>
+<p>Operational সিস্টেম সাজানো থাকে কাজ অনুযায়ী: বিক্রির সফটওয়্যার, ডেলিভারির সফটওয়্যার, অভিযোগের সফটওয়্যার। Warehouse সাজানো থাকে বিষয় অনুযায়ী: “Customer” বিষয়ের অধীনে একজন গ্রাহকের কেনাকাটা, ডেলিভারি আর অভিযোগ সব একসাথে। ফলে "কোন ধরনের গ্রাহক বেশি অভিযোগ করে" এমন প্রশ্নের উত্তর সহজে পাওয়া যায়।</p>
 <p><strong>মনে রাখো (SITN):</strong> Subject-oriented, Integrated, Time-variant, Non-volatile।</p>
 <h2>অধ্যায় ৯: Architecture, Warehouse Models, ETL ও Metadata (স্লাইড ৫১–৫৭)</h2>
 <p>একটি data warehouse তিন স্তরে কাজ করে: নিচে ডেটা জমা রাখা, মাঝে OLAP দিয়ে দ্রুত বিশ্লেষণ, উপরে ব্যবহারকারীর tool। ডেটা উৎস থেকে warehouse-এ আসে ETL দিয়ে।</p>
@@ -1021,6 +1166,21 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tbody>
 </table>
 <p>Provenance (ডেটা কোথা থেকে এসেছে ও কীভাবে বদলেছে) জানা না থাকলে analyst একই রিপোর্ট আবার বানিয়ে একই ফল পাবে কি না, নিশ্চিত হতে পারে না।</p>
+<h3>৯.৫ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Warehouse থাকতে data mart কেন বানাতে হয়?</strong></p>
+<p>পুরো warehouse বিশাল ও ধীর হতে পারে, আর একটি বিভাগের সব ডেটার দরকার নেই। Data mart ছোট, শুধু প্রাসঙ্গিক ডেটা রাখে, তাই query দ্রুত হয় এবং বিভাগ নিজেই সেটি চালাতে পারে।</p>
+<p><strong>প্রশ্ন: Dependent আর independent data mart-এর মধ্যে কোনটা ভালো?</strong></p>
+<p>Dependent data mart ভালো, কারণ সবাই একই warehouse থেকে ডেটা নেয়, তাই বিভিন্ন বিভাগের সংখ্যা মিলে যায়। Independent data mart দ্রুত বানানো যায়, কিন্তু মার্কেটিং আর সেলস বিভাগ একই মাসের বিক্রির দুই রকম সংখ্যা দেখাতে পারে।</p>
+<p><strong>প্রশ্ন: Refresh কত ঘন ঘন হয়?</strong></p>
+<p>প্রয়োজন অনুযায়ী। বেশিরভাগ প্রতিষ্ঠান রাতে দিনে একবার refresh করে, যখন operational সিস্টেম ব্যস্ত থাকে না। যত ঘন ঘন refresh, ডেটা তত টাটকা, কিন্তু খরচ ও চাপ তত বেশি।</p>
+<p><strong>প্রশ্ন: Load ধাপে index আর partition কী?</strong></p>
+<p>Index বইয়ের সূচিপত্রের মতো: পুরো টেবিল না পড়েই নির্দিষ্ট সারি দ্রুত খুঁজে পাওয়া যায়। Partition মানে বড় টেবিলকে টুকরো করা, যেমন বছর অনুযায়ী; তখন ২০২৬ সালের প্রশ্নে শুধু সেই টুকরো পড়া হয়।</p>
+<p><strong>প্রশ্ন: Monitor &amp; Integrator কী করে?</strong></p>
+<p>Monitor প্রতিটি উৎসে কী পরিবর্তন হলো তা নজরে রাখে, আর Integrator সেই নতুন বা বদলানো ডেটা warehouse-এর ফরম্যাটে মিলিয়ে যোগ করে। এরা মিলেই refresh সম্ভব করে।</p>
+<p><strong>প্রশ্ন: Virtual warehouse-এর অসুবিধা কী?</strong></p>
+<p>প্রতিটি query-তে মূল উৎসে গিয়ে ডেটা আনতে হয়, তাই উত্তর ধীর হয় এবং উৎসের সিস্টেমে চাপ পড়ে। আর উৎস যদি পুরনো ডেটা মুছে ফেলে, ইতিহাসও হারিয়ে যায়।</p>
+<p><strong>প্রশ্ন: Metadata না থাকলে কী সমস্যা হয়?</strong></p>
+<p>Analyst জানবে না কোন কলামের মান কোন উৎস থেকে কীভাবে হিসাব হয়েছে, বা ডেটা শেষ কবে হালনাগাদ হয়েছে। ফলে দুটি রিপোর্টের সংখ্যা না মিললে কারণ খুঁজে বের করা যায় না, আর রিপোর্ট আবার বানিয়ে একই ফল পাওয়া যায় কি না নিশ্চিত হওয়া যায় না।</p>
 <p><strong>মনে রাখো:</strong> তিন স্তর = Warehouse server (bottom), OLAP server (middle), Front-end (top); তিন model = Enterprise, Data mart, Virtual; ETL = Extract → Clean → Transform → Load → Refresh।</p>
 <h2>অধ্যায় ১০: OLTP বনাম OLAP (স্লাইড ৫৮–৬৬)</h2>
 <p>OLTP দৈনন্দিন লেনদেন লিখে রাখে (একটি বিক্রি, একটি টাকা তোলা); OLAP জমা হওয়া ইতিহাস বিশ্লেষণ করে সিদ্ধান্তে সাহায্য করে। একটি হলো দোকানের ক্যাশ কাউন্টার, অন্যটি মালিকের বছরশেষের হিসাবের খাতা।</p>
@@ -1196,6 +1356,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
    - <em>Workload contention:</em> ভারী বিশ্লেষণ query একই ডেটাবেসে চললে ক্যাশ কাউন্টারের বিল ধীর হয়ে যাবে, ক্রেতা লাইনে দাঁড়িয়ে থাকবে।
    - <em>Data integration:</em> পাঁচ বছরের ইতিহাস ও অন্য উৎসের ডেটা (অনলাইন স্টোর, গুদাম) OLTP-তে নেই; warehouse সেগুলো এক জায়গায় আনে।</li>
 </ol>
+<h3>১০.৬ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Normalised schema আর star schema কী?</strong></p>
+<p>Normalised schema-তে ডেটা অনেক ছোট ছোট টেবিলে ভাগ করা থাকে, যাতে কোনো তথ্য দুইবার লেখা না হয়। যেমন গ্রাহকের ঠিকানা শুধু Customers টেবিলে, অর্ডারে শুধু customer ID। এতে update সহজ ও নির্ভুল, তাই OLTP-তে ব্যবহার হয়। Star schema-তে মাঝখানে একটি fact table থাকে (প্রতিটি বিক্রির সংখ্যা ও টাকা), আর চারপাশে dimension table (Product, Time, Store, Customer), তারার মতো। Join কম লাগে বলে বিশ্লেষণ দ্রুত, তাই warehouse-এ ব্যবহার হয়।</p>
+<p><strong>প্রশ্ন: ER model কী?</strong></p>
+<p>Entity-Relationship model: ডেটাবেস ডিজাইনের একটি পদ্ধতি, যেখানে entity (যেমন Customer, Order) আর তাদের সম্পর্ক (একজন Customer অনেক Order দেয়) এঁকে টেবিল বানানো হয়। এটি OLTP ডিজাইনের সাধারণ পদ্ধতি।</p>
+<p><strong>প্রশ্ন: Latency আর throughput-এর পার্থক্য কী?</strong></p>
+<p>Latency হলো একটি কাজ শেষ হতে কত সময় লাগে (একটি query-তে ২ সেকেন্ড)। Throughput হলো নির্দিষ্ট সময়ে কতগুলো কাজ শেষ হয় (প্রতি সেকেন্ডে ৫০০০ লেনদেন)। OLTP-তে দুটোই গুরুত্বপূর্ণ কারণ অসংখ্য ছোট কাজ; OLAP-এ জটিল query কত দ্রুত উত্তর দেয় সেটাই মূল।</p>
+<p><strong>প্রশ্ন: Ad-hoc query মানে কী?</strong></p>
+<p>আগে থেকে ঠিক করা নেই, প্রয়োজন হলে তখনই বানানো প্রশ্ন। যেমন ম্যানেজার হঠাৎ জানতে চাইলেন "গত ঈদে চট্টগ্রামে কোন রঙের শাড়ি বেশি বিক্রি হয়েছে"। OLAP এমন প্রশ্নের জন্য তৈরি; OLTP-তে প্রশ্নগুলো সাধারণত নির্দিষ্ট ও পুনরাবৃত্তিমূলক।</p>
+<p><strong>প্রশ্ন: OLAP কি data mining?</strong></p>
+<p>না। OLAP ব্যবহারকারীর করা প্রশ্নের উত্তর দেয়, সারাংশ দেখায়: "অঞ্চল অনুযায়ী বিক্রি কত"। Data mining নিজে থেকে প্যাটার্ন খোঁজে যা ব্যবহারকারী জিজ্ঞেস করেনি। দুটো একসাথে ব্যবহার করা যায়: OLAP দিয়ে ডেটার সঠিক অংশ বেছে তার ওপর mining চালানো (একে OLAP mining বলে)।</p>
 <p><strong>মনে রাখো:</strong> OLTP = লেখা (ছোট, বর্তমান, normalised); OLAP = পড়া ও বিশ্লেষণ (বড়, ঐতিহাসিক, multidimensional)।</p>
 <h2>অধ্যায় ১১: Data Cube, OLAP Operations ও Measures (স্লাইড ৬৭–৮০)</h2>
 <p>Data cube হলো ডেটাকে অনেক dimension-এ সাজিয়ে রাখার উপায়, আর OLAP operation হলো সেই কিউবকে ঘুরিয়ে, কেটে, জুম করে দেখার উপায়।</p>
@@ -1395,6 +1566,21 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>সঠিক গড়:</strong> সম্মিলিত গড় = Σ SUM / Σ COUNT। যেমন CSE: SUM 360, COUNT 100; EEE: SUM 170, COUNT 50 → সম্মিলিত গড় = 530/150 ≈ 3.53 (গড়ের গড় (3.60 + 3.40)/2 = 3.50 নয়)।</li>
 <li><strong>গোপনীয়তার নিয়ম:</strong> কোনো cell-এ ছাত্র সংখ্যা নির্দিষ্ট সীমার (যেমন ৫ বা ১০) কম হলে ফল দেখাবে না, লিখবে “&lt;5” (suppression)। নাহলে একজন ছাত্র থাকলে তার GPA সরাসরি জানা যাবে। দরকারে ছোট গ্রুপ একত্র করো (roll-up)।</li>
 </ol>
+<h3>১১.১০ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Dimension আর measure চিনব কীভাবে?</strong></p>
+<p>Dimension হলো যে দিক থেকে ডেটা ভাগ করে দেখা হয়, সাধারণত নাম বা শ্রেণি: Product, Region, Time, Department। Measure হলো যে সংখ্যা যোগ, গড় বা গণনা করা হয়: Sales, Revenue, GPA, Count। প্রশ্নে "অনুযায়ী" বা "প্রতি" শব্দের পরে যা আসে তা সাধারণত dimension ("বিভাগ অনুযায়ী গড় GPA": dimension = বিভাগ, measure = GPA)।</p>
+<p><strong>প্রশ্ন: Slice আর dice-এর পার্থক্য মনে রাখব কীভাবে?</strong></p>
+<p>Slice: একটি dimension-এর একটি মান বেঁধে দাও (Region = Dhaka), ফলে কিউব থেকে একটি পাতলা পাতা বেরোয় এবং dimension একটি কমে যায়। Dice: একাধিক dimension-এ মানের পরিসর বা সেট দাও (Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}), ফলে একটি ছোট কিউব বেরোয় এবং dimension-এর সংখ্যা একই থাকে।</p>
+<p><strong>প্রশ্ন: Roll-up আর concept hierarchy-র সম্পর্ক কী?</strong></p>
+<p>Roll-up concept hierarchy বেয়ে ওপরে ওঠে: দিন → মাস → বছর, বা শহর → দেশ। Hierarchy না থাকলে কোন স্তরে যোগ করা হবে তা জানা যায় না। আরেক ধরনের roll-up হলো পুরো একটি dimension বাদ দেওয়া, যেমন Region বাদ দিলে সব অঞ্চলের যোগফল।</p>
+<p><strong>প্রশ্ন: তিনটির বেশি dimension হলে কিউব কেমন?</strong></p>
+<p>আঁকা যায় না, কিন্তু ধারণা একই: n-dimensional array, যাকে hypercube বলে। যেমন Product, Time, Region, Customer-type মিলে ৪-D কিউব; cuboid হবে 2⁴ = 16টি।</p>
+<p><strong>প্রশ্ন: সব cuboid আগে থেকে হিসাব করে রাখলে সমস্যা কী?</strong></p>
+<p>আগে থেকে হিসাব করে রাখাকে materialization বলে; এতে query খুব দ্রুত হয়। কিন্তু dimension বাড়লে cuboid 2ⁿ হারে বাড়ে, আর প্রতিটি dimension-এ hierarchy থাকলে আরও বেশি, ফলে জায়গা ও সময় অনেক লাগে। তাই সাধারণত শুধু বেশি ব্যবহৃত cuboid আগে হিসাব করা হয় (partial materialization)।</p>
+<p><strong>প্রশ্ন: Mode কেন holistic?</strong></p>
+<p>Mode হলো সবচেয়ে বেশিবার আসা মান। টুকরো A-তে সবচেয়ে বেশি "লাল", টুকরো B-তে "নীল" হলেও পুরো ডেটায় "সবুজ" হতে পারে, যদি সবুজ দুই টুকরোতেই দ্বিতীয় স্থানে থাকে। তাই প্রতিটি মানের পূর্ণ গণনা না দেখে mode বের করা যায় না।</p>
+<p><strong>প্রশ্ন: Drill-down সবসময় করা যায়?</strong></p>
+<p>না। শুধু তখনই যায় যখন বিস্তারিত ডেটা সংরক্ষিত আছে। Warehouse-এ যদি শুধু মাসিক মোট রাখা থাকে, তাহলে দিন অনুযায়ী drill-down সম্ভব নয়।</p>
 <p><strong>মনে রাখো:</strong> Slice = একটি মান বেঁধে দাও; Dice = কয়েকটি dimension-এ শর্ত; Distributive (SUM) → Algebraic (AVG) → Holistic (MEDIAN); গড়ের গড় নয়, SUM ও COUNT।</p>
 <h2>অধ্যায় ১২: Data Mining Primitives (স্লাইড ৮১–১০০)</h2>
 <p>Data mining primitive হলো একটি mining কাজকে স্পষ্টভাবে বর্ণনা করার মৌলিক উপাদান: কোন ডেটা, কী জ্ঞান, কোন পটভূমি জ্ঞান, কোন মাপকাঠি ও কীভাবে দেখাবে। এগুলো মিলেই একটি data mining query তৈরি হয়।</p>
@@ -1537,6 +1723,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li><strong>Evaluation:</strong> false-alarm বোঝা (analyst কত ভুল alert দেখবে), recall, গোপনীয়তা, এবং alert-এর ব্যাখ্যা।</li>
 <li><strong>ফলাফল:</strong> analyst-এর জন্য অগ্রাধিকার অনুযায়ী সাজানো তালিকা (queue), কারণের স্বয়ংক্রিয় ব্যাখ্যা নয়।</li>
 </ol>
+<h3>১২.৯ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: Primitive আর data mining query-র সম্পর্ক কী?</strong></p>
+<p>পাঁচটি primitive হলো একটি query-র পাঁচটি অংশ। যেমন: “Sales database থেকে ২০২৬ সালের লেনদেন নিয়ে (task-relevant data) association rule খোঁজো (kind of knowledge), শহরগুলোকে বিভাগে তুলে (background knowledge), support ৫% আর confidence ৬০%-এর বেশি হলে রাখো (interestingness), আর টেবিলে দেখাও (presentation)।” এই বাক্যটিই DMQL-এ লিখলে একটি mining query।</p>
+<p><strong>প্রশ্ন: Concept hierarchy কে বানায়?</strong></p>
+<p>তিনভাবে আসে: database schema থেকে স্বয়ংক্রিয়ভাবে (শহর → জেলা → বিভাগ কলাম আগে থেকেই থাকলে), বিষয়-বিশেষজ্ঞ হাতে বানান (বয়সকে young, middle_aged, senior-এ ভাগ), অথবা অ্যালগরিদম ডেটা থেকে বানায় (clustering করে খরচের স্তর ঠিক করা)।</p>
+<p><strong>প্রশ্ন: Interestingness threshold খুব বেশি রাখলে কী হয়?</strong></p>
+<p>গুরুত্বপূর্ণ কিন্তু বিরল প্যাটার্ন হারিয়ে যায়। যেমন fraud মোট লেনদেনের ০.১%; support threshold ৫% রাখলে কোনো fraud প্যাটার্নই আসবে না। তাই লক্ষ্য অনুযায়ী threshold ঠিক করতে হয়।</p>
+<p><strong>প্রশ্ন: Objective আর subjective interestingness-এর পার্থক্য কী?</strong></p>
+<p>Objective মাপ হিসাব করা যায় ডেটা থেকেই: support, confidence, lift। Subjective মাপ নির্ভর করে ব্যবহারকারী ও প্রেক্ষাপটের ওপর: প্যাটার্নটি তার জন্য নতুন কি না, কাজে লাগানো যায় কি না, খরচ কত। একই নিয়ম একজন ম্যানেজারের কাছে কাজের, আরেকজনের কাছে অপ্রয়োজনীয় হতে পারে।</p>
+<p><strong>প্রশ্ন: Metapattern দিয়ে লাভ কী?</strong></p>
+<p>ব্যবহারকারী কোন আকারের নিয়ম চান তা আগে বলে দিলে সিস্টেম শুধু সেই আকারের নিয়ম খোঁজে। ফলে হাজার হাজার অপ্রাসঙ্গিক নিয়ম আসে না, খোঁজও দ্রুত হয়।</p>
 <p><strong>মনে রাখো:</strong> পাঁচ primitive = Task-relevant data, Kind of knowledge, Background knowledge, Interestingness, Presentation। Concept hierarchy-এর চার ধরন = Schema, Set-grouping, Operation-derived, Rule-based।</p>
 <h2>অধ্যায় ১৩: Data Mining Query Language — DMQL (স্লাইড ১০১–১০৮)</h2>
 <p>DMQL হলো SQL-এর মতো একটি ভাষা, যা দিয়ে উপরের পাঁচটি primitive লিখে একটি mining কাজ চালানো যায়। SQL ডেটা ফেরত দেয়, DMQL প্যাটার্ন ফেরত দেয়।</p>
@@ -1668,6 +1865,15 @@ where amount &gt; 50000
 </tr>
 </tbody>
 </table>
+<h3>১৩.৬ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: DMQL কি বাস্তবে কোথাও চলে?</strong></p>
+<p>DMQL প্রস্তাব করেছিলেন Han ও তাঁর সহকর্মীরা, এবং তাঁদের DBMiner নামের গবেষণা সিস্টেমে এটি চালানো হয়েছিল। আজকের কাজে এর জায়গায় সাধারণত Microsoft-এর DMX (Data Mining Extensions), SQL-এর বিভিন্ন extension, বা Python লাইব্রেরি ব্যবহার হয়। কোর্সে DMQL পড়ানো হয় কারণ এটি পাঁচটি primitive-কে একটি query-তে সুন্দরভাবে দেখায়।</p>
+<p><strong>প্রশ্ন: সাধারণ SQL দিয়েই কি mining করা যায় না?</strong></p>
+<p>কিছুটা যায়। একটি নির্দিষ্ট itemset-এর support SQL-এ COUNT আর GROUP BY দিয়ে গোনা যায়। কিন্তু সব সম্ভাব্য itemset খোঁজা, decision tree শেখা বা cluster বানানো SQL-এ লেখা অত্যন্ত কঠিন ও ধীর। তাই আলাদা mining ভাষা বা mining engine দরকার।</p>
+<p><strong>প্রশ্ন: পরীক্ষায় DMQL query লিখতে বললে কোন ক্রমে লিখব?</strong></p>
+<p>১) use database, ২) প্রয়োজনে use hierarchy, ৩) mine … as …, ৪) in relevance to …, ৫) from … where …, ৬) with … threshold = …, ৭) display as …। প্রতিটি লাইনের পাশে কোন primitive তা লিখে দিলে উত্তর সম্পূর্ণ হয়।</p>
+<p><strong>প্রশ্ন: Classification query-তে analyze শব্দটি কেন?</strong></p>
+<p>analyze-এর পরে class attribute লেখা হয়, অর্থাৎ যে কলামটি অনুমান করতে হবে (যেমন customer_type)। in relevance to-এর পরে থাকে সেই attribute-গুলো, যেগুলো দেখে অনুমান করা হবে।</p>
 <p><strong>মনে রাখো:</strong> DMQL-এর ক্লজগুলো পাঁচ primitive-এর সাথে মিলিয়ে মুখস্থ করো: data (use/from/where), knowledge (mine …), background (use hierarchy), interest (with threshold), presentation (display as)।</p>
 <h2>অধ্যায় ১৪: Data Mining System Architecture (স্লাইড ১০৯–১১৭)</h2>
 <p>একটি data mining system কয়েকটি উপাদান নিয়ে গঠিত, যারা মিলে ডেটা আনে, পরিষ্কার করে, mining করে, ফল বাছাই করে ও দেখায়। ডিজাইনের মূল প্রশ্ন: mining system কে database বা warehouse-এর সাথে কতটা জুড়ে দেওয়া হবে (coupling)?</p>
@@ -1786,6 +1992,22 @@ where amount &gt; 50000
 <li><strong>নেটওয়ার্ক বন্ধ থাকলেও কী চালু থাকতে হবে?</strong> স্থানীয় alert (যেমন মেশিন অতিরিক্ত গরম), সর্বশেষ model দিয়ে স্থানীয় anomaly detection, এবং <strong>local buffering</strong> (ডেটা জমিয়ে রাখা, সংযোগ ফিরলে cloud-এ পাঠানো)।</li>
 </ol>
 <p>সমাধান: একটি hybrid ডিজাইন, edge-এ filtering ও buffering + cloud-এ বড় বিশ্লেষণ।</p>
+<h3>১৪.৫ সাধারণ প্রশ্নের উত্তর</h3>
+<p><strong>প্রশ্ন: চার ধরনের coupling-এর একটা করে উদাহরণ দাও।</strong></p>
+<ul>
+<li>No coupling: CSV ফাইল থেকে ডেটা পড়ে Python script-এ mining, ফল আবার ফাইলে লেখা; database ব্যবহারই হয় না।</li>
+<li>Loose coupling: MySQL থেকে query দিয়ে ডেটা এনে আলাদা একটি mining সফটওয়্যারে বিশ্লেষণ।</li>
+<li>Semi-tight coupling: যোগফল, sort, কিছু পরিসংখ্যান database-এর ভেতরেই হয়, বাকিটা mining সফটওয়্যারে।</li>
+<li>Tight coupling: mining অ্যালগরিদম database বা warehouse-এর ভেতরেই চলে, যেমন database-এর নিজস্ব ML ফাংশন।</li>
+</ul>
+<p><strong>প্রশ্ন: Knowledge base আর database কি একই?</strong></p>
+<p>না। Database-এ থাকে মূল ডেটা (লেনদেন, গ্রাহক)। Knowledge base-এ থাকে ডেটা সম্পর্কে জ্ঞান: concept hierarchy, ব্যবহারকারীর ধারণা, interestingness threshold, আগে পাওয়া প্যাটার্ন। এটি mining engine আর pattern evaluation-কে পথ দেখায়।</p>
+<p><strong>প্রশ্ন: Edge বলতে কী বোঝায়?</strong></p>
+<p>যেখানে ডেটা তৈরি হয় তার কাছেই রাখা ছোট কম্পিউটার, যেমন কারখানার মেশিনের পাশে একটি ছোট সার্ভার। সেখানে ভুল রিডিং ছাঁকা ও ডেটা জমিয়ে রাখা (buffering) হয়, ফলে নেটওয়ার্ক বন্ধ থাকলেও ডেটা হারায় না।</p>
+<p><strong>প্রশ্ন: Mining engine-এর অ্যালগরিদমগুলো (SVM, DBSCAN, LOF ইত্যাদি) কী?</strong></p>
+<p>প্রতিটির সংক্ষিপ্ত অর্থ নিচের শব্দকোষে আছে। পরীক্ষায় সাধারণত শুধু কোন কাজের জন্য কোন অ্যালগরিদম, তা জানতে চাওয়া হয়: classification-এ SVM ও Naïve Bayes, clustering-এ K-Means, DBSCAN ও hierarchical, association-এ Apriori ও FP-Growth, anomaly-তে Isolation Forest ও LOF।</p>
+<p><strong>প্রশ্ন: Centralized সিস্টেমের সমস্যা কী?</strong></p>
+<p>সব কাজ এক মেশিনে, তাই ডেটা বড় হলে ধীর হয়ে যায়, আর সেই মেশিন বন্ধ হলে পুরো সিস্টেম বন্ধ। ছোট, structured ডেটার জন্য এটি সহজ ও সস্তা, কিন্তু big data-র জন্য distributed বা cloud লাগে।</p>
 <p><strong>মনে রাখো:</strong> চার coupling = No, Loose, Semi-tight, Tight; ছয় উপাদান = Sources, Preprocessing, DB/DW Server, Mining Engine, Pattern Evaluation, GUI (+ Knowledge Base)।</p>
 <h2>দ্রুত রিভিশন ও সম্ভাব্য প্রশ্ন</h2>
 <p>পরীক্ষার আগের রাতে এই অংশটুকু পড়লেই পুরো স্লাইডের কঙ্কাল মনে পড়বে।</p>
@@ -1879,4 +2101,264 @@ where amount &gt; 50000
 <li>একটি association task-এর জন্য DMQL query লেখো; DMQL ও SQL-এর পার্থক্য। (অধ্যায় ১৩)</li>
 <li>Data mining system-এর architecture আঁকো; চার ধরনের coupling ব্যাখ্যা করো। (অধ্যায় ১৪)</li>
 </ol>
+<h2>শব্দকোষ (Glossary)</h2>
+<p>নোটে ব্যবহৃত প্রতিটি technical শব্দের সহজ অর্থ, ইংরেজি বর্ণানুক্রমে।</p>
+<table>
+<thead>
+<tr>
+<th>শব্দ</th>
+<th>অর্থ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aggregation</td>
+<td>অনেক মান মিলিয়ে একটি মান বানানো: যোগ, গড়, গণনা।</td>
+</tr>
+<tr>
+<td>Algebraic measure</td>
+<td>কয়েকটি distributive measure থেকে সূত্রে পাওয়া মান, যেমন AVERAGE = SUM / COUNT।</td>
+</tr>
+<tr>
+<td>Anomaly / Outlier</td>
+<td>বাকি ডেটা থেকে অনেক আলাদা রেকর্ড, যেমন হঠাৎ বিশাল লেনদেন।</td>
+</tr>
+<tr>
+<td>Apriori</td>
+<td>Frequent itemset খোঁজার অ্যালগরিদম; যে সেট frequent নয় তার বড় সেট বাদ দেয়।</td>
+</tr>
+<tr>
+<td>Association rule</td>
+<td>X → Y আকারের নিয়ম: X থাকলে Y-ও থাকার প্রবণতা।</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>টেবিলের একটি কলাম বা বৈশিষ্ট্য, যেমন বয়স, আয়।</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>তুলনার জন্য সবচেয়ে সহজ পদ্ধতি; মডেলকে এর চেয়ে ভালো হতে হবে।</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>Classification-এ যে লেবেল অনুমান করা হয়, যেমন Yes/No।</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>রেকর্ডকে আগে থেকে জানা শ্রেণিগুলোর একটিতে ফেলা।</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>লেবেল ছাড়া অনুরূপ রেকর্ডগুলোকে গ্রুপ করা।</td>
+</tr>
+<tr>
+<td>Concept hierarchy</td>
+<td>ডেটার স্তরবিন্যাস: শহর → দেশ, দিন → মাস → বছর।</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>X থাকা রেকর্ডের কত ভাগে Y-ও আছে: σ(X∪Y) / σ(X)।</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>মডেলের ঠিক ও ভুল উত্তরের ২×২ টেবিল: TP, FP, FN, TN।</td>
+</tr>
+<tr>
+<td>Cross-validation</td>
+<td>ডেটা k ভাগ করে পালা করে প্রতিটি ভাগে পরীক্ষা, তারপর গড় ফল।</td>
+</tr>
+<tr>
+<td>Cuboid</td>
+<td>Data cube-কে কোনো স্তরে যোগ করে পাওয়া ছোট কিউব; n dimension-এ 2ⁿটি।</td>
+</tr>
+<tr>
+<td>Data cube</td>
+<td>কয়েকটি dimension ধরে সাজানো measure-এর বহুমাত্রিক টেবিল।</td>
+</tr>
+<tr>
+<td>Data mart</td>
+<td>একটি বিভাগের জন্য warehouse-এর ছোট অংশ।</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>নানা উৎসের পরিষ্কার, সমন্বিত, ঐতিহাসিক ডেটার ভাণ্ডার, বিশ্লেষণের জন্য।</td>
+</tr>
+<tr>
+<td>DBSCAN</td>
+<td>ঘনত্বভিত্তিক clustering; ঘন এলাকাকে cluster বানায়, ফাঁকা জায়গার বিন্দুকে outlier ধরে; cluster সংখ্যা আগে বলতে হয় না।</td>
+</tr>
+<tr>
+<td>Decision tree</td>
+<td>প্রশ্নের গাছ আকারের model; প্রতিটি শাখায় একটি শর্ত, শেষে class।</td>
+</tr>
+<tr>
+<td>Dice</td>
+<td>কয়েকটি dimension-এ শর্ত দিয়ে ছোট sub-cube বের করা।</td>
+</tr>
+<tr>
+<td>Dimension</td>
+<td>যে দিক থেকে ডেটা ভাগ করে দেখা হয়: Product, Time, Region।</td>
+</tr>
+<tr>
+<td>Distributive measure</td>
+<td>টুকরোর ফল সরাসরি মিলিয়ে পাওয়া যায়: SUM, COUNT, MIN, MAX।</td>
+</tr>
+<tr>
+<td>Drill-down</td>
+<td>কম বিস্তারিত থেকে বেশি বিস্তারিতে যাওয়া: বছর → মাস।</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>ডেটার উৎসের কাছে রাখা ছোট কম্পিউটার, যেখানে প্রাথমিক যাচাই হয়।</td>
+</tr>
+<tr>
+<td>Entropy / Information gain</td>
+<td>Entropy হলো ডেটার মিশ্রতার মাপ; information gain হলো কোনো attribute দিয়ে ভাগ করলে মিশ্রতা কতটা কমে।</td>
+</tr>
+<tr>
+<td>ETL</td>
+<td>Extract, Transform, Load: উৎস থেকে ডেটা এনে পরিষ্কার করে warehouse-এ ভরা।</td>
+</tr>
+<tr>
+<td>Euclidean distance</td>
+<td>দুই বিন্দুর সরলরেখা দূরত্ব: √Σ(pᵢ − qᵢ)²।</td>
+</tr>
+<tr>
+<td>F1 score</td>
+<td>Precision ও recall-এর harmonic mean: 2PR / (P + R)।</td>
+</tr>
+<tr>
+<td>FP-Growth</td>
+<td>FP-tree গাছ বানিয়ে candidate ছাড়াই frequent itemset খোঁজার অ্যালগরিদম।</td>
+</tr>
+<tr>
+<td>Frequent itemset</td>
+<td>যে item-সেটের support minsup-এর সমান বা বেশি।</td>
+</tr>
+<tr>
+<td>Holistic measure</td>
+<td>পুরো ডেটা না দেখলে পাওয়া যায় না: MEDIAN, MODE, PERCENTILE।</td>
+</tr>
+<tr>
+<td>Imbalanced data</td>
+<td>এক শ্রেণি অন্যটির চেয়ে অনেক কম, যেমন ১% fraud।</td>
+</tr>
+<tr>
+<td>Isolation Forest</td>
+<td>Anomaly খোঁজার অ্যালগরিদম; এলোমেলো ভাগে যে বিন্দু খুব তাড়াতাড়ি আলাদা হয়ে যায় সেটিই anomaly।</td>
+</tr>
+<tr>
+<td>K-Means</td>
+<td>k টি কেন্দ্র ধরে প্রতিটি বিন্দুকে নিকটতম কেন্দ্রে রেখে বারবার কেন্দ্র হালনাগাদ করার clustering।</td>
+</tr>
+<tr>
+<td>KDD</td>
+<td>Knowledge Discovery in Databases: selection থেকে evaluation পর্যন্ত পুরো প্রক্রিয়া।</td>
+</tr>
+<tr>
+<td>Leakage</td>
+<td>মডেল এমন তথ্য দেখে ফেলা যা বাস্তবে অনুমানের সময় থাকবে না।</td>
+</tr>
+<tr>
+<td>Lift</td>
+<td>Confidence ভাগ s(Y); ১-এর বেশি মানে ইতিবাচক সম্পর্ক।</td>
+</tr>
+<tr>
+<td>LOF (Local Outlier Factor)</td>
+<td>একটি বিন্দুর আশপাশ তার প্রতিবেশীদের চেয়ে কতটা কম ঘন তা দেখে outlier খোঁজে।</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td>গড় পরম ভুল: ভুলগুলোর পরম মানের গড়।</td>
+</tr>
+<tr>
+<td>Measure</td>
+<td>কিউবের cell-এ থাকা সংখ্যা: Sales, Revenue, GPA।</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>ডেটা সম্পর্কে ডেটা: টেবিলের গঠন, উৎস, refresh সময়।</td>
+</tr>
+<tr>
+<td>Naïve Bayes</td>
+<td>সম্ভাবনার সূত্র (Bayes theorem) দিয়ে class অনুমান; ধরে নেয় attribute-গুলো একে অপরের থেকে স্বাধীন।</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>ভিন্ন স্কেলের সংখ্যাকে একই পরিসরে আনা, যেমন ০ থেকে ১।</td>
+</tr>
+<tr>
+<td>OLAP</td>
+<td>Online Analytical Processing: ঐতিহাসিক ডেটায় বহুমাত্রিক বিশ্লেষণ।</td>
+</tr>
+<tr>
+<td>OLTP</td>
+<td>Online Transaction Processing: দৈনন্দিন লেনদেন দ্রুত লেখা ও পড়া।</td>
+</tr>
+<tr>
+<td>One-hot encoding</td>
+<td>Category-কে ০/১ কলামে রূপান্তর: CSE → (1, 0), EEE → (0, 1)।</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Training ডেটা মুখস্থ করে নতুন ডেটায় খারাপ করা।</td>
+</tr>
+<tr>
+<td>Pivot</td>
+<td>কিউবের অক্ষ অদলবদল করে দেখা; ডেটা বদলায় না।</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>মডেল যাদের positive বলেছে তাদের কত ভাগ সত্যিই positive: TP / (TP + FP)।</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>আসল positive-এর কত ভাগ ধরা পড়েছে: TP / (TP + FN)।</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>একটি continuous সংখ্যা অনুমান করা।</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>ভুলের বর্গের গড়ের বর্গমূল; বড় ভুলকে বেশি শাস্তি দেয়।</td>
+</tr>
+<tr>
+<td>Roll-up</td>
+<td>বেশি বিস্তারিত থেকে কম বিস্তারিত স্তরে যোগ করা: মাস → বছর।</td>
+</tr>
+<tr>
+<td>Silhouette score</td>
+<td>Clustering-এর মান, −১ থেকে ১; ১-এর কাছে মানে ভালো আলাদা cluster।</td>
+</tr>
+<tr>
+<td>Slice</td>
+<td>একটি dimension-এর একটি মান বেঁধে কিউবের একটি পাতা বের করা।</td>
+</tr>
+<tr>
+<td>Star schema</td>
+<td>মাঝে fact table, চারপাশে dimension table; warehouse-এর প্রচলিত গঠন।</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>মোট রেকর্ডের কত ভাগে itemset আছে: σ(X∪Y) / N।</td>
+</tr>
+<tr>
+<td>SVM (Support Vector Machine)</td>
+<td>দুই শ্রেণির মাঝে সবচেয়ে চওড়া ফাঁক রেখে সীমারেখা টানে যে classifier।</td>
+</tr>
+<tr>
+<td>Test set</td>
+<td>Model তৈরিতে ব্যবহার না করা ডেটা, শুধু মূল্যায়নের জন্য।</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>Score-এর সীমা; এর ওপরে হলে positive ধরা হয়।</td>
+</tr>
+<tr>
+<td>Training set</td>
+<td>যে লেবেলসহ ডেটা থেকে model শেখে।</td>
+</tr>
+</tbody>
+</table>
 </main></body></html>
