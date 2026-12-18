@@ -992,6 +992,48 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 
 সামনের মুখ (front face) হলো Dhaka-র ডেটা; পেছনের দিকে স্তরগুলো Chattogram ও Khulna। তাই একটি সংখ্যা পড়তে তিনটি প্রশ্নের উত্তর লাগে: কোন পণ্য, কোন সময়, কোন অঞ্চল।
 
+#### কিউবের অংশগুলোর নাম, একটি উদাহরণে
+
+কিউব বুঝতে আগে কয়েকটি শব্দ পরিষ্কার হওয়া দরকার। পুরো অধ্যায়ে একটি ছোট কোম্পানির বিক্রি ধরে চলব: তিন রকম পণ্য, চারটি quarter, তিনটি অঞ্চল।
+
+| শব্দ | অর্থ | এই উদাহরণে |
+| --- | --- | --- |
+| Fact table | প্রতিটি ঘটনার (বিক্রির) জন্য এক সারি; dimension-এর key আর measure থাকে | প্রতিটি বিক্রি: কোন পণ্য, কবে, কোথায়, কত ইউনিট |
+| Dimension | যে দিক থেকে ডেটা দেখি; কিউবের একটি অক্ষ | Product, Time, Region |
+| Dimension table | একটি dimension-এর বিস্তারিত তথ্য | Product table: নাম, category, দাম |
+| Member | একটি dimension-এর একটি মান | TV, Q1, Dhaka |
+| Measure | যে সংখ্যা মাপি আর যোগ করি | Sales (ইউনিট) |
+| Cell | প্রতিটি dimension থেকে একটি করে member নিলে যে ঘর পাওয়া যায় | (Phone, Q3, Dhaka) = 350 |
+| Concept hierarchy | একটি dimension-এর স্তর, নিচ থেকে উপরে | Quarter → Year; City → Country |
+
+Cell সংখ্যা = প্রতিটি dimension-এর member সংখ্যার গুণফল: 3 × 4 × 3 = 36। প্রতিটি cell-এর মান fact table-এর অনেক সারি যোগ করে আসে:
+
+![Fact table-এর অনেক সারি যোগ হয়ে কিউবের একটি cell হয়](images/10-fact-to-cell.png)
+
+*Fact table-এর অনেক সারি যোগ হয়ে কিউবের একটি cell হয় (fact table থেকে cell · তিনটি সারি যোগ হয়ে একটি মান)*
+
+এই উদাহরণের পুরো কিউব নিচের তিনটি টেবিলে আছে, প্রতিটি অঞ্চলের জন্য একটি স্তর (সংখ্যা = বিক্রির ইউনিট)। পরের সব operation এই সংখ্যা দিয়েই দেখানো হবে।
+
+| Region = Dhaka | Q1 | Q2 | Q3 | Q4 |
+| --- | --- | --- | --- | --- |
+| TV | 120 | 95 | 140 | 160 |
+| Phone | 300 | 280 | 350 | 410 |
+| Laptop | 80 | 70 | 90 | 120 |
+
+| Region = Chattogram | Q1 | Q2 | Q3 | Q4 |
+| --- | --- | --- | --- | --- |
+| TV | 90 | 80 | 100 | 130 |
+| Phone | 210 | 190 | 240 | 280 |
+| Laptop | 60 | 55 | 70 | 85 |
+
+| Region = Khulna | Q1 | Q2 | Q3 | Q4 |
+| --- | --- | --- | --- | --- |
+| TV | 60 | 50 | 70 | 80 |
+| Phone | 150 | 140 | 170 | 200 |
+| Laptop | 40 | 35 | 45 | 60 |
+
+সব ৩৬টি cell যোগ করলে মোট বিক্রি 4905। এটাই কিউবের সবচেয়ে উপরের মান (apex)।
+
 ### ১১.২ Data Cube Aggregation ও Cuboid (স্লাইড ৬৮–৬৯)
 
 একই কিউবকে ভিন্ন স্তরে যোগ (aggregate) করলে ছোট ছোট কিউব বা **cuboid** পাওয়া যায়। nটি dimension থাকলে মোট cuboid = 2ⁿ। তিন dimension-এ 2³ = 8টি:
@@ -1003,13 +1045,45 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 | 2-D | (product, time), (product, region), (time, region) | দুটি dimension ধরে টেবিল |
 | 3-D (base) | (product, time, region) | সবচেয়ে বিস্তারিত, উপরের ছবির কিউব |
 
-![৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ](images/10-cuboid-lattice.png)
+![৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ](images/11-cuboid-lattice.png)
 
 *৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ (aggregate) (Cuboid lattice · ৩ dimension, ৮টি cuboid)*
 
 প্রতিটি রেখা একটি roll-up: নিচের cuboid থেকে একটি dimension বাদ দিয়ে যোগ করলে উপরের cuboid পাওয়া যায়। যেমন (product, time, region) থেকে region বাদ দিলে (product, time), আর সব বাদ দিলে শুধু একটি মোট সংখ্যা, all।
 
 উদাহরণ: ছবির Dhaka স্তরে Phone-এর চার quarter যোগ করলে 300 + 280 + 350 + 410 = 1340, এটি (product, region) cuboid-এর একটি cell।
+
+#### কয়টি cuboid হয়, আর কোনগুলো আগে থেকে হিসাব করে রাখব?
+
+Hierarchy না থাকলে n dimension থেকে 2ⁿটি cuboid হয়, কারণ প্রতিটি dimension-এর দুটি পছন্দ: রাখা বা বাদ দেওয়া। আমাদের উদাহরণে 2³ = 8। প্রতিটির cell সংখ্যা:
+
+| Cuboid | Cell সংখ্যা |
+| --- | --- |
+| (Product, Time, Region): base | 3 × 4 × 3 = 36 |
+| (Product, Time) | 3 × 4 = 12 |
+| (Product, Region) | 3 × 3 = 9 |
+| (Time, Region) | 4 × 3 = 12 |
+| (Product) | 3 |
+| (Time) | 4 |
+| (Region) | 3 |
+| (all): apex | 1 |
+| মোট | 80 |
+
+কোনো dimension-এ concept hierarchy থাকলে প্রতিটি স্তর আলাদা cuboid দেয়। তখন পাঠ্যবইয়ের (Han, Kamber ও Pei) সূত্র:
+
+![T = \prod_{i=1}^{n} (L_i + 1)](images/formula-07.png)
+
+এখানে L\_i = i-তম dimension-এর স্তর সংখ্যা (“all” বাদে), আর +1 হলো “all” স্তরের জন্য। উদাহরণ: Time-এ Quarter → Year (L = 2), Product-এ Product → Category (L = 2), Region-এ City → Division → Country (L = 3) হলে T = 3 × 3 × 4 = 36টি cuboid। Dimension বা স্তর একটু বাড়লেই সংখ্যা দ্রুত বাড়ে।
+
+তাই সব cuboid আগে থেকে হিসাব করে রাখা (materialize করা) সবসময় সম্ভব নয়। তিনটি পথ আছে:
+
+| পদ্ধতি | কী করে | সুবিধা | অসুবিধা |
+| --- | --- | --- | --- |
+| No materialization | কিছুই আগে হিসাব করে না | বাড়তি জায়গা লাগে না | প্রতিটি প্রশ্ন ধীর |
+| Full materialization | সব cuboid আগে হিসাব করে | সব প্রশ্ন দ্রুত | অনেক জায়গা ও সময় লাগে |
+| Partial materialization | বেশি ব্যবহৃত কিছু cuboid রাখে | জায়গা ও গতির ভারসাম্য | কোনগুলো রাখব তা বাছতে হয় |
+
+বাস্তবে partial materialization বেশি চলে। যে cuboid রাখা নেই, তা নিচের কোনো রাখা cuboid যোগ করে দ্রুত বের করা যায়। যেমন (Product)-এর মান (Product, Time) থেকে: Phone = 660 + 610 + 760 + 890 = 2920।
 
 ### ১১.৩ OLAP Operations (স্লাইড ৭০, ৭২)
 
@@ -1021,7 +1095,7 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 | Dice | দুই বা ততোধিক dimension-এ শর্ত দিয়ে ছোট sub-cube | Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}, Region ∈ {Dhaka, Khulna} |
 | Pivot (rotate) | অক্ষ অদলবদল, ডেটা একই থাকে | সারিতে Product, কলামে Region → সারিতে Region, কলামে Product |
 
-![পাঁচটি OLAP operation এক নজরে](images/11-olap-operations.png)
+![পাঁচটি OLAP operation এক নজরে](images/12-olap-operations.png)
 
 *পাঁচটি OLAP operation এক নজরে (পাঁচটি OLAP operation · কী বদলায় তা ছবিতে)*
 
@@ -1051,6 +1125,125 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 | Dhaka | 120 | 300 |
 | Khulna | 60 | 150 |
 
+### ১১.৩ক একই উদাহরণে প্রতিটি operation, সংখ্যা দিয়ে
+
+উপরের ছকে বলা হয়েছে কোন operation কী করে। এখানে ১১.১-এর তিন অঞ্চলের টেবিল ধরে প্রতিটি operation হাতে কষে দেখব, যাতে বোঝা যায় কোন সংখ্যা কোথা থেকে এলো। আগে এক নজরে দেখে নাও, প্রতিটি operation কিউবের আকার কীভাবে বদলায়:
+
+![প্রতিটি operation কিউবের আকার আলাদাভাবে বদলায়](images/13-operation-shapes.png)
+
+*প্রতিটি operation কিউবের আকার আলাদাভাবে বদলায় (operation অনুযায়ী কিউবের আকার · ৬টি পথ)*
+
+#### ১. Roll-up: বিস্তারিত থেকে সারাংশে
+
+Roll-up দুইভাবে হয়।
+
+**(ক) Concept hierarchy ধরে উপরে ওঠা: Quarter → Year।** প্রতিটি পণ্য-অঞ্চলের চারটি quarter যোগ হয়। যেমন Phone, Dhaka: 300 + 280 + 350 + 410 = 1340। ফলে ৩৬টি cell থেকে ৯টি থাকে:
+
+| Year মোট | Dhaka | Chattogram | Khulna |
+| --- | --- | --- | --- |
+| TV | 515 | 400 | 260 |
+| Phone | 1340 | 920 | 660 |
+| Laptop | 360 | 270 | 180 |
+
+Time dimension এখনও আছে, শুধু Quarter স্তর থেকে Year স্তরে উঠেছে।
+
+**(খ) একটি dimension পুরো বাদ দেওয়া: Region → all।** তিন অঞ্চলের মান যোগ হয়। যেমন Phone, Q1: 300 + 210 + 150 = 660। ফল হলো 2-D cuboid (Product, Time):
+
+| সব অঞ্চল | Q1 | Q2 | Q3 | Q4 | বছর |
+| --- | --- | --- | --- | --- | --- |
+| TV | 270 | 225 | 310 | 370 | 1175 |
+| Phone | 660 | 610 | 760 | 890 | 2920 |
+| Laptop | 180 | 160 | 205 | 265 | 810 |
+
+আরও roll-up করতে থাকলে শেষে apex-এ পৌঁছায়: 1175 + 2920 + 810 = 4905।
+
+**কখন লাগে:** ম্যানেজার যখন বড় ছবি চান, যেমন "এ বছর কোন পণ্য সবচেয়ে বেশি বিক্রি হলো?" উত্তর: Phone, 2920 ইউনিট।
+
+#### ২. Drill-down: সারাংশ থেকে বিস্তারিতে
+
+Drill-down roll-up-এর ঠিক উল্টো। Phone, Dhaka-র বছরের 1340 ভেঙে আবার quarter-এ যায়: 300, 280, 350, 410। এখন দেখা যায় Q2 (280) সবচেয়ে দুর্বল, যা বছরের মোট দেখে বোঝা যেত না। বাদ দেওয়া dimension ফিরিয়ে আনাও drill-down: (Product, Time) থেকে আবার Region যোগ করলে Phone Q1-এর 660 ভেঙে হয় Dhaka 300, Chattogram 210, Khulna 150।
+
+**শর্ত:** বিস্তারিত ডেটা warehouse-এ রাখা থাকতে হবে। শুধু quarter-ভিত্তিক ডেটা রাখা থাকলে মাসে drill-down করা যাবে না।
+
+#### ৩. Slice: একটি dimension-এ একটি মান
+
+একটি dimension একটি মানে আটকে দিলে কিউব থেকে একটি পাতলা স্তর বেরিয়ে আসে, ফল একটি 2-D টেবিল। Region = Dhaka দিলে ফল ১১.১-এর Dhaka টেবিলটাই। অন্য দিক থেকেও কাটা যায়, যেমন Time = Q1:
+
+| Q1 | Dhaka | Chattogram | Khulna |
+| --- | --- | --- | --- |
+| TV | 120 | 90 | 60 |
+| Phone | 300 | 210 | 150 |
+| Laptop | 80 | 60 | 40 |
+
+Slice-এর পর বাঁধা dimension আর অক্ষ থাকে না, শুধু শর্ত হয়ে যায়। তাই ৩টি dimension থেকে ২টি থাকে, আর ৩৬টি cell থেকে ৯টি (Time = Q1) বা ১২টি (Region = Dhaka)। SQL-এ এটা একটি WHERE শর্ত: `WHERE quarter = 'Q1'`।
+
+#### ৪. Dice: কয়েকটি dimension-এ মানের সেট
+
+Dice-এ দুই বা ততোধিক dimension-এ একসাথে শর্ত দিই, প্রতিটিতে এক বা একাধিক মান। উদাহরণ: Region ∈ {Dhaka, Khulna}, Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}। ফল 2 × 2 × 2 = 8টি cell-এর ছোট কিউব:
+
+| Dhaka | Q1 | Q2 |
+| --- | --- | --- |
+| TV | 120 | 95 |
+| Phone | 300 | 280 |
+
+| Khulna | Q1 | Q2 |
+| --- | --- | --- |
+| TV | 60 | 50 |
+| Phone | 150 | 140 |
+
+**Slice আর dice-এর পার্থক্য:**
+
+| বিষয় | Slice | Dice |
+| --- | --- | --- |
+| শর্ত | একটি dimension-এ একটি মান | কয়েকটি dimension-এ মানের সেট |
+| ফলের dimension | একটি কমে (3 → 2) | একই থাকে (3 → 3) |
+| ফল দেখতে | টেবিল (পাতলা স্তর) | ছোট কিউব (sub-cube) |
+| SQL | `WHERE region = 'Dhaka'` | `WHERE region IN (…) AND product IN (…) AND quarter IN (…)` |
+
+#### ৫. Pivot: অক্ষ ঘোরানো
+
+Pivot কোনো সংখ্যা যোগ বা বাদ দেয় না। কোন dimension সারিতে আর কোনটি কলামে, শুধু তা অদলবদল করে। বছরের মোট দিয়ে:
+
+| আগে | Dhaka | Chattogram | Khulna |
+| --- | --- | --- | --- |
+| TV | 515 | 400 | 260 |
+| Phone | 1340 | 920 | 660 |
+| Laptop | 360 | 270 | 180 |
+
+| পরে | TV | Phone | Laptop |
+| --- | --- | --- | --- |
+| Dhaka | 515 | 1340 | 360 |
+| Chattogram | 400 | 920 | 270 |
+| Khulna | 260 | 660 | 180 |
+
+"আগে" টেবিলে একটি পণ্যকে অঞ্চলভেদে তুলনা করা সহজ; "পরে" টেবিলে একটি অঞ্চলের ভেতরে পণ্যগুলো তুলনা করা সহজ। সংখ্যা একই থাকে, প্রশ্ন অনুযায়ী সাজানো বদলায়।
+
+#### ৬. বাস্তবে operation-গুলো পরপর চলে
+
+একজন analyst সাধারণত একটি operation-এ থামেন না। ধরো প্রশ্ন: "কোথায় আর কখন Phone কম বিক্রি হচ্ছে?"
+
+![একটি প্রশ্নের উত্তরে operation-গুলো পরপর চলে](images/14-operation-chain.png)
+
+*একটি প্রশ্নের উত্তরে operation-গুলো পরপর চলে (একটি প্রশ্নের উত্তরে চারটি operation পরপর)*
+
+1. **Roll-up** (Quarter → Year): Phone-এর বছরের মোট Dhaka 1340, Chattogram 920, Khulna 660। খুলনা সবচেয়ে কম।
+2. **Slice** (Region = Khulna): শুধু খুলনার টেবিল নিই।
+3. **Drill-down** (Year → Quarter): খুলনায় Phone 150, 140, 170, 200। Q2 সবচেয়ে কম।
+4. **Pivot**: Quarter সারিতে আর Product কলামে সাজিয়ে রিপোর্ট বানাই।
+
+ফল: "খুলনায় Q2-তে Phone-এর বিক্রি সবচেয়ে কম (140)"। কিউবে সব যোগফল আগেই রাখা থাকে, তাই প্রতিটি ধাপের উত্তর সাথে সাথে আসে।
+
+#### ৭. এক নজরে: কোন operation-এ কী বদলায়
+
+| Operation | কিউবের আকার | Cell সংখ্যা | Dimension সংখ্যা |
+| --- | --- | --- | --- |
+| Roll-up (Quarter → Year) | 3 × 4 × 3 → 3 × 1 × 3 | 36 → 9 | 3 থাকে, Time এখন Year স্তরে |
+| Roll-up (Region বাদ) | 3 × 4 × 3 → 3 × 4 | 36 → 12 | 3 → 2 |
+| Drill-down (Year → Quarter) | 3 × 1 × 3 → 3 × 4 × 3 | 9 → 36 | একই |
+| Slice (Region = Dhaka) | 3 × 4 × 3 → 3 × 4 | 36 → 12 | 3 → 2 |
+| Dice (২টি করে মান) | 3 × 4 × 3 → 2 × 2 × 2 | 36 → 8 | 3 → 3 |
+| Pivot | একই, অক্ষ ঘোরানো | একই | একই |
+
 ### ১১.৪ Roll-up: দৈনিক থেকে মাসিক (স্লাইড ৭১)
 
 একটি দোকান তিন দিনে 100, 120 ও 80 ইউনিট বিক্রি করেছে।
@@ -1077,7 +1270,7 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 | Algebraic | কয়েকটি distributive measure দিয়ে একটি সূত্রে ফল | AVERAGE = SUM / COUNT, VARIANCE |
 | Holistic | পুরো ডেটা না দেখলে ফল পাওয়া যায় না | MEDIAN, MODE, PERCENTILE |
 
-![দুটি প্রশ্নেই measure-এর ধরন ঠিক হয়](images/12-measure-types.png)
+![দুটি প্রশ্নেই measure-এর ধরন ঠিক হয়](images/15-measure-types.png)
 
 *দুটি প্রশ্নেই measure-এর ধরন ঠিক হয় (Measure-এর ধরন চেনার flowchart)*
 
@@ -1089,7 +1282,7 @@ Data cube এই সমস্যার সমাধান: আগে থেক�
 
 **Algebraic উদাহরণ (স্লাইড ৭৫):** কোম্পানির গড় বেতন চাই। প্রতি বিভাগে SUM(বেতন) ও COUNT(কর্মী) রাখো, পরে সব বিভাগের SUM যোগ করে সব COUNT-এর যোগফল দিয়ে ভাগ করো। Variance-এর জন্য তিনটি distributive measure লাগে (SUM, SUM of squares, COUNT):
 
-![\text{Variance} = \frac{\sum x^2 - \frac{(\sum x)^2}{N}}{N}](images/formula-07.png)
+![\text{Variance} = \frac{\sum x^2 - \frac{(\sum x)^2}{N}}{N}](images/formula-08.png)
 
 **Holistic উদাহরণ:** টুকরো A = {1, 2, 9}, median 2; টুকরো B = {3, 4, 5}, median 4। পুরো ডেটা {1, 2, 3, 4, 5, 9}-এর median = (3 + 4)/2 = 3.5। শুধু 2 ও 4 জানলে 3.5 বের করা অসম্ভব; সব মান সাজিয়ে দেখতেই হবে। তাই holistic measure কিউবে আগে থেকে হিসাব করে রাখা কঠিন, সাধারণত approximation ব্যবহার হয়।
 
@@ -1101,7 +1294,7 @@ Class A: ১০ জন, গড় 80। Class B: ৩০ জন, গড় 60।
 2. সঠিক পদ্ধতি (weighted): (10×80 + 30×60) / 40 = (800 + 1800) / 40 = **65**।
 3. কারণ: Class B-তে ছাত্র তিনগুণ, তাই তাদের গড়ের ওজন বেশি। তাই কিউবে গ্রুপের SUM ও COUNT রাখো, শুধু গড় নয়।
 
-![গড় মেলাতে SUM ও COUNT মেলাও, গড় নয়](images/13-avg-of-avg.png)
+![গড় মেলাতে SUM ও COUNT মেলাও, গড় নয়](images/16-avg-of-avg.png)
 
 *গড় মেলাতে SUM ও COUNT মেলাও, গড় নয় (গড়ের গড় কেন ভুল · SUM ও COUNT দিয়ে সঠিক উপায়)*
 
@@ -1197,7 +1390,7 @@ Primitive ইনপুট, সীমাবদ্ধতা (constraint) ও প�
 
 Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো **concept hierarchy**: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।
 
-![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/14-concept-hierarchy.png)
+![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/17-concept-hierarchy.png)
 
 *শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)*
 
@@ -1393,7 +1586,7 @@ analyze-এর পরে class attribute লেখা হয়, অর্থা
 
 ### ১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)
 
-![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/15-dm-system-architecture.png)
+![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/18-dm-system-architecture.png)
 
 *ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)*
 
