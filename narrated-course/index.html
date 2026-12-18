@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data mining narrated course</title>
+<meta name="claude:search" content="A narrated, animated walkthrough of an introductory Data Mining and Warehousing course in fourteen chapters: KDD, mining tasks, classification, clustering, association rules, evaluation, data warehouses, OLTP and OLAP, data cubes, mining primitives, DMQL and system architecture. Each scene animates a diagram while a Bangla or English voice-over and captions explain it. Chapter chips, play, previous and next controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bdb2);--green:#00a862;--deep:#06311f;--mist:light-dark(#eafaf2,#0d2218);--rule:light-dark(#d5e6dc,#1f3a2c);--hi:#ffd84a;--red:#e0322b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+:lang(bn){font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero h1{font:700 clamp(28px,4.6vw,46px)/1.05 "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 4px}
+.hero .meta{margin:0 0 14px;opacity:.92}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.chips button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.chips button.on{background:#fff;color:var(--deep);border-color:#fff}
+.stage{background:var(--deep);color:#fff;border-radius:14px;padding:22px clamp(12px,3vw,28px);min-height:360px;display:flex;flex-direction:column;justify-content:center;margin-top:10px;overflow:hidden}
+.stage h2{font:700 clamp(20px,2.6vw,26px)/1.2 "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 16px}
+#vis{transition:opacity .35s}
+#vis.fade{opacity:0}
+.dim .n,.dim tr.r,.dim .cell,.dim .ln,.dim .lay{opacity:.38}
+.n,.lay,.cell,tr.r,.ln{transition:opacity .4s,transform .4s,background .4s,border-color .4s}
+.n{background:#fff;color:var(--deep);border:3px solid transparent;border-radius:10px;padding:10px 12px;text-align:center}
+.n b{display:block;font:700 15px/1.2 "Space Grotesk",sans-serif}
+.n small{display:block;font-size:13px;color:#3d5a4b;margin-top:3px}
+.dim .n.on,.n.on,.dim .lay.on,.lay.on,.dim .cell.on,.cell.on,.dim tr.r.on,tr.r.on,.dim .ln.on,.ln.on{opacity:1}
+.n.on{border-color:var(--hi);background:#fff7d1;transform:translateY(-3px)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.flow .ar{color:var(--hi);font-weight:700;font-size:20px}
+.col{flex-direction:column;flex-wrap:nowrap}
+.col .n{width:min(100%,380px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grp{font-size:13px;color:var(--hi);font-weight:600;margin:0 0 4px}
+.lay{margin:0 auto 6px;background:#fff;color:var(--deep);border-radius:8px;padding:8px 10px;text-align:center;font-weight:600;font-size:14px;border:3px solid transparent}
+.lay.on{border-color:var(--hi);background:#fff7d1}
+.lay span{font-weight:400;color:#3d5a4b}
+table.v{border-collapse:collapse;width:100%;font-size:15px}
+table.v th,table.v td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.2);text-align:left}
+table.v th{color:var(--hi)}
+tr.r.on td{background:rgba(255,216,74,.18)}
+.it{display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(255,255,255,.14);margin:2px;font-size:14px}
+.it.on{background:var(--hi);color:var(--deep);font-weight:700}
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
+.mx div{padding:8px;text-align:center;font-size:14px}
+.cell{background:#fff;color:var(--deep);border-radius:10px;border:3px solid transparent}
+.cell b{display:block;font:700 28px/1.1 "Space Grotesk",sans-serif}
+.cell.on{border-color:var(--hi);background:#fff7d1}
+pre.code{margin:0;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.ln{display:block;padding:0 8px;border-radius:4px}
+.ln.on{background:rgba(255,216,74,.25);color:var(--hi)}
+.tree{display:grid;gap:10px}
+.tree .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.tree .lv{font-size:13px;color:var(--hi);width:100%;text-align:center}
+.tree .n{padding:6px 10px}
+.tree .n b{font-size:13px}
+svg{display:block;width:100%;height:auto}
+.vnote{text-align:center;color:var(--hi);font-weight:600;margin-top:8px;min-height:1.4em}
+</style>
+<section class="band hero">
+ <div class="wrap">
+  <h1 id="title">Data Mining ও Warehousing: পুরো স্লাইড, ধাপে ধাপে</h1>
+  <p class="meta" id="meta"></p>
+  <div class="chips" id="chips"></div>
+  <div class="stage"><h2 id="chH"></h2><div id="vis"></div><div class="vnote" id="vnote"></div></div>
+ </div>
+</section>
+
+<style>
+.cap{background:var(--mist)}
+.capbox{font-size:clamp(18px,2.4vw,22px);line-height:1.6;min-height:5.4em;margin:0 0 16px;max-width:72ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.ctl button.main{background:var(--ink);color:var(--bg)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.ctl .lang button{border:0;border-radius:0}
+.ctl .lang button[aria-pressed=true]{background:var(--green);color:#fff}
+.steps{display:flex;gap:5px;margin:14px 0 4px}
+.steps span{height:6px;flex:1;border-radius:3px;background:var(--rule);transition:background .3s}
+.steps span.on{background:var(--green)}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+</style>
+<section class="band cap">
+ <div class="wrap">
+  <p class="capbox" id="cap" aria-live="polite"></p>
+  <div class="ctl">
+   <button class="main" id="play">▶ চালাও</button>
+   <button id="prev" aria-label="Previous">‹</button>
+   <button id="next" aria-label="Next">›</button>
+   <div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="true" lang="bn">বাংলা</button><button id="len" aria-pressed="false" lang="en">English</button></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <p class="note" id="note"></p>
+ </div>
+</section>
+
+<script>
+{
+const N=(id,b,bn,en)=>({id,b,bn,en});
+const C=[
+{bn:'১. পরিচিতি',en:'1. Introduction',sl:'1–16',
+ vis:{type:'pyr',lay:[['dec','Decision Making','End User'],['pre','Data Presentation','Business Analyst'],['min','Data Mining','Data Analyst'],['exp','Data Exploration','Data Analyst'],['dw','Preprocessing, Data Warehouse','DBA'],['src','Data Sources','Paper, files, web, databases']]},
+ sc:[
+ {hl:['src'],bn:'এই কোর্স CSE 6310, Data Mining and Warehousing। আজ সব জায়গায় ডেটা তৈরি হয়: সুপারশপের বিল, bKash লেনদেন, সেন্সর, সোশ্যাল মিডিয়া।',en:'This is CSE 6310, Data Mining and Warehousing. Data is created everywhere today: supermarket bills, mobile payments, sensors and social media.'},
+ {hl:['min'],bn:'কিন্তু কাঁচা ডেটা নিজে কিছু বলে না। Data Mining হলো বিপুল ডেটা থেকে নতুন, অজানা ও কাজের প্যাটার্ন খুঁজে বের করা।',en:'But raw data says nothing by itself. Data mining means finding new, previously unknown and useful patterns in large amounts of data.'},
+ {hl:['exp','min'],bn:'শুধু ডেটা খুঁজে আনা, যেমন customer 472-এর কেনাকাটা দেখাও, এটা retrieval। আর আচরণ অনুযায়ী কাস্টমার গ্রুপ করো, এটা mining, কারণ উত্তর আগে থেকে জানা নেই।',en:'Fetching data, like showing customer 472’s purchases, is retrieval. Grouping customers by behaviour is mining, because the answer is not known in advance.'},
+ {hl:['min'],bn:'ভালো প্যাটার্নের চারটি গুণ। Valid: নতুন ডেটাতেও খাটে। Novel: আগে জানা ছিল না। Useful: কাজে লাগানো যায়। Understandable: মানুষ বুঝতে পারে।',en:'A good pattern has four qualities. Valid: it holds on new data. Novel: it was not known before. Useful: you can act on it. Understandable: people can interpret it.'},
+ {hl:['dec','pre'],bn:'Business Intelligence-এ নিচে থাকে ডেটার উৎস, তারপর warehouse, তারপর অনুসন্ধান ও mining, আর একদম ওপরে সিদ্ধান্ত। যত ওপরে, সিদ্ধান্তে তত বেশি সাহায্য।',en:'In business intelligence, data sources sit at the bottom, then the warehouse, then exploration and mining, and decisions at the top. The higher the layer, the more it supports decisions.'},
+ {hl:[],bn:'কেন দরকার? ডেটা বিশাল, high-dimensional, নানা ধরনের আর ছড়ানো। পুরনো পদ্ধতিতে কাজ হয় না। তাই statistics, machine learning আর database মিলে তৈরি হয়েছে Data Mining।',en:'Why do we need it? Data today is huge, high dimensional, heterogeneous and distributed, so older methods fail. Data mining combines statistics, machine learning and databases to cope.'}]},
+{bn:'২. KDD প্রক্রিয়া',en:'2. The KDD process',sl:'17–20',
+ vis:{type:'flow',n:[N('data','Data','কাঁচা ডেটা','raw data'),N('sel','Selection','বাছাই','choose'),N('pre','Preprocessing','পরিষ্কার','clean'),N('tr','Transformation','রূপান্তর','reshape'),N('dm','Data Mining','প্যাটার্ন খোঁজা','find patterns'),N('ev','Evaluation','যাচাই','check'),N('kn','Knowledge','জ্ঞান','knowledge')]},
+ sc:[
+ {hl:[],bn:'KDD মানে Knowledge Discovery in Databases, প্রশ্ন থেকে জ্ঞান পর্যন্ত পুরো যাত্রা। Data Mining তার মাঝের একটি ধাপ মাত্র।',en:'KDD, Knowledge Discovery in Databases, is the whole journey from question to knowledge. Data mining is just one step in the middle.'},
+ {hl:['sel'],bn:'Selection: প্রশ্নের সাথে প্রাসঙ্গিক ডেটা বাছাই করা, যেমন শুধু দুই হাজার চব্বিশ সালে ভর্তি হওয়া ছাত্রদের রেকর্ড।',en:'Selection: pick the data relevant to the question, for example only students admitted in 2024.'},
+ {hl:['pre'],bn:'Preprocessing: ভুল, ফাঁকা ঘর আর duplicate ঠিক করা। মনে রাখো, garbage in, garbage out।',en:'Preprocessing: fix errors, missing values and duplicates. Remember: garbage in, garbage out.'},
+ {hl:['tr'],bn:'Transformation: ডেটাকে অ্যালগরিদমের উপযোগী রূপে আনা, যেমন উপস্থিতির দিন সংখ্যাকে শতাংশে রূপান্তর।',en:'Transformation: reshape the data for the algorithm, for example converting days attended into a percentage.'},
+ {hl:['dm'],bn:'Data Mining: অ্যালগরিদম চালিয়ে প্যাটার্ন খোঁজা, যেমন কে ফেল করতে পারে তা অনুমান।',en:'Data mining: run algorithms to find patterns, for example predicting who might fail.'},
+ {hl:['ev','kn'],bn:'Evaluation: প্যাটার্ন সত্যিই কাজের কি না যাচাই করে জ্ঞান হিসেবে উপস্থাপন। প্রক্রিয়াটা পুনরাবৃত্তিমূলক, দরকারে আগের ধাপে ফেরা যায়।',en:'Evaluation: check whether the patterns are truly useful and present them as knowledge. The process is iterative; you can go back to earlier steps.'},
+ {hl:['ev'],bn:'বিশ্ববিদ্যালয়ের উদাহরণে সাবধান: যারা টিউটোরিয়ালে যায় তারা বেশি পাস করে, কিন্তু হয়তো পরিশ্রমী ছাত্ররাই টিউটোরিয়ালে যায়। Association মানে causation নয়।',en:'In the university example, students who attend tutorials pass more often, but perhaps hard-working students are the ones who attend. Association is not causation.'}]},
+{bn:'৩. Mining-এর কাজ',en:'3. Mining tasks',sl:'21–25',
+ vis:{type:'grid',g:[['Predictive',[N('cls','Classification','ক্যাটাগরি অনুমান','predict a category'),N('reg','Regression','সংখ্যা অনুমান','predict a number'),N('fc','Forecasting','ভবিষ্যতের মান','predict the future')]],['Descriptive',[N('clu','Clustering','গ্রুপ খোঁজা','find groups'),N('asc','Association','একসাথে ঘটে','co-occurrence'),N('ano','Anomaly','অস্বাভাবিক ধরা','flag the unusual')]]]},
+ sc:[
+ {hl:[],bn:'Data Mining-এর কাজ দুই ভাগে। Predictive অজানা মান অনুমান করে। Descriptive ডেটার ভেতরের গঠন বর্ণনা করে।',en:'Mining tasks come in two families. Predictive tasks estimate unknown values. Descriptive tasks describe the structure inside the data.'},
+ {hl:['cls','reg','fc'],bn:'Classification একটা category বলে, যেমন ইমেইল spam কি না। Regression একটা সংখ্যা বলে, যেমন বাড়ির দাম। Forecasting ভবিষ্যতের মান বলে।',en:'Classification predicts a category, such as spam or not. Regression predicts a number, such as a house price. Forecasting predicts future values.'},
+ {hl:['clu','asc','ano'],bn:'Clustering লেবেল ছাড়াই গ্রুপ খোঁজে। Association rule একসাথে ঘটা জিনিস খোঁজে। Anomaly detection অস্বাভাবিক কিছু ধরে।',en:'Clustering finds groups without labels. Association rules find things that occur together. Anomaly detection flags unusual cases.'},
+ {hl:['cls','clu','ano'],bn:'অনুশীলন: ছাত্র পাস করবে কি না, classification। কোর্সগুলোকে এনরোলমেন্ট অনুযায়ী গ্রুপ করা, clustering। অস্বাভাবিক এনরোলমেন্ট ধরা, anomaly detection।',en:'Exercise: will a student pass? Classification. Group courses by enrolment pattern? Clustering. Find unusual enrolment activity? Anomaly detection.'},
+ {hl:['reg','fc'],bn:'সময়ভিত্তিক ডেটায় random split করলে ভবিষ্যতের তথ্য training-এ ঢুকে যায়। তাই সময় অনুযায়ী ভাগ করো, শুধু training ডেটা দিয়ে normalize করো, আর আগামীকাল সমান আজ, এমন একটা baseline-এর সাথে তুলনা করো।',en:'With time-series data, a random split leaks the future into training. Split by time, fit normalization on training data only, and compare with a baseline that says tomorrow equals today.'}]},
+{bn:'৪. Classification',en:'4. Classification',sl:'26–29',
+ vis:{type:'flow',n:[N('tr','Training set','লেবেলসহ রেকর্ড','labelled records'),N('ln','Learn classifier','অ্যালগরিদম শেখে','algorithm learns'),N('md','Model','যেমন decision tree','e.g. decision tree'),N('ts','Test set','আগে দেখা হয়নি','unseen records'),N('ac','Accuracy','কতটা সঠিক','how correct')]},
+ sc:[
+ {hl:['tr'],bn:'Classification-এ লেবেলসহ রেকর্ড থাকে, একে বলে training set। একটা attribute হলো class, যেমন Cheat: Yes অথবা No।',en:'Classification starts with labelled records called the training set. One attribute is the class, for example Cheat: yes or no.'},
+ {hl:['ln','md'],bn:'অ্যালগরিদম একটা model শেখে। যেমন: refund থাকলে cheat নয়; বিবাহিত হলে cheat নয়; নাহলে আয় আশি হাজারের বেশি হলে cheat।',en:'The algorithm learns a model, for example: if refund, no cheat; if married, no cheat; otherwise cheat when income is above 80K.'},
+ {hl:['ts','ac'],bn:'তারপর model-কে আগে না-দেখা test set-এ পরীক্ষা করে accuracy মাপা হয়। Training আর test আলাদা না রাখলে model মুখস্থ করে ফেলে, একে বলে overfitting।',en:'The model is then tested on an unseen test set to measure accuracy. If training and test overlap, the model memorises; that is overfitting.'},
+ {hl:['md'],bn:'Classification-এর output একটা label, মাপা হয় precision, recall আর F1 দিয়ে। Regression-এর output একটা সংখ্যা, মাপা হয় MAE আর RMSE দিয়ে।',en:'Classification outputs a label, measured by precision, recall and F1. Regression outputs a number, measured by MAE and RMSE.'}]},
+{bn:'৫. Clustering',en:'5. Clustering',sl:'30–34',
+ vis:{type:'scatter'},
+ sc:[
+ {st:'raw',bn:'Collaborative filtering অন্যদের পছন্দ দিয়ে তোমার পছন্দ অনুমান করে। যাদের রুচি তোমার মতো, তাদের রেটিং বেশি গুরুত্ব পায়। Netflix-এর recommendation এভাবেই কাজ করে।',en:'Collaborative filtering predicts your taste from other people’s ratings, weighting those whose taste resembles yours. That is how Netflix recommendations work.'},
+ {st:'clu',bn:'Clustering লেবেল ছাড়াই কাছাকাছি রেকর্ডগুলোকে এক গ্রুপে রাখে। এখানে প্রতিটি বিন্দু একজন কাস্টমার।',en:'Clustering puts nearby records into the same group without any labels. Each dot here is one customer.'},
+ {st:'intra',bn:'ভালো cluster মানে একই গ্রুপের বিন্দুগুলো কাছাকাছি, অর্থাৎ intra-cluster দূরত্ব ছোট।',en:'In a good clustering, points in the same group are close together: small intra-cluster distance.'},
+ {st:'inter',bn:'আর ভিন্ন গ্রুপগুলো দূরে দূরে, অর্থাৎ inter-cluster দূরত্ব বড়। দূরত্ব মাপা হয় সাধারণত Euclidean distance দিয়ে।',en:'And different groups are far apart: large inter-cluster distance. Distance is usually measured with Euclidean distance.'},
+ {st:'clu',bn:'Classification-এ লেবেল আগে থেকে জানা, তাই এটা supervised। Clustering-এ লেবেল নেই, তাই unsupervised।',en:'Classification uses known labels, so it is supervised. Clustering has no labels, so it is unsupervised.'}]},
+{bn:'৬. Association rules',en:'6. Association rules',sl:'35–37',
+ vis:{type:'bask',t:[['Bread','Milk'],['Bread','Diaper','Beer','Eggs'],['Milk','Diaper','Beer','Coke'],['Bread','Milk','Diaper','Beer'],['Bread','Milk','Diaper','Coke']]},
+ sc:[
+ {set:[],bn:'এখানে পাঁচটি বিল। Association rule খোঁজে কোন জিনিসগুলো প্রায়ই একসাথে কেনা হয়।',en:'Here are five bills. Association rules find items that are often bought together.'},
+ {set:['Milk','Diaper','Beer'],bn:'Milk, Diaper আর Beer একসাথে আছে পাঁচটির মধ্যে দুটি বিলে। তাই support হলো দুই ভাগ পাঁচ, মানে চল্লিশ শতাংশ।',en:'Milk, Diaper and Beer appear together in two of the five bills, so the support is two fifths, or 40 percent.'},
+ {set:['Milk','Diaper'],bn:'Milk আর Diaper আছে তিনটি বিলে, তার দুটিতে Beer-ও আছে। তাই rule Milk, Diaper থেকে Beer-এর confidence হলো দুই ভাগ তিন, প্রায় সাতষট্টি শতাংশ।',en:'Milk and Diaper appear in three bills, and two of those also contain Beer. So the rule Milk, Diaper implies Beer has confidence two thirds, about 67 percent.'},
+ {set:['Beer'],bn:'Beer এমনিতেই পাঁচটির মধ্যে তিনটিতে আছে। Lift হলো confidence ভাগ Beer-এর support, প্রায় এক দশমিক এক। Lift একের বেশি মানে সম্পর্ক ইতিবাচক।',en:'Beer appears in three of five bills anyway. Lift is confidence divided by the support of Beer, about 1.11. Lift above one means a positive association.'},
+ {set:['Diaper','Beer'],bn:'মনে রাখো, rule মানে কারণ নয়। Diaper কেনা Beer কেনার কারণ নয়।',en:'Remember: a rule is not a cause. Buying diapers does not cause buying beer.'}]},
+{bn:'৭. Evaluation',en:'7. Evaluation',sl:'38–41',
+ vis:{type:'mx'},
+ sc:[
+ {hl:[],bn:'Confusion matrix দেখায় মডেল কোথায় ঠিক, কোথায় ভুল। এখানে একশোটি লেনদেন, তার বিশটি আসল fraud।',en:'A confusion matrix shows where the model is right and wrong. Here there are 100 transactions, 20 of them real fraud.'},
+ {hl:['tp','fp'],bn:'Precision: মডেল যাদের fraud বলেছে তাদের কতজন সত্যিই fraud। আঠারো ভাগ ছাব্বিশ, প্রায় শূন্য দশমিক ছয় নয়।',en:'Precision: of the cases the model called fraud, how many really are? 18 out of 26, about 0.69.'},
+ {hl:['tp','fn'],bn:'Recall: আসল fraud-এর কতগুলো ধরা পড়েছে। আঠারো ভাগ বিশ, অর্থাৎ শূন্য দশমিক নয়।',en:'Recall: of the real frauds, how many were caught? 18 out of 20, which is 0.9.'},
+ {hl:['tp','tn'],bn:'Accuracy নব্বই শতাংশ শুনতে ভালো। কিন্তু যে মডেল সবসময় ঠিক আছে বলে, তারও accuracy আশি শতাংশ, অথচ সে একটাও fraud ধরে না। তাই imbalanced ডেটায় শুধু accuracy দেখো না।',en:'Accuracy of 90 percent sounds good, but a model that always says legitimate gets 80 percent while catching no fraud at all. On imbalanced data, never rely on accuracy alone.'},
+ {hl:['fn','fp'],bn:'কোন ভুলের দাম বেশি, তা দেখে threshold ঠিক করো। Fraud ফসকানো দামি হলে threshold কমাও, false alarm দামি হলে বাড়াও।',en:'Set the threshold by which mistake costs more. If missed fraud is expensive, lower it; if false alarms are expensive, raise it.'},
+ {hl:[],bn:'Data Mining-এর চ্যালেঞ্জ: বিশাল ও high-dimensional ডেটা, noise আর ফাঁকা মান, বিচিত্র ধরনের ডেটা, আর গোপনীয়তা রক্ষা।',en:'The main challenges: huge and high-dimensional data, noise and missing values, diverse data types, and protecting privacy.'}]},
+{bn:'৮. Data Warehouse',en:'8. Data warehouse',sl:'42–50',
+ vis:{type:'grid',g:[['Inmon',[N('sub','Subject-oriented','বিষয়ভিত্তিক','by subject'),N('int','Integrated','এক ফরম্যাট','one format'),N('tv','Time-variant','বহু বছরের ইতিহাস','years of history'),N('nv','Non-volatile','বদলায় না','never updated')]]]},
+ sc:[
+ {hl:[],bn:'Data warehouse হলো নানা উৎসের ডেটা এক জায়গায়, পরিষ্কার ও সাজানো, বহু বছরের ইতিহাসসহ রাখার ভাণ্ডার। যেমন একটা লাইব্রেরি, যেখানে নানা প্রকাশনীর বই এক নিয়মে সাজানো।',en:'A data warehouse stores data from many sources in one place, cleaned and organised, with years of history. Think of a library where books from many publishers are shelved by one system.'},
+ {hl:['sub'],bn:'Inmon-এর সংজ্ঞায় চারটি বৈশিষ্ট্য। প্রথম, subject-oriented: ডেটা সাজানো customer, product, sales-এর মতো বিষয় অনুযায়ী, দৈনন্দিন লেনদেন অনুযায়ী নয়।',en:'Inmon’s definition has four properties. First, subject-oriented: data is organised by subjects such as customer, product and sales, not by daily transactions.'},
+ {hl:['int'],bn:'দ্বিতীয়, integrated: নানা উৎসের ডেটা এক ফরম্যাটে আনা। এক জায়গায় লিঙ্গ M আর F, আরেক জায়গায় এক আর শূন্য; warehouse-এ সব এক রকম।',en:'Second, integrated: data from different sources is converted to one format. One source codes gender as M and F, another as 1 and 0; in the warehouse they match.'},
+ {hl:['tv'],bn:'তৃতীয়, time-variant: পাঁচ থেকে দশ বছরের ইতিহাস থাকে, প্রতিটি key-তে সময় থাকে। তাই মাসিক বা বার্ষিক প্রবৃদ্ধি দেখা যায়।',en:'Third, time-variant: it keeps five to ten years of history and every key carries time, so monthly or yearly growth can be tracked.'},
+ {hl:['nv'],bn:'চতুর্থ, non-volatile: একবার লোড হলে ডেটা আর বদলায় না। শুধু দুটি কাজ হয়: initial loading আর access।',en:'Fourth, non-volatile: once loaded, data is not changed. Only two operations happen: initial loading and access.'}]},
+{bn:'৯. Architecture ও ETL',en:'9. Architecture and ETL',sl:'51–57',
+ vis:{type:'flow',n:[N('src','Data sources','Operational DB, ফাইল','operational DBs, files'),N('etl','ETL','তোলা, পরিষ্কার, ভরা','extract, clean, load'),N('dw','Data warehouse','marts, metadata','marts, metadata'),N('olap','OLAP server','কিউব','cubes'),N('fe','Front-end tools','query, report, mining','query, report, mining')]},
+ sc:[
+ {hl:['src','etl'],bn:'উৎস থেকে ডেটা আসে ETL দিয়ে। Extract মানে তোলা, তারপর cleaning, transform মানে এক ফরম্যাটে আনা, load মানে warehouse-এ ভরা, আর refresh মানে নিয়মিত হালনাগাদ।',en:'Data flows in from the sources through ETL: extract, clean, transform into one format, load into the warehouse, and refresh it regularly.'},
+ {hl:['dw'],bn:'নিচের স্তরে থাকে warehouse, data mart আর metadata। Metadata হলো ডেটা সম্পর্কে ডেটা, যেমন কোন কলাম কোন উৎস থেকে এসেছে।',en:'The bottom tier holds the warehouse, data marts and metadata. Metadata is data about data, such as which source a column came from.'},
+ {hl:['olap'],bn:'মাঝের স্তরে OLAP server ডেটাকে কিউব আকারে সাজায়, যাতে দ্রুত বিশ্লেষণ করা যায়।',en:'The middle tier is the OLAP server, which arranges the data as cubes for fast analysis.'},
+ {hl:['fe'],bn:'ওপরের স্তরে front-end tools: query, report, analysis আর data mining।',en:'The top tier holds the front-end tools: query, reporting, analysis and data mining.'},
+ {hl:['dw'],bn:'তিনটি warehouse model। Enterprise warehouse পুরো প্রতিষ্ঠানের জন্য। Data mart একটি বিভাগের জন্য। Virtual warehouse ডেটা কপি না করে দরকারের সময় নানা উৎস থেকে দেখায়।',en:'There are three warehouse models. An enterprise warehouse serves the whole organisation, a data mart serves one department, and a virtual warehouse queries the sources on demand without copying the data.'}]},
+{bn:'১০. OLTP বনাম OLAP',en:'10. OLTP vs OLAP',sl:'58–66',
+ vis:{type:'cmp',h:['','OLTP','OLAP'],r:[['Goal','Record transactions','Analyse data'],['Queries','Short insert / update','Aggregations, joins'],['Data','Current','Current + historical'],['Users','Clerks, apps','Analysts, managers'],['Schema','Normalised','Star, multidimensional']]},
+ sc:[
+ {hl:[],bn:'OLTP হলো দোকানের ক্যাশ কাউন্টার, আর OLAP হলো মালিকের বছরশেষের হিসাবের খাতা।',en:'OLTP is the shop’s checkout counter; OLAP is the owner’s year-end ledger.'},
+ {hl:[0,1],bn:'OLTP প্রতিটি লেনদেন লেখে: ছোট insert আর update, প্রতি সেকেন্ডে হাজার বার। OLAP লক্ষ লক্ষ সারি যোগ করে বিশ্লেষণ করে।',en:'OLTP records each transaction with short inserts and updates, thousands per second. OLAP adds up millions of rows to analyse them.'},
+ {hl:[2,3],bn:'OLTP বর্তমান ডেটা নিয়ে কাজ করে, ব্যবহারকারী ক্যাশিয়ার বা ব্যাংক টেলার। OLAP ঐতিহাসিক ডেটা দেখে, ব্যবহারকারী ম্যানেজার আর analyst।',en:'OLTP works on current data for cashiers and bank tellers. OLAP looks at historical data for managers and analysts.'},
+ {hl:[4],bn:'নতুন কেনাকাটা লেখা হলো OLTP, আর অঞ্চল অনুযায়ী বার্ষিক বিক্রি হলো OLAP। বিশ্লেষণ আলাদা জায়গায় চালানো হয়, যাতে ক্যাশ কাউন্টার ধীর না হয়।',en:'Recording a new purchase is OLTP; annual sales by region is OLAP. Analysis runs on a separate store so the checkout never slows down.'}]},
+{bn:'১১. Data Cube',en:'11. Data cube',sl:'67–80',
+ vis:{type:'cube'},
+ sc:[
+ {op:'base',bn:'Data cube-এ তিনটি dimension: Product, Time আর Region। প্রতিটি cell-এ থাকে একটি measure, যেমন Sales।',en:'This data cube has three dimensions: Product, Time and Region. Each cell holds a measure, here Sales.'},
+ {op:'roll',bn:'Roll-up মানে উপরের স্তরে যোগ করা। Quarter থেকে Year: Phone-এর চার quarter মিলে মোট এক হাজার তিনশো চল্লিশ। উল্টোটা, আরও বিস্তারিত দেখা, হলো drill-down।',en:'Roll-up adds values to a higher level. Quarter to year: Phone’s four quarters sum to 1,340. The reverse, going into more detail, is drill-down.'},
+ {op:'slice',bn:'Slice মানে একটি dimension-এর একটি মান বেঁধে দেওয়া, যেমন Region সমান Dhaka। কিউব থেকে একটা টুকরো বেরিয়ে আসে।',en:'Slice fixes one value of one dimension, such as Region equals Dhaka, cutting one layer out of the cube.'},
+ {op:'dice',bn:'Dice মানে একাধিক dimension-এ শর্ত দিয়ে ছোট কিউব বানানো, যেমন TV আর Phone, শুধু Q1 আর Q2।',en:'Dice sets conditions on several dimensions to get a smaller cube, such as TV and Phone in Q1 and Q2 only.'},
+ {op:'pivot',bn:'Pivot মানে অক্ষ ঘুরিয়ে দেখা, যেমন সারিতে Product আর কলামে Region অদলবদল। ডেটা একই থাকে।',en:'Pivot rotates the view, for example swapping Product rows with Region columns. The data stays the same.'},
+ {op:'base',bn:'Measure তিন ধরনের: SUM-এর মতো distributive, AVERAGE-এর মতো algebraic, আর MEDIAN-এর মতো holistic। গড়ের গড় নিও না: দশজনের গড় আশি আর ত্রিশজনের গড় ষাট হলে সঠিক গড় পঁয়ষট্টি, সত্তর নয়।',en:'Measures are distributive like SUM, algebraic like AVERAGE, or holistic like MEDIAN. Never average averages: ten students at 80 and thirty at 60 give 65 overall, not 70.'}]},
+{bn:'১২. Mining primitives',en:'12. Mining primitives',sl:'81–100',
+ vis:{type:'flow',n:[N('d','Task-relevant data','কোন ডেটা','which data'),N('k','Kind of knowledge','কী খুঁজব','what to find'),N('b','Background knowledge','আগের জ্ঞান','what we know'),N('i','Interestingness','কোনটা রাখব','what to keep'),N('p','Presentation','কীভাবে দেখাব','how to show')]},
+ sc:[
+ {hl:[],bn:'Data mining primitive হলো একটা mining কাজের পাঁচটি মৌলিক অংশ। এগুলো মিলেই একটি mining query তৈরি হয়।',en:'Data mining primitives are the five building blocks of a mining task. Together they form a mining query.'},
+ {hl:['d'],bn:'Task-relevant data: কোন ডেটা, কোন attribute, কোন শর্তে। যেমন churn অনুমানে কেনার হার কাজের, কিন্তু customer ID অপ্রাসঙ্গিক।',en:'Task-relevant data: which data, which attributes, under which conditions. For predicting churn, purchase frequency matters but customer ID does not.'},
+ {hl:['k'],bn:'Kind of knowledge: কী খুঁজব, association, classification না clustering।',en:'Kind of knowledge: what to look for, such as association, classification or clustering.'},
+ {vis:'tree',hl:[],bn:'Background knowledge-এর সবচেয়ে শক্তিশালী রূপ concept hierarchy: শহর থেকে রাজ্য, রাজ্য থেকে দেশ। এর চার ধরন: schema, set-grouping, operation-derived আর rule-based।',en:'The most powerful background knowledge is a concept hierarchy: city to state to country. Its four types are schema, set-grouping, operation-derived and rule-based.'},
+ {hl:['i'],bn:'Interestingness measure: support বা confidence-এর threshold দিয়ে অপ্রয়োজনীয় প্যাটার্ন ছাঁকা। মনে রাখো, ঘন ঘন ঘটা মানেই মূল্যবান নয়।',en:'Interestingness: thresholds on support or confidence filter out unimportant patterns. Remember, frequent does not mean valuable.'},
+ {hl:['p'],bn:'Presentation: ফল কীভাবে দেখাবে, টেবিল, চার্ট বা decision tree।',en:'Presentation: how to show the results, as tables, charts or decision trees.'}]},
+{bn:'১৩. DMQL',en:'13. DMQL',sl:'101–108',
+ vis:{type:'code',l:['use database Supermarket_db','use hierarchy location_h for address','mine associations as bread_butter','in relevance to item_name','from transactions where year = 2026','with support threshold = 5%','with confidence threshold = 60%','display as rules']},
+ sc:[
+ {hl:[],bn:'DMQL হলো SQL-এর মতো একটি ভাষা। SQL সারি ফেরত দেয়, DMQL প্যাটার্ন ফেরত দেয়।',en:'DMQL is a language like SQL. SQL returns rows; DMQL returns patterns.'},
+ {hl:[0,3,4],bn:'Use database, in relevance to, from আর where: এগুলো task-relevant data বলে দেয়।',en:'Use database, in relevance to, from and where specify the task-relevant data.'},
+ {hl:[2],bn:'Mine associations: কী ধরনের জ্ঞান চাই।',en:'Mine associations states the kind of knowledge we want.'},
+ {hl:[1],bn:'Use hierarchy: background knowledge, মানে concept hierarchy।',en:'Use hierarchy supplies background knowledge, a concept hierarchy.'},
+ {hl:[5,6],bn:'With threshold: interestingness measure।',en:'With threshold sets the interestingness measures.'},
+ {hl:[7],bn:'Display as: ফল কীভাবে দেখাবে। অর্থাৎ পাঁচটি primitive-ই DMQL-এর এক একটি অংশ।',en:'Display as sets the presentation. So each of the five primitives is one part of a DMQL query.'}]},
+{bn:'১৪. System architecture',en:'14. System architecture',sl:'109–117',
+ vis:{type:'col',n:[N('gui','GUI','চার্ট ও টেবিল','charts and tables'),N('ev','Pattern evaluation','ফল ছাঁকা','filter results'),N('en','Data mining engine','অ্যালগরিদম','algorithms'),N('sv','Database / warehouse server','ডেটা রাখা','store and serve'),N('pp','Preprocessing','cleaning, integration','cleaning, integration'),N('src','Data sources','DB, warehouse, web','DB, warehouse, web')]},
+ sc:[
+ {hl:['src','pp'],bn:'নিচ থেকে শুরু: ডেটার উৎস, তারপর preprocessing, মানে cleaning আর integration।',en:'From the bottom: data sources, then preprocessing, meaning cleaning and integration.'},
+ {hl:['sv'],bn:'Database বা warehouse server প্রক্রিয়াকৃত ডেটা রাখে আর দেয়।',en:'The database or warehouse server stores and serves the processed data.'},
+ {hl:['en'],bn:'মূল অংশ mining engine: classification, clustering আর Apriori-র মতো অ্যালগরিদম চালায়।',en:'The core is the mining engine, which runs algorithms like classifiers, clustering and Apriori.'},
+ {hl:['ev','gui'],bn:'Pattern evaluation support, confidence বা silhouette score দিয়ে ফল ছাঁকে, আর GUI চার্ট আর টেবিলে দেখায়।',en:'Pattern evaluation filters results by support, confidence or silhouette score, and the GUI shows them as charts and tables.'},
+ {hl:['en','sv'],bn:'Database-এর সাথে কতটা জোড়া, তার চার ধরন: no, loose, semi-tight আর tight coupling। Loose-এ ডেটা বের করে আলাদা চালানো হয়; tight-এ mining database-এরই অংশ।',en:'Coupling with the database comes in four kinds: none, loose, semi-tight and tight. Loose exports data and mines it separately; tight makes mining part of the database.'},
+ {hl:[],bn:'সিস্টেম হতে পারে centralized, distributed বা cloud-ভিত্তিক। অনেক জায়গার সেন্সর আর দুর্বল নেটওয়ার্ক হলে edge-এ যাচাই আর buffering, আর বড় বিশ্লেষণ cloud-এ।',en:'Systems can be centralized, distributed or cloud based. With sensors at many sites and weak networks, validate and buffer at the edge and run heavy analysis in the cloud.'}]}
+];
+const U={bn:{play:'▶ চালাও',pause:'❚❚ থামাও',again:'↺ আবার শুরু',meta:(c,s,n,sl)=>`অধ্যায় ${c}/১৪ · দৃশ্য ${s}/${n} · স্লাইড ${sl}`,title:'Data Mining ও Warehousing: পুরো স্লাইড, ধাপে ধাপে',nov:'এই ডিভাইসে বাংলা কণ্ঠ (voice) পাওয়া যায়নি, তাই শুধু লেখা চলছে। Android-এ Settings → Text-to-speech-এ Google-এর বাংলা ভাষা যোগ করলে কণ্ঠ শোনা যাবে।'},
+ en:{play:'▶ Play',pause:'❚❚ Pause',again:'↺ Start over',meta:(c,s,n,sl)=>`Chapter ${c}/14 · scene ${s}/${n} · slides ${sl}`,title:'Data Mining and Warehousing: the whole deck, step by step',nov:'No English voice was found on this device, so captions are playing without sound.'}};
+const bnd=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=i=>document.getElementById(i);
+let lang='bn',c=0,s=0,playing=false,tok=0,timer=null,voices=[],done=false,shown='';
+const synth=window.speechSynthesis||null;
+const lv=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};lv();if(synth)synth.onvoiceschanged=lv;
+const voice=l=>voices.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+const sub=n=>n[lang];
+function flowH(v){const lay=v.type==='col'?'flow col':'flow';const ar=v.type==='col'?'↑':'→';
+ return`<div class="${lay}">`+v.n.map((n,k)=>(k?`<span class="ar">${ar}</span>`:'')+`<div class="n" data-k="${n.id}"><b>${n.b}</b><small>${sub(n)}</small></div>`).join('')+'</div>'}
+function gridH(v){return v.g.map(([g,ns])=>`<p class="grp">${g}</p><div class="grid" style="margin-bottom:12px">${ns.map(n=>`<div class="n" data-k="${n.id}"><b>${n.b}</b><small>${sub(n)}</small></div>`).join('')}</div>`).join('')}
+function pyrH(v){return v.lay.map(([k,a,b],i)=>`<div class="lay" data-k="${k}" style="width:${40+i*12}%">${a} <span>· ${b}</span></div>`).join('')}
+function cmpH(v){return`<div style="overflow-x:auto"><table class="v"><tr>${v.h.map(h=>`<th>${h}</th>`).join('')}</tr>${v.r.map((r,i)=>`<tr class="r" data-k="${i}">${r.map((x,j)=>j?`<td>${x}</td>`:`<th>${x}</th>`).join('')}</tr>`).join('')}</table></div>`}
+function baskH(v){return`<div style="overflow-x:auto"><table class="v"><tr><th>Bill</th><th>Items</th></tr>${v.t.map((r,i)=>`<tr class="r" data-k="${i}"><th>${i+1}</th><td>${r.map(x=>`<span class="it" data-i="${x}">${x}</span>`).join('')}</td></tr>`).join('')}</table></div>`}
+function mxH(){const L=lang==='bn'?['আসল fraud','আসল ঠিক','মডেল: fraud','মডেল: ঠিক']:['Actual fraud','Actual legit','Predicted fraud','Predicted legit'];
+ return`<div class="mx"><div></div><div>${L[2]}</div><div>${L[3]}</div><div style="align-self:center">${L[0]}</div><div class="cell" data-k="tp"><b>18</b>TP</div><div class="cell" data-k="fn"><b>2</b>FN</div><div style="align-self:center">${L[1]}</div><div class="cell" data-k="fp"><b>8</b>FP</div><div class="cell" data-k="tn"><b>72</b>TN</div></div>`}
+function codeH(v){return`<pre class="code">${v.l.map((x,i)=>`<span class="ln" data-k="${i}">${x}</span>`).join('')}</pre>`}
+function treeH(){const R=[['Level 0',['all']],['Level 1',['Canada','USA']],['Level 2',['British Columbia','Ontario','New York','Illinois']],['Level 3',['Victoria','Vancouver','Toronto','Ottawa','New York','Buffalo','Chicago']]];
+ return`<div class="tree">${R.map(([l,xs])=>`<div class="row"><span class="lv">${l}</span>${xs.map(x=>`<div class="n"><b>${x}</b></div>`).join('')}</div>`).join('')}</div>`}
+const CL=[[150,120],[380,210],[600,110]],OFF=[[-30,-18],[-12,22],[8,-30],[24,6],[-26,14],[14,28],[32,-14],[0,0],[-8,-6],[18,-24]],COL=['#ffd84a','#5fd0ff','#ff8a80'];
+function scatH(st){const raw=st==='raw';let h=`<svg viewBox="0 0 760 300" role="img" aria-label="Customer clusters">`;
+ CL.forEach(([x,y],k)=>{if(!raw)h+=`<circle cx="${x}" cy="${y}" r="62" fill="${COL[k]}" fill-opacity=".1" stroke="${COL[k]}" stroke-dasharray="4 4"/>`;OFF.forEach(([a,b])=>h+=`<circle cx="${x+a}" cy="${y+b}" r="6" fill="${raw?'#fff':COL[k]}"/>`)});
+ if(st==='intra')h+=`<line x1="120" y1="102" x2="138" y2="142" stroke="#fff" stroke-width="3"/><text x="150" y="215" text-anchor="middle" fill="#fff" font-size="16">intra: ${lang==='bn'?'ছোট':'small'}</text>`;
+ if(st==='inter')h+=`<g stroke="#fff" stroke-width="2" stroke-dasharray="7 5"><line x1="150" y1="120" x2="380" y2="210"/><line x1="380" y1="210" x2="600" y2="110"/><line x1="150" y1="120" x2="600" y2="110"/></g><text x="375" y="98" text-anchor="middle" fill="#fff" font-size="16">inter: ${lang==='bn'?'বড়':'large'}</text>`;
+ return h+'</svg>'}
+const VAL=[[120,95,140,160],[300,280,350,410],[80,70,90,120]];
+function cubeH(op){const x0=150,y0=130,w=70,h=44;const on=(r,q)=>op==='slice'||(op==='roll'&&r===1)||(op==='dice'&&r<2&&q<2);
+ const piv=op==='pivot';const P=['TV','Phone','Laptop'];let g=`<svg viewBox="0 0 760 330" role="img" aria-label="Data cube"><g fill="none" stroke="rgba(255,255,255,.7)"><polygon points="${x0},${y0} ${x0+280},${y0} ${x0+388},${y0-72} ${x0+108},${y0-72}" fill="rgba(255,255,255,.06)"/><polygon points="${x0+280},${y0} ${x0+388},${y0-72} ${x0+388},${y0+60} ${x0+280},${y0+132}" fill="rgba(255,255,255,.06)"/><path d="M${x0+36} ${y0-24}H${x0+316}M${x0+72} ${y0-48}H${x0+352}M${x0+70} ${y0}L${x0+178} ${y0-72}M${x0+140} ${y0}L${x0+248} ${y0-72}M${x0+210} ${y0}L${x0+318} ${y0-72}M${x0+316} ${y0-24}V${y0+108}M${x0+352} ${y0-48}V${y0+84}M${x0+280} ${y0+44}L${x0+388} ${y0-28}M${x0+280} ${y0+88}L${x0+388} ${y0+16}"/></g>`;
+ for(let r=0;r<3;r++)for(let q=0;q<4;q++){const o=on(r,q);g+=`<rect x="${x0+q*w}" y="${y0+r*h}" width="${w}" height="${h}" fill="${o?'#ffd84a':'rgba(255,255,255,.1)'}" stroke="#fff"/><text x="${x0+q*w+35}" y="${y0+r*h+27}" text-anchor="middle" font-size="15" fill="${o?'#06311f':'#fff'}">${VAL[r][q]}</text>`}
+ g+=P.map((p,r)=>`<text x="${x0-10}" y="${y0+r*h+27}" text-anchor="end" font-size="15" fill="${piv?'#ffd84a':'#fff'}">${p}</text>`).join('');
+ g+=['Q1','Q2','Q3','Q4'].map((p,q)=>`<text x="${x0+q*w+35}" y="${y0+156}" text-anchor="middle" font-size="15" fill="#fff">${p}</text>`).join('');
+ g+=`<text x="${x0+140}" y="${y0+182}" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Time</text><text x="${x0-10}" y="${y0-12}" text-anchor="end" font-size="15" fill="#fff" font-weight="700">Product</text><g font-size="15" fill="${piv?'#ffd84a':'#fff'}"><text x="${x0+408}" y="${y0-40}" font-weight="700">Region</text><text x="${x0+408}" y="${y0-18}">${lang==='bn'?'সামনে':'front'}: Dhaka</text><text x="${x0+408}" y="${y0+4}">Chattogram</text><text x="${x0+408}" y="${y0+26}">Khulna</text></g>`;
+ return g+'</svg>'}
+const NOTE={roll:'Phone, Dhaka: 300 + 280 + 350 + 410 = 1340',slice:'Region = Dhaka',dice:'Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}',pivot:'Product ⇄ Region'};
+function renderVis(){
+ const ch=C[c],sc=ch.sc[s],vt=sc.vis||ch.vis.type,v=ch.vis,key=c+'|'+vt+'|'+lang+'|'+(sc.st||'')+'|'+(sc.op||'');
+ const box=$('vis');
+ const build=()=>{let h='';
+  if(vt==='tree')h=treeH();else if(v.type==='flow'||v.type==='col')h=flowH(v);else if(v.type==='grid')h=gridH(v);else if(v.type==='pyr')h=pyrH(v);else if(v.type==='cmp')h=cmpH(v);else if(v.type==='bask')h=baskH(v);else if(v.type==='mx')h=mxH();else if(v.type==='code')h=codeH(v);else if(v.type==='scatter')h=scatH(sc.st);else if(v.type==='cube')h=cubeH(sc.op);
+  box.innerHTML=h};
+ const mark=()=>{const hl=(sc.hl||[]).map(String);box.classList.toggle('dim',hl.length>0);
+  box.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',hl.includes(e.dataset.k)));
+  if(v.type==='bask'&&!sc.vis){const set=sc.set||[];box.classList.toggle('dim',set.length>0);
+   box.querySelectorAll('tr.r').forEach((tr,i)=>tr.classList.toggle('on',set.length>0&&set.every(x=>v.t[i].includes(x))));
+   box.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',set.includes(e.dataset.i)))}
+  $('vnote').textContent=NOTE[sc.op]||''};
+ const chapterChange=shown.split('|')[0]!==String(c);
+ if(key!==shown){if(chapterChange){box.classList.add('fade');setTimeout(()=>{build();mark();box.classList.remove('fade')},300)}else{build();mark()}shown=key}else mark();
+}
+function draw(){
+ const ch=C[c],sc=ch.sc[s],u=U[lang];
+ $('title').textContent=u.title;$('chH').textContent=ch[lang];
+ $('meta').textContent=lang==='bn'?u.meta(bnd(c+1),bnd(s+1),bnd(ch.sc.length),bnd(ch.sl)):u.meta(c+1,s+1,ch.sc.length,ch.sl);
+ $('chips').innerHTML=C.map((x,k)=>`<button data-c="${k}" class="${k===c?'on':''}">${x[lang]}</button>`).join('');
+ {const b=$('chips').querySelector('.on');if(b)$('chips').scrollLeft=b.offsetLeft-$('chips').offsetLeft-16}
+ $('steps').innerHTML=ch.sc.map((_,k)=>`<span class="${k<=s?'on':''}"></span>`).join('');
+ $('cap').textContent=sc[lang];$('cap').lang=lang;
+ renderVis();ui();
+}
+function ui(){const u=U[lang];document.documentElement.lang=lang;
+ $('lbn').setAttribute('aria-pressed',lang==='bn');$('len').setAttribute('aria-pressed',lang==='en');
+ $('play').textContent=playing?u.pause:(done?u.again:u.play)}
+function stop(){playing=false;tok++;clearTimeout(timer);try{synth&&synth.cancel()}catch(e){}ui()}
+function speak(txt,my,end){
+ const v=voice(lang);$('note').textContent=v?'':U[lang].nov;
+ if(!synth||!v){timer=setTimeout(()=>my===tok&&end(),Math.max(4500,txt.length*(lang==='bn'?75:60)));return}
+ try{synth.cancel()}catch(e){}
+ const parts=txt.split(/(?<=[.!?।])\s+/).filter(Boolean);
+ parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.voice=v;u.lang=v.lang;u.rate=lang==='bn'?.95:1;
+  if(k===parts.length-1){u.onend=()=>{if(my===tok)timer=setTimeout(()=>my===tok&&end(),700)};u.onerror=u.onend}
+  synth.speak(u)});
+}
+function step(d){let nc=c,ns=s+d;if(ns>=C[nc].sc.length){nc++;ns=0}if(ns<0){nc--;ns=nc>=0?C[nc].sc.length-1:0}
+ if(nc<0)return[0,0];if(nc>=C.length)return null;return[nc,ns]}
+function go(nc,ns,auto){c=nc;s=ns;done=false;draw();if(!auto)return;const my=++tok;
+ speak(C[c].sc[s][lang],my,()=>{const n=step(1);if(n)go(n[0],n[1],true);else{playing=false;done=true;ui()}})}
+$('play').onclick=()=>{if(playing){stop();return}playing=true;if(done){go(0,0,true);return}go(c,s,true)};
+const jump=n=>{if(!n)return;const p=playing;stop();if(p)playing=true;go(n[0],n[1],p)};
+$('next').onclick=()=>jump(step(1));$('prev').onclick=()=>jump(step(-1));
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)jump([+b.dataset.c,0])};
+const setLang=n=>{if(n===lang)return;const p=playing;stop();lang=n;if(p)playing=true;go(c,s,p)};
+$('lbn').onclick=()=>setLang('bn');$('len').onclick=()=>setLang('en');
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')jump(step(1));if(e.key==='ArrowLeft')jump(step(-1))});
+window.claude?.hot?.snapshot(()=>({lang,c,s}));
+const start=d=>{if(d&&d.lang)lang=d.lang;if(Number.isInteger(d?.c)&&C[d.c])c=d.c;if(Number.isInteger(d?.s)&&C[c].sc[d.s])s=d.s;go(c,s,false)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

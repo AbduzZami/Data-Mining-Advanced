@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud threshold explainer</title>
+<meta name="claude:search" content="A narrated, animated explainer of how a classification threshold trades precision against recall. Six transactions sit on a 0 to 1 score line; a threshold line slides to flag them, live counters show caught frauds, misses, false alarms and cost. Voice-over and captions in Bangla and English, with a slider to try any threshold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bdb2);--green:#00a862;--mist:light-dark(#eafaf2,#0d2218);--rule:light-dark(#d5e6dc,#1f3a2c);--fraud:#e0322b;--legit:light-dark(#ffffff,#eef6f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+:lang(bn),.bn{font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero h1{font:700 clamp(30px,5vw,48px)/1.05 "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 6px}
+.hero p{margin:0 0 22px;max-width:60ch;opacity:.92}
+.stage{position:relative;background:#06311f;border-radius:14px;padding:64px 28px 124px}
+.axis{position:relative;height:4px;background:rgba(255,255,255,.35);border-radius:2px}
+.zone{position:absolute;top:-56px;bottom:-92px;right:-28px;background:rgba(224,50,43,.22);border-left:0;transition:left .9s ease,opacity .5s}
+.th{position:absolute;top:-60px;bottom:-92px;width:0;border-left:3px dashed #ffd84a;transition:left .9s ease,opacity .5s}
+.th span{position:absolute;top:-4px;left:6px;white-space:nowrap;color:#ffd84a;font:600 14px/1 Inter,sans-serif}
+.dot{position:absolute;top:-17px;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Space Grotesk",sans-serif;border:2px solid #fff;transition:transform .4s,box-shadow .4s}
+.dot.f{background:var(--fraud);color:#fff}
+.dot.l{background:#fff;color:#06311f}
+.dot.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);box-shadow:0 0 0 8px rgba(255,216,74,.45)}}
+.tag{position:absolute;white-space:nowrap;transform:translateX(-50%);font:600 13px/1.2 Inter,"Hind Siliguri",sans-serif;padding:3px 7px;border-radius:6px;color:#06311f;background:#fff}
+.tag.miss{background:#ffd84a}.tag.fa{background:#ffb4ae}.tag.ok{background:#b8f0d2}
+.ticks{position:absolute;left:28px;right:28px;bottom:14px;height:16px}
+.ticks b{position:absolute;transform:translateX(-50%);font:500 13px/1 Inter,sans-serif;color:rgba(255,255,255,.7)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;opacity:.95}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff}
+</style>
+<section class="band hero">
+ <div class="wrap">
+  <h1 id="title">Threshold বদলালে কী হয়?</h1>
+  <p id="sub">Fraud detection-এ precision, recall আর ভুলের খরচ</p>
+  <div class="stage" id="stage">
+   <div class="axis" id="axis">
+    <div class="zone" id="zone"></div>
+    <div class="th" id="th"><span id="thl"></span></div>
+    <div id="dots"></div>
+    <div id="tags"></div>
+   </div>
+   <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--fraud)"></i><span id="lgF">আসল fraud</span></span><span><i style="background:#fff"></i><span id="lgL">সাধারণ লেনদেন</span></span><span><i style="background:rgba(224,50,43,.45)"></i><span id="lgZ">flag করা অঞ্চল</span></span></div>
+ </div>
+</section>
+
+<style>
+.cap{background:var(--mist)}
+.capbox{font-size:clamp(18px,2.4vw,22px);line-height:1.6;min-height:5.2em;margin:0 0 18px;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.ctl button.main{background:var(--ink);color:var(--bg)}
+.ctl .lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.ctl .lang button{border:0;border-radius:0}
+.ctl .lang button[aria-pressed=true]{background:var(--green);color:#fff}
+.steps{display:flex;gap:6px;margin:16px 0 6px}
+.steps span{height:6px;flex:1;border-radius:3px;background:var(--rule);transition:background .3s}
+.steps span.on{background:var(--green)}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.try{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:18px}
+.try input{flex:1 1 220px;accent-color:var(--green);height:44px}
+.try output{font:700 18px/1 "Space Grotesk",sans-serif;min-width:3.5em}
+</style>
+<section class="band cap">
+ <div class="wrap">
+  <p class="capbox" id="cap" aria-live="polite"></p>
+  <div class="ctl">
+   <button class="main" id="play">▶ চালাও</button>
+   <button id="prev" aria-label="Previous">‹</button>
+   <button id="next" aria-label="Next">›</button>
+   <div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="true" class="bn">বাংলা</button><button id="len" aria-pressed="false">English</button></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <p class="note" id="note"></p>
+  <div class="try"><label for="slider" id="tryL">নিজে চেষ্টা করো: threshold</label><input type="range" id="slider" min="0.05" max="0.99" step="0.01" value="0.8"><output id="sv">0.80</output></div>
+ </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink)}
+.stats div{padding:16px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.stats b{display:block;font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--soft)}
+.stats .hot b{color:var(--green)}
+h2{font:700 clamp(22px,3vw,30px)/1.15 "Space Grotesk","Hind Siliguri",sans-serif;margin:34px 0 14px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:26px;background:var(--mist);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--fraud);transition:width .8s}
+.bar .t i.low{background:var(--green)}
+.bar strong{font:700 16px/1 "Space Grotesk",sans-serif;text-align:right}
+.costs.hl h2{color:var(--green)}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+</style>
+<section class="band">
+ <div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="costs" id="costs">
+   <h2 id="costH">মোট ভুলের খরচ</h2>
+   <div class="bars" id="bars"></div>
+   <p class="small" id="costN">ধরে নেওয়া: একটি fraud ফসকালে ৫০,০০০ টাকা ক্ষতি, একটি false alarm-এ ২০০ টাকা খরচ। সংখ্যাগুলো উদাহরণ।</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const T=[{id:'T1',s:.95,f:1},{id:'T2',s:.85,f:1},{id:'T3',s:.65,f:0},{id:'T4',s:.55,f:1},{id:'T5',s:.45,f:0},{id:'T6',s:.20,f:0}];
+const MISS=50000,FA=200;
+const L={
+ bn:{title:'Threshold বদলালে কী হয়?',sub:'Fraud detection-এ precision, recall আর ভুলের খরচ',play:'▶ চালাও',pause:'❚❚ থামাও',again:'↺ আবার',lgF:'আসল fraud',lgL:'সাধারণ লেনদেন',lgZ:'flag করা অঞ্চল',ok:'ধরা পড়েছে',fa:'false alarm',miss:'ফসকেছে',tryL:'নিজে চেষ্টা করো: threshold',costH:'মোট ভুলের খরচ',costN:'ধরে নেওয়া: একটি fraud ফসকালে ৫০,০০০ টাকা ক্ষতি, একটি false alarm-এ ২০০ টাকা খরচ। সংখ্যাগুলো উদাহরণ।',cur:'এখন',tk:'টাকা',
+  st:['ধরা পড়া fraud (TP)','ফসকানো fraud (FN)','False alarm (FP)','Precision','Recall'],
+  novoice:'এই ডিভাইসে বাংলা কণ্ঠ (voice) পাওয়া যায়নি, তাই শুধু লেখা চলছে। Android-এ Settings → Text-to-speech-এ Google-এর বাংলা ভাষা যোগ করলে কণ্ঠ শোনা যাবে।'},
+ en:{title:'What happens when the threshold moves?',sub:'Precision, recall and the cost of mistakes in fraud detection',play:'▶ Play',pause:'❚❚ Pause',again:'↺ Replay',lgF:'Real fraud',lgL:'Legitimate',lgZ:'Flagged zone',ok:'caught',fa:'false alarm',miss:'missed',tryL:'Try it yourself: threshold',costH:'Total cost of mistakes',costN:'Assumed: a missed fraud costs 50,000 Tk, a false alarm costs 200 Tk. Example numbers.',cur:'Now',tk:'Tk',
+  st:['Frauds caught (TP)','Frauds missed (FN)','False alarms (FP)','Precision','Recall'],
+  novoice:'No English voice was found on this device, so captions are playing without sound.'}
+};
+const S=[
+ {t:null,hl:['T1','T2','T4'],
+  bn:{c:'এখানে ছয়টি লেনদেন আছে। মডেল প্রতিটিকে ০ থেকে ১-এর মধ্যে একটি score দেয়: যত ডানে, তত সন্দেহজনক। লাল বৃত্তগুলো আসল fraud, সাদাগুলো সাধারণ লেনদেন।',
+      s:'এখানে ছয়টি লেনদেন আছে। মডেল প্রতিটিকে শূন্য থেকে এক পর্যন্ত একটি score দেয়। যত ডানে, তত সন্দেহজনক। লাল বৃত্তগুলো আসল fraud, সাদাগুলো সাধারণ লেনদেন।'},
+  en:{c:'Here are six transactions. The model gives each one a score from 0 to 1: the further right, the more suspicious. Red circles are real fraud; white ones are legitimate.'}},
+ {t:.7,hl:[],
+  bn:{c:'এবার আমরা একটি threshold বেছে নিই, এই হলুদ রেখা। রেখার ডানের যেকোনো লেনদেনকে মডেল fraud বলে flag করবে।',
+      s:'এবার আমরা একটি threshold বেছে নিই, এই হলুদ রেখা। রেখার ডানের যেকোনো লেনদেনকে মডেল fraud বলে flag করবে।'},
+  en:{c:'Now we choose a threshold: this yellow line. Any transaction to the right of the line gets flagged as fraud.'}},
+ {t:.8,hl:['T4'],hot:[0,1],
+  bn:{c:'Threshold ০.৮ হলে শুধু T1 আর T2 flag হয়। দুটোই আসল fraud, তাই precision = ২/২ = ১.০। কিন্তু T4 ফসকে যায়, তাই recall মাত্র ২/৩ = ০.৬৭।',
+      s:'Threshold শূন্য দশমিক আট হলে শুধু T1 আর T2 flag হয়। দুটোই আসল fraud, তাই precision এক। কিন্তু T4 ফসকে যায়, তাই recall মাত্র শূন্য দশমিক ছয় সাত।'},
+  en:{c:'At threshold 0.8, only T1 and T2 are flagged. Both are real fraud, so precision = 2/2 = 1.0. But T4 slips through, so recall is only 2/3 = 0.67.'}},
+ {t:.4,hl:['T3','T5'],hot:[2,3,4],
+  bn:{c:'Threshold কমিয়ে ০.৪ করলে তিনটি fraud-ই ধরা পড়ে: recall = ১.০। কিন্তু T3 আর T5 সাধারণ লেনদেন হয়েও flag হয়। এগুলো false alarm, তাই precision নেমে ৩/৫ = ০.৬।',
+      s:'Threshold কমিয়ে শূন্য দশমিক চার করলে তিনটি fraud-ই ধরা পড়ে, তাই recall এক। কিন্তু T3 আর T5 সাধারণ লেনদেন হয়েও flag হয়। এগুলো false alarm, তাই precision নেমে শূন্য দশমিক ছয়।'},
+  en:{c:'Lower it to 0.4 and all three frauds are caught: recall = 1.0. But T3 and T5 are legitimate and get flagged too. Those are false alarms, so precision drops to 3/5 = 0.6.'}},
+ {t:.6,hl:[],hot:[3,4],
+  bn:{c:'অর্থাৎ threshold কমালে recall বাড়ে কিন্তু precision কমে। বাড়ালে উল্টোটা হয়। দুটো একসাথে বাড়ানো যায় না, একটা বেছে নিতে হয়।',
+      s:'অর্থাৎ threshold কমালে recall বাড়ে, কিন্তু precision কমে। বাড়ালে উল্টোটা হয়। দুটো একসাথে বাড়ানো যায় না, একটা বেছে নিতে হয়।'},
+  en:{c:'So lowering the threshold raises recall but lowers precision. Raising it does the opposite. You cannot raise both at once; you have to choose.'}},
+ {t:.4,hl:[],cost:1,
+  bn:{c:'কোনটা বেছে নেব, তা ঠিক করে ভুলের খরচ। একটি fraud ফসকালে ক্ষতি ৫০,০০০ টাকা, একটি false alarm-এ খরচ ২০০ টাকা। ০.৮-এ মোট খরচ ৫০,০০০ টাকা, ০.৪-এ মাত্র ৪০০ টাকা। তাই এখানে কম threshold-ই ভালো।',
+      s:'কোনটা বেছে নেব, তা ঠিক করে ভুলের খরচ। একটি fraud ফসকালে ক্ষতি পঞ্চাশ হাজার টাকা। একটি false alarm-এ খরচ দুইশো টাকা। শূন্য দশমিক আটে মোট খরচ পঞ্চাশ হাজার টাকা, শূন্য দশমিক চারে মাত্র চারশো টাকা। তাই এখানে কম threshold-ই ভালো।'},
+  en:{c:'The cost of each mistake decides. A missed fraud costs 50,000 Tk; a false alarm costs about 200 Tk. At 0.8 the total cost is 50,000 Tk; at 0.4 it is just 400 Tk. So here the lower threshold wins.'}},
+ {t:.8,hl:['T3','T5'],
+  bn:{c:'কিন্তু false alarm যদি বেশি দামি হয়, যেমন বারবার কার্ড ব্লক হলে গ্রাহক ব্যাংক ছেড়ে দেয়, তাহলে threshold বাড়াতে হবে। ধোঁয়ার alarm-এর মতো: আগুন ফসকানোর দাম বেশি, তাই আমরা alarm সংবেদনশীল রাখি।',
+      s:'কিন্তু false alarm যদি বেশি দামি হয়, যেমন বারবার কার্ড ব্লক হলে গ্রাহক ব্যাংক ছেড়ে দেয়, তাহলে threshold বাড়াতে হবে। ধোঁয়ার alarm-এর মতো। আগুন ফসকানোর দাম বেশি, তাই আমরা alarm সংবেদনশীল রাখি।'},
+  en:{c:'But if false alarms were the expensive mistake, say blocked cards drive customers to another bank, you would raise the threshold. Think of a smoke alarm: missing a fire costs far more than a little noise, so we keep it sensitive.'}}
+];
+const $=i=>document.getElementById(i);
+let lang='bn',i=0,t=null,playing=false,tok=0,timer=null,voices=[];
+const synth=window.speechSynthesis||null;
+const lv=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
+lv();if(synth)synth.onvoiceschanged=lv;
+const voice=l=>voices.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+const fmt=n=>lang==='bn'?n.toLocaleString('bn-BD'):n.toLocaleString('en-US');
+const num=x=>x==null?'—':(lang==='bn'?x.toFixed(2).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):x.toFixed(2));
+function metrics(th){
+ if(th==null)return null;
+ let tp=0,fp=0,fn=0;
+ for(const r of T){const fl=r.s>=th;if(fl&&r.f)tp++;else if(fl)fp++;else if(r.f)fn++}
+ return{tp,fp,fn,p:tp+fp?tp/(tp+fp):null,r:tp/3,cost:fn*MISS+fp*FA};
+}
+$('ticks').innerHTML=[0,.2,.4,.6,.8,1].map(v=>`<b style="left:${v*100}%">${v}</b>`).join('');
+$('dots').innerHTML=T.map(r=>`<div class="dot ${r.f?'f':'l'}" id="d${r.id}" style="left:${r.s*100}%">${r.id}</div>`).join('');
+$('steps').innerHTML=S.map(()=>'<span></span>').join('');
+function draw(){
+ const l=L[lang],m=metrics(t),sc=S[i];
+ $('zone').style.left=t==null?'100%':t*100+'%';$('zone').style.opacity=t==null?0:1;
+ $('th').style.left=(t??.7)*100+'%';$('th').style.opacity=t==null?0:1;
+ $('thl').textContent='threshold '+(t==null?'':t.toFixed(2));
+ T.forEach(r=>$('d'+r.id).classList.toggle('pulse',sc&&sc.hl.includes(r.id)&&!manual));
+ $('tags').innerHTML=t==null?'':T.map((r,k)=>{const fl=r.s>=t;const c=fl&&r.f?'ok':fl?'fa':r.f?'miss':'';if(!c)return'';const w=c==='ok'?l.ok:c==='fa'?l.fa:l.miss;return`<span class="tag ${c}" style="left:${r.s*100}%;top:${k%2?52:26}px">${w}</span>`}).join('');
+ const vals=m?[m.tp,m.fn,m.fp,m.p,m.r]:[null,null,null,null,null];
+ $('stats').innerHTML=l.st.map((s,k)=>`<div class="${sc&&sc.hot&&sc.hot.includes(k)&&!manual?'hot':''}"><b>${vals[k]==null?'—':k<3?fmt(vals[k]):num(vals[k])}</b><span>${s}</span></div>`).join('');
+ const rows=[[.8,'0.8'],[.4,'0.4']];if(t!=null&&t!==.8&&t!==.4)rows.push([t,l.cur+' '+t.toFixed(2)]);
+ $('bars').innerHTML=rows.map(([v,lab])=>{const c=metrics(v).cost;return`<div class="bar"><span>threshold ${lab}</span><div class="t"><i class="${c<5000?'low':''}" style="width:${Math.max(1.5,c/MISS*100)}%"></i></div><strong>${fmt(c)} ${l.tk}</strong></div>`}).join('');
+ $('costs').classList.toggle('hl',!!(sc&&sc.cost)&&!manual);
+ [...$('steps').children].forEach((s,k)=>s.classList.toggle('on',k<=i));
+ $('cap').textContent=sc[lang].c;$('cap').lang=lang;
+ $('slider').value=t??.7;$('sv').textContent=(t??.7).toFixed(2);
+}
+let manual=false;
+function ui(){
+ const l=L[lang];document.documentElement.lang=lang;
+ for(const k of['title','sub','lgF','lgL','lgZ','tryL','costH','costN'])$(k).textContent=l[k];
+ $('lbn').setAttribute('aria-pressed',lang==='bn');$('len').setAttribute('aria-pressed',lang==='en');
+ $('play').textContent=playing?l.pause:(i===S.length-1&&done?l.again:l.play);
+}
+let done=false;
+function stop(){playing=false;tok++;clearTimeout(timer);try{synth&&synth.cancel()}catch(e){}ui()}
+function speak(txt,my,end){
+ const v=voice(lang);
+ $('note').textContent=v?'':L[lang].novoice;
+ if(!synth||!v){timer=setTimeout(()=>my===tok&&end(),Math.max(4500,txt.length*(lang==='bn'?75:60)));return}
+ try{synth.cancel()}catch(e){}
+ const parts=txt.split(/(?<=[.!?।])\s+/).filter(Boolean);
+ parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.voice=v;u.lang=v.lang;u.rate=lang==='bn'?.95:1;
+  if(k===parts.length-1){u.onend=()=>{if(my===tok)timer=setTimeout(()=>my===tok&&end(),600)};u.onerror=u.onend}
+  synth.speak(u)});
+}
+function go(k,auto){
+ i=Math.max(0,Math.min(S.length-1,k));t=S[i].t;manual=false;done=false;draw();ui();
+ if(!auto)return;const my=++tok;const sc=S[i];
+ speak(sc[lang].s||sc[lang].c,my,()=>{if(i<S.length-1)go(i+1,true);else{playing=false;done=true;ui()}});
+}
+$('play').onclick=()=>{if(playing){stop();return}playing=true;if(done)i=0;go(i,true)};
+$('next').onclick=()=>{const p=playing;stop();if(p)playing=true;go(i+1,p)};
+$('prev').onclick=()=>{const p=playing;stop();if(p)playing=true;go(i-1,p)};
+const setLang=n=>{if(n===lang)return;const p=playing;stop();lang=n;if(p)playing=true;draw();go(i,p)};
+$('lbn').onclick=()=>setLang('bn');$('len').onclick=()=>setLang('en');
+$('slider').oninput=e=>{stop();manual=true;t=+e.target.value;draw();ui()};
+window.claude?.hot?.snapshot(()=>({lang,i}));
+const start=d=>{if(d&&d.lang)lang=d.lang;if(d&&Number.isInteger(d.i))i=d.i;go(i,false)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
