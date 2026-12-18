@@ -91,7 +91,9 @@ Data Mining মানে বিশাল ডেটা থেকে এমন প
 
 ### ১.৮ Business Intelligence-এ Data Mining (স্লাইড ১৫)
 
-*Diagram: Data Mining বসে কাঁচা ডেটা ও সিদ্ধান্তের মাঝখানে (Business Intelligence-এর স্তর · নিচে ডেটা, উপরে সিদ্ধান্ত)*
+![Data Mining বসে কাঁচা ডেটা ও সিদ্ধান্তের মাঝখানে](images/01-bi-pyramid.png)
+
+*Data Mining বসে কাঁচা ডেটা ও সিদ্ধান্তের মাঝখানে (Business Intelligence-এর স্তর · নিচে ডেটা, উপরে সিদ্ধান্ত)*
 
 নিচের স্তরে কাঁচা ডেটা (কাগজ, ফাইল, ওয়েব, ডেটাবেস)। DBA সেগুলো পরিষ্কার করে warehouse-এ রাখে। Data Analyst প্রথমে সারাংশ ও রিপোর্ট দেখে, তারপর mining করে লুকানো প্যাটার্ন বের করে। Business Analyst তা চার্টে উপস্থাপন করে, আর End User (ম্যানেজার) সিদ্ধান্ত নেয়। যত উপরে, তত কম ডেটা কিন্তু তত বেশি সিদ্ধান্তে সহায়ক জ্ঞান।
 
@@ -129,7 +131,9 @@ KDD (Knowledge Discovery in Databases) হলো প্রশ্ন থেকে
 
 ### ২.২ KDD-এর ধাপসমূহ (স্লাইড ১৮–১৯)
 
-*Diagram: KDD: কাঁচা ডেটা থেকে জ্ঞান, প্রয়োজনে আগের ধাপে ফেরা যায় (KDD প্রক্রিয়া · ৫টি ধাপ, পুনরাবৃত্তিমূলক)*
+![KDD: কাঁচা ডেটা থেকে জ্ঞান, প্রয়োজনে আগের ধাপে ফেরা যায়](images/02-kdd-process.png)
+
+*KDD: কাঁচা ডেটা থেকে জ্ঞান, প্রয়োজনে আগের ধাপে ফেরা যায় (KDD প্রক্রিয়া · ৫টি ধাপ, পুনরাবৃত্তিমূলক)*
 
 ছবিতে Fayyad-এর পাঁচ ধাপের মডেল। প্রতিটি তীর একটি কাজ, প্রতিটি বাক্স সেই কাজের ফলাফল। ড্যাশ দেওয়া তীর বোঝায় যে যেকোনো পর্যায় থেকে আগের ধাপে ফেরা যায়।
 
@@ -175,7 +179,9 @@ Data Mining-এর কাজ দুই ভাগে: Predictive (অজানা
 
 ### ৩.১ দুটি বড় লক্ষ্য (স্লাইড ২১, ২৩)
 
-*Diagram: দুই লক্ষ্য, ছয়টি মূল কাজ (Data Mining-এর কাজ · Predictive ও Descriptive)*
+![দুই লক্ষ্য, ছয়টি মূল কাজ](images/03-mining-tasks.png)
+
+*দুই লক্ষ্য, ছয়টি মূল কাজ (Data Mining-এর কাজ · Predictive ও Descriptive)*
 
 | কাজ | কী করে | সহজ উদাহরণ |
 | --- | --- | --- |
@@ -202,9 +208,7 @@ Data Mining-এর কাজ দুই ভাগে: Predictive (অজানা
 
 **Regression** কিছু ব্যাখ্যাকারী চলক (explanatory variables, X) দিয়ে একটি ক্রমাগত (continuous) ফলাফল (Y) অনুমান করে। সবচেয়ে সহজ রূপ হলো একটি সরলরেখা:
 
-```latex
-y = w_0 + w_1 x
-```
+![y = w_0 + w_1 x](images/formula-01.png)
 
 যেমন x = বিজ্ঞাপনে খরচ (লাখ টাকা), y = বিক্রি। যদি মডেল শেখে w0 = 20, w1 = 5, তবে ২ লাখ টাকা বিজ্ঞাপনে অনুমিত বিক্রি = 20 + 5 × 2 = 30 লাখ টাকা।
 
@@ -238,7 +242,9 @@ Classification হলো আগে থেকে ঠিক করা ক্লা
 - উদ্দেশ্য: আগে কখনও দেখা হয়নি এমন (unseen) রেকর্ডকেও যতটা সম্ভব সঠিক class দেওয়া।
 - মডেল কতটা ভালো তা মাপতে **test set** লাগে। সাধারণত ডেটাকে দুভাগ করা হয় (যেমন ৮০% training, ২০% test)।
 
-*Diagram: Training set দিয়ে শেখো, Test set দিয়ে যাচাই করো (Classification-এর ধাপ · শেখা ও যাচাই)*
+![Training set দিয়ে শেখো, Test set দিয়ে যাচাই করো](images/04-classification.png)
+
+*Training set দিয়ে শেখো, Test set দিয়ে যাচাই করো (Classification-এর ধাপ · শেখা ও যাচাই)*
 
 প্রথম ধাপ **Induction**: training set থেকে অ্যালগরিদম মডেল বানায়। দ্বিতীয় ধাপ **Deduction**: সেই মডেল test set-এ প্রয়োগ করে accuracy মাপা হয়, তারপর নতুন রেকর্ডে ব্যবহার করা হয়। দুটি সেট আলাদা রাখা জরুরি, নাহলে মডেল মুখস্থ করে ফেলে (overfitting) আর আমরা ভুল করে ভাবি সে ভালো।
 
@@ -281,9 +287,7 @@ Classification হলো আগে থেকে ঠিক করা ক্লা
 
 Regression-এর দুটি metric:
 
-```latex
-\text{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i| \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
-```
+![\text{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i| \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}](images/formula-02.png)
 
 উদাহরণ: আসল মান 100 ও 200, অনুমান 110 ও 180। ভুল যথাক্রমে 10 ও 20। MAE = (10 + 20) / 2 = 15। RMSE = √((100 + 400) / 2) = √250 ≈ 15.8। RMSE বড় ভুলকে বেশি শাস্তি দেয়, কারণ ভুলকে বর্গ করা হয়। Precision, recall, F1 অধ্যায় ৭-এ উদাহরণসহ আছে।
 
@@ -326,13 +330,13 @@ Clustering একটি স্বয়ংক্রিয় প্রক্র�
 - একই cluster-এর বিন্দুগুলো পরস্পরের বেশি অনুরূপ (**intra-cluster distance minimize**)।
 - ভিন্ন cluster-এর বিন্দুগুলো কম অনুরূপ (**inter-cluster distance maximize**)।
 
-*Diagram: ভালো cluster: ভেতরে ঘন, একটি থেকে আরেকটি দূরে (Cluster analysis · intra-cluster ছোট, inter-cluster বড়)*
+![ভালো cluster: ভেতরে ঘন, একটি থেকে আরেকটি দূরে](images/05-clustering.png)
+
+*ভালো cluster: ভেতরে ঘন, একটি থেকে আরেকটি দূরে (Cluster analysis · intra-cluster ছোট, inter-cluster বড়)*
 
 কতটা "অনুরূপ" তা মাপতে similarity measure লাগে। Attribute সংখ্যা (continuous) হলে সাধারণত Euclidean distance:
 
-```latex
-d(p, q) = \sqrt{(p_1 - q_1)^2 + (p_2 - q_2)^2 + \dots + (p_n - q_n)^2}
-```
+![d(p, q) = \sqrt{(p_1 - q_1)^2 + (p_2 - q_2)^2 + \dots + (p_n - q_n)^2}](images/formula-03.png)
 
 উদাহরণ: p = (2, 3), q = (5, 7) হলে d = √(3² + 4²) = √25 = 5। দূরত্ব কম মানে বেশি অনুরূপ। সমস্যা অনুযায়ী অন্য মাপও ব্যবহার হয় (যেমন লেখার জন্য cosine similarity)।
 
@@ -383,9 +387,7 @@ Association rule mining খুঁজে বের করে কোন জিন�
 
 Rule-এর মান মাপার দুটি মূল সূত্র:
 
-```latex
-s(X \rightarrow Y) = \frac{\sigma(X \cup Y)}{N} \qquad c(X \rightarrow Y) = \frac{\sigma(X \cup Y)}{\sigma(X)}
-```
+![s(X \rightarrow Y) = \frac{\sigma(X \cup Y)}{N} \qquad c(X \rightarrow Y) = \frac{\sigma(X \cup Y)}{\sigma(X)}](images/formula-04.png)
 
 - **Support** বলে নিয়মটি কত ঘনঘন ঘটে (N = মোট transaction)।
 - **Confidence** বলে X কেনা হলে কতবার Y-ও কেনা হয়েছে, অর্থাৎ নিয়মটি কতটা নির্ভরযোগ্য।
@@ -401,9 +403,7 @@ s(X \rightarrow Y) = \frac{\sigma(X \cup Y)}{N} \qquad c(X \rightarrow Y) = \fra
 
 **Lift** (অধ্যায় ৭ ও ১২-এ লাগবে): Y এমনিতে যত ঘনঘন কেনা হয়, X থাকলে তার চেয়ে কতগুণ বেশি।
 
-```latex
-\text{lift}(X \rightarrow Y) = \frac{c(X \rightarrow Y)}{s(Y)}
-```
+![\text{lift}(X \rightarrow Y) = \frac{c(X \rightarrow Y)}{s(Y)}](images/formula-05.png)
 
 {Milk, Diaper} → {Beer}: s(Beer) = 3/5 = 0.6, lift = 0.67 / 0.6 ≈ 1.11। Lift > 1 মানে X ও Y একে অপরকে বাড়ায়, = 1 মানে সম্পর্ক নেই, < 1 মানে একটি থাকলে অন্যটি কম আসে।
 
@@ -445,9 +445,7 @@ Confusion matrix হলো একটি ছক যা দেখায় মড�
 - **FP (False Positive):** ঠিক লেনদেন, কিন্তু মডেল fraud বলেছে। মিথ্যা alarm।
 - **TN (True Negative):** ঠিক লেনদেন, মডেলও ঠিক বলেছে।
 
-```latex
-\text{Precision} = \frac{TP}{TP + FP} \qquad \text{Recall} = \frac{TP}{TP + FN} \qquad \text{Accuracy} = \frac{TP + TN}{N} \qquad F_1 = \frac{2 \times P \times R}{P + R}
-```
+![\text{Precision} = \frac{TP}{TP + FP} \qquad \text{Recall} = \frac{TP}{TP + FN} \qquad \text{Accuracy} = \frac{TP + TN}{N} \qquad F_1 = \frac{2 \times P \times R}{P + R}](images/formula-06.png)
 
 - **Precision** = মডেল যাদের fraud বলেছে তাদের কতজন সত্যিই fraud = 18/26 ≈ **0.69**।
 - **Recall** = আসল fraud-এর কতগুলো ধরা পড়েছে = 18/20 = **0.90**।
@@ -507,7 +505,9 @@ Data Warehouse হলো নানা উৎসের ডেটা একত্�
 
 **W. H. Inmon-এর সংজ্ঞা (মুখস্থ করো):** “A data warehouse is a subject-oriented, integrated, time-variant, and non-volatile collection of data in support of management’s decision-making process.”
 
-*Diagram: Inmon-এর সংজ্ঞা: চারটি বৈশিষ্ট্য মিলে Data Warehouse (Data Warehouse-এর চার স্তম্ভ · Inmon)*
+![Inmon-এর সংজ্ঞা: চারটি বৈশিষ্ট্য মিলে Data Warehouse](images/06-dw-four-properties.png)
+
+*Inmon-এর সংজ্ঞা: চারটি বৈশিষ্ট্য মিলে Data Warehouse (Data Warehouse-এর চার স্তম্ভ · Inmon)*
 
 ### ৮.৩ Subject-Oriented (স্লাইড ৪৭)
 
@@ -554,7 +554,9 @@ Warehouse-এ ঢোকানোর সময়ই ডেটা এইভাব
 
 ### ৯.১ Multi-Tiered Architecture (স্লাইড ৫১)
 
-*Diagram: উৎস → Warehouse → OLAP → ব্যবহারকারী: তিন স্তরের গঠন (Data Warehouse-এর multi-tiered architecture · তিন স্তর)*
+![উৎস → Warehouse → OLAP → ব্যবহারকারী: তিন স্তরের গঠন](images/07-dw-architecture.png)
+
+*উৎস → Warehouse → OLAP → ব্যবহারকারী: তিন স্তরের গঠন (Data Warehouse-এর multi-tiered architecture · তিন স্তর)*
 
 1. **Data Sources:** দোকানের POS, ব্যাংকের সফটওয়্যারের মতো operational database, আর বাইরের ফাইল বা ওয়েব ডেটা।
 2. **Extract, Transform, Load, Refresh (ETL):** উৎস থেকে ডেটা তোলা, পরিষ্কার ও রূপান্তর করা, warehouse-এ ভরা, এবং নিয়মিত হালনাগাদ করা।
@@ -680,7 +682,9 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 - ভেতরের মানগুলো হলো **measure** (aggregated সংখ্যা): মোট বিক্রি, profit margin, inventory।
 - উদাহরণ: 3D cube-এ dimension = Product, Time, Region; measure = Sales। প্রতিটি cell = একটি product, একটি সময়, একটি অঞ্চলের বিক্রি।
 
-*Diagram: ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales (৩D ডেটা কিউব · Product × Time × Region, measure = Sales (সংখ্যাগুলো উদাহরণ))*
+![ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales](images/08-data-cube.png)
+
+*ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales (৩D ডেটা কিউব · Product × Time × Region, measure = Sales (সংখ্যাগুলো উদাহরণ))*
 
 সামনের মুখ (front face) হলো Dhaka-র ডেটা; পেছনের দিকে স্তরগুলো Chattogram ও Khulna। তাই একটি সংখ্যা পড়তে তিনটি প্রশ্নের উত্তর লাগে: কোন পণ্য, কোন সময়, কোন অঞ্চল।
 
@@ -751,9 +755,7 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 
 **Algebraic উদাহরণ (স্লাইড ৭৫):** কোম্পানির গড় বেতন চাই। প্রতি বিভাগে SUM(বেতন) ও COUNT(কর্মী) রাখো, পরে সব বিভাগের SUM যোগ করে সব COUNT-এর যোগফল দিয়ে ভাগ করো। Variance-এর জন্য তিনটি distributive measure লাগে (SUM, SUM of squares, COUNT):
 
-```latex
-\text{Variance} = \frac{\sum x^2 - \frac{(\sum x)^2}{N}}{N}
-```
+![\text{Variance} = \frac{\sum x^2 - \frac{(\sum x)^2}{N}}{N}](images/formula-07.png)
 
 **Holistic উদাহরণ:** টুকরো A = {1, 2, 9}, median 2; টুকরো B = {3, 4, 5}, median 4। পুরো ডেটা {1, 2, 3, 4, 5, 9}-এর median = (3 + 4)/2 = 3.5। শুধু 2 ও 4 জানলে 3.5 বের করা অসম্ভব; সব মান সাজিয়ে দেখতেই হবে। তাই holistic measure কিউবে আগে থেকে হিসাব করে রাখা কঠিন, সাধারণত approximation ব্যবহার হয়।
 
@@ -825,7 +827,9 @@ Primitive ইনপুট, সীমাবদ্ধতা (constraint) ও প�
 
 Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো **concept hierarchy**: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।
 
-*Diagram: শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)*
+![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/09-concept-hierarchy.png)
+
+*শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)*
 
 দোকান ক্রেতার শহর (Level 3) লিখে রাখে, কিন্তু বিশ্লেষণে সেটিকে রাজ্য (Level 2) বা দেশ (Level 1) পর্যন্ত সাধারণ করা যায়। বাংলাদেশের উদাহরণ: উপজেলা → জেলা → বিভাগ → দেশ।
 
@@ -979,7 +983,9 @@ where amount > 50000
 
 ### ১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)
 
-*Diagram: ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)*
+![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/10-dm-system-architecture.png)
+
+*ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)*
 
 | উপাদান | কাজ | উদাহরণ |
 | --- | --- | --- |

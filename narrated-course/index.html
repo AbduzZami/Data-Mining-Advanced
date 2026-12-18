@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data mining narrated course</title>
 <meta name="claude:search" content="A narrated, animated walkthrough of an introductory Data Mining and Warehousing course in fourteen chapters: KDD, mining tasks, classification, clustering, association rules, evaluation, data warehouses, OLTP and OLAP, data cubes, mining primitives, DMQL and system architecture. Each scene animates a diagram while a Bangla or English voice-over and captions explain it. Chapter chips, play, previous and next controls.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bdb2);--green:#00a862;--deep:#06311f;--mist:light-dark(#eafaf2,#0d2218);--rule:light-dark(#d5e6dc,#1f3a2c);--hi:#ffd84a;--red:#e0322b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
-:lang(bn){font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif;overflow-x:clip}
+:lang(bn){font-family:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",Inter,system-ui,sans-serif}
 .band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 button{font:inherit;cursor:pointer}
@@ -25,13 +23,13 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 
 <style>
 .hero{background:var(--green);color:#fff}
-.hero h1{font:700 clamp(28px,4.6vw,46px)/1.05 "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 4px}
+.hero h1{font:700 clamp(28px,4.6vw,46px)/1.05 "Space Grotesk","Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;margin:0 0 4px}
 .hero .meta{margin:0 0 14px;opacity:.92}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 .chips button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
 .chips button.on{background:#fff;color:var(--deep);border-color:#fff}
 .stage{background:var(--deep);color:#fff;border-radius:14px;padding:22px clamp(12px,3vw,28px);min-height:360px;display:flex;flex-direction:column;justify-content:center;margin-top:10px;overflow:hidden}
-.stage h2{font:700 clamp(20px,2.6vw,26px)/1.2 "Space Grotesk","Hind Siliguri",sans-serif;margin:0 0 16px}
+.stage h2{font:700 clamp(20px,2.6vw,26px)/1.2 "Space Grotesk","Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;margin:0 0 16px}
 #vis{transition:opacity .35s}
 #vis.fade{opacity:0}
 .dim .n,.dim tr.r,.dim .cell,.dim .ln,.dim .lay{opacity:.38}
