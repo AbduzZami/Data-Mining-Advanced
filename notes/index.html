@@ -1370,6 +1370,59 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <p><strong>মনে রাখো:</strong> OLTP = লেখা (ছোট, বর্তমান, normalised); OLAP = পড়া ও বিশ্লেষণ (বড়, ঐতিহাসিক, multidimensional)।</p>
 <h2>অধ্যায় ১১: Data Cube, OLAP Operations ও Measures (স্লাইড ৬৭–৮০)</h2>
 <p>Data cube হলো ডেটাকে অনেক dimension-এ সাজিয়ে রাখার উপায়, আর OLAP operation হলো সেই কিউবকে ঘুরিয়ে, কেটে, জুম করে দেখার উপায়।</p>
+<h3>১১.০ কেন Data Cube দরকার?</h3>
+<p>সমস্যাটা আগে বোঝো। একটি সুপারশপ চেইনের sales table-এ প্রতিটি বিক্রি একটি সারি, বছরে প্রায় এক কোটি সারি:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Product</th>
+<th>Branch</th>
+<th>Region</th>
+<th>Qty</th>
+<th>Amount (টাকা)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-04-03</td>
+<td>Phone</td>
+<td>Gulshan</td>
+<td>Dhaka</td>
+<td>1</td>
+<td>25,000</td>
+</tr>
+<tr>
+<td>2026-04-03</td>
+<td>TV</td>
+<td>Agrabad</td>
+<td>Chattogram</td>
+<td>1</td>
+<td>48,000</td>
+</tr>
+<tr>
+<td>2026-04-04</td>
+<td>Phone</td>
+<td>Mirpur</td>
+<td>Dhaka</td>
+<td>2</td>
+<td>50,000</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>ম্যানেজার জিজ্ঞেস করলেন: “Q2-তে ঢাকায় কয়টি Phone বিক্রি হয়েছে?” কিউব না থাকলে কম্পিউটারকে এক কোটি সারি পড়ে, শর্ত মিলিয়ে, যোগ করতে হবে। পরের প্রশ্নে (“Q3-তে?”) আবার পুরো এক কোটি সারি। প্রতিটি প্রশ্নে কয়েক মিনিট লাগতে পারে।</p>
+<p>Data cube এই সমস্যার সমাধান: আগে থেকেই প্রতিটি (Product, Quarter, Region) সমন্বয়ের মোট বিক্রি হিসাব করে রাখা হয়। তিনটি পণ্য × চারটি quarter × তিনটি অঞ্চল = মাত্র ৩৬টি cell। প্রশ্ন এলে শুধু একটি cell পড়লেই উত্তর।</p>
+<p><img alt="আগেই যোগ করে রাখা কিউব থেকে উত্তর আসে সাথে সাথে" src="images/08-why-cube.png" /></p>
+<p><em>আগেই যোগ করে রাখা কিউব থেকে উত্তর আসে সাথে সাথে (কিউব কেন দ্রুত · আগে থেকে যোগ করা থাকে)</em></p>
+<p>তাই কিউবের তিনটি সুবিধা: (১) প্রশ্নের উত্তর দ্রুত, কারণ যোগ আগেই করা; (২) ম্যানেজার নিজে roll-up, slice-এর মতো সহজ operation দিয়ে নানা দিক থেকে দেখতে পারেন, SQL না জেনেও; (৩) data mining-এর জন্য সংক্ষিপ্ত, পরিষ্কার ইনপুট তৈরি হয়।</p>
 <h3>১১.১ Data Cube কী? (স্লাইড ৬৭)</h3>
 <ul>
 <li>এটি OLAP-এ ব্যবহৃত multidimensional রূপ, যাতে দ্রুত query, বিশ্লেষণ ও visualization করা যায়।</li>
@@ -1377,7 +1430,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li>ভেতরের মানগুলো হলো <strong>measure</strong> (aggregated সংখ্যা): মোট বিক্রি, profit margin, inventory।</li>
 <li>উদাহরণ: 3D cube-এ dimension = Product, Time, Region; measure = Sales। প্রতিটি cell = একটি product, একটি সময়, একটি অঞ্চলের বিক্রি।</li>
 </ul>
-<p><img alt="ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales" src="images/08-data-cube.png" /></p>
+<p><img alt="ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales" src="images/09-data-cube.png" /></p>
 <p><em>ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales (৩D ডেটা কিউব · Product × Time × Region, measure = Sales (সংখ্যাগুলো উদাহরণ))</em></p>
 <p>সামনের মুখ (front face) হলো Dhaka-র ডেটা; পেছনের দিকে স্তরগুলো Chattogram ও Khulna। তাই একটি সংখ্যা পড়তে তিনটি প্রশ্নের উত্তর লাগে: কোন পণ্য, কোন সময়, কোন অঞ্চল।</p>
 <h3>১১.২ Data Cube Aggregation ও Cuboid (স্লাইড ৬৮–৬৯)</h3>
@@ -1413,7 +1466,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tr>
 </tbody>
 </table>
-<p><img alt="৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ" src="images/09-cuboid-lattice.png" /></p>
+<p><img alt="৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ" src="images/10-cuboid-lattice.png" /></p>
 <p><em>৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ (aggregate) (Cuboid lattice · ৩ dimension, ৮টি cuboid)</em></p>
 <p>প্রতিটি রেখা একটি roll-up: নিচের cuboid থেকে একটি dimension বাদ দিয়ে যোগ করলে উপরের cuboid পাওয়া যায়। যেমন (product, time, region) থেকে region বাদ দিলে (product, time), আর সব বাদ দিলে শুধু একটি মোট সংখ্যা, all।</p>
 <p>উদাহরণ: ছবির Dhaka স্তরে Phone-এর চার quarter যোগ করলে 300 + 280 + 350 + 410 = 1340, এটি (product, region) cuboid-এর একটি cell।</p>
@@ -1454,6 +1507,52 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tr>
 </tbody>
 </table>
+<p><img alt="পাঁচটি OLAP operation এক নজরে" src="images/11-olap-operations.png" /></p>
+<p><em>পাঁচটি OLAP operation এক নজরে (পাঁচটি OLAP operation · কী বদলায় তা ছবিতে)</em></p>
+<p>প্রতিটি operation কোন প্রশ্নের উত্তর দেয়, কিউবের কী বদলায়, আর সাধারণ SQL-এ প্রায় কী লিখলে একই ফল আসত:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>কোন ধরনের প্রশ্ন</th>
+<th>কী বদলায়</th>
+<th>SQL-এ প্রায় একই কাজ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roll-up</td>
+<td>"পুরো বছরে মোট কত?"</td>
+<td>বিস্তারিত কমে, সংখ্যা যোগ হয়; dimension-এর স্তর ওপরে ওঠে বা একটি dimension বাদ যায়</td>
+<td>GROUP BY product, year (quarter বাদ)</td>
+</tr>
+<tr>
+<td>Drill-down</td>
+<td>"এই বছরের কোন quarter-এ কম বিক্রি?"</td>
+<td>বিস্তারিত বাড়ে; স্তর নিচে নামে</td>
+<td>GROUP BY product, year, quarter</td>
+</tr>
+<tr>
+<td>Slice</td>
+<td>"শুধু ঢাকার অবস্থা দেখাও"</td>
+<td>একটি dimension একটি মানে আটকে যায়, তাই dimension একটি কমে</td>
+<td>WHERE region = ‘Dhaka’</td>
+</tr>
+<tr>
+<td>Dice</td>
+<td>“TV আর Phone-এর প্রথম দুই quarter দেখাও”</td>
+<td>কয়েকটি dimension-এ মানের সেট বেছে নেওয়া; dimension সংখ্যা একই থাকে</td>
+<td>WHERE product IN (‘TV’,’Phone’) AND quarter IN (‘Q1’,’Q2')</td>
+</tr>
+<tr>
+<td>Pivot</td>
+<td>"অঞ্চলগুলো সারিতে দেখাও"</td>
+<td>কিছুই যোগ বা বাদ হয় না, শুধু সারি-কলাম অদলবদল</td>
+<td>একই ফল, শুধু উপস্থাপন (crosstab) ঘোরানো</td>
+</tr>
+</tbody>
+</table>
+<p>কেন এগুলো আলাদা নাম পেয়েছে? কারণ ম্যানেজার সাধারণত এভাবেই ভাবেন: প্রথমে বড় ছবি (roll-up), তারপর কোথাও সমস্যা চোখে পড়লে সেখানে ঢোকা (drill-down), একটি অঞ্চলে মনোযোগ (slice), কয়েকটি পণ্য ও সময়ের তুলনা (dice), আর সুবিধামতো টেবিল ঘোরানো (pivot)। এই পাঁচটি দিয়েই প্রায় সব বিশ্লেষণী প্রশ্ন সামলানো যায়।</p>
 <p>স্লাইড ৭০-এ slice-কে "একটি dimension select" বলা হয়েছে; সঠিক অর্থ হলো একটি dimension-এর একটি মান নির্দিষ্ট করা (যেমন Year = 2026)। ফলে একটি dimension কমে যায়। Dice-এ কোনো dimension কমে না, শুধু প্রতিটিতে মানের পরিসর ছোট হয়।</p>
 <p><strong>Pivot উদাহরণ</strong> (Q1, সংখ্যাগুলো কাল্পনিক):</p>
 <table>
@@ -1540,6 +1639,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 </tr>
 </tbody>
 </table>
+<p><img alt="দুটি প্রশ্নেই measure-এর ধরন ঠিক হয়" src="images/12-measure-types.png" /></p>
+<p><em>দুটি প্রশ্নেই measure-এর ধরন ঠিক হয় (Measure-এর ধরন চেনার flowchart)</em></p>
+<p><strong>কেন এই ভাগ জানা দরকার?</strong> কিউবে উপরের cuboid (যেমন বছর অনুযায়ী মোট) নিচের cuboid (quarter অনুযায়ী) থেকে বানানো হয়। Distributive হলে নিচের cell-গুলো সরাসরি যোগ করলেই হয়, কাঁচা ডেটা আর লাগে না, তাই খুব সস্তা। Algebraic হলে প্রতিটি cell-এ কয়েকটি distributive মান রেখে দিলেই চলে (যেমন AVG-এর জন্য SUM ও COUNT), তাও সস্তা। Holistic হলে নিচের cell থেকে বানানো যায় না, প্রতিবার কাঁচা ডেটা ঘাঁটতে হয়, তাই ব্যয়বহুল; বাস্তবে এর আনুমানিক মান (approximation) রাখা হয়।</p>
+<p>একটি সহজ নিয়ম: কিউবে কখনো সরাসরি AVG বা VARIANCE জমিয়ে রেখো না; বরং SUM, COUNT আর দরকারে SUM of squares রাখো, তাহলে যেকোনো স্তরে সঠিক গড় ও variance বের করা যাবে।</p>
 <p><strong>Distributive উদাহরণ:</strong> ঢাকা শাখার বিক্রি 500, খুলনা 300 → মোট SUM = 800। MAX-ও একইভাবে: দুই শাখার MAX-এর মধ্যে বড়টি।</p>
 <p><strong>Algebraic উদাহরণ (স্লাইড ৭৫):</strong> কোম্পানির গড় বেতন চাই। প্রতি বিভাগে SUM(বেতন) ও COUNT(কর্মী) রাখো, পরে সব বিভাগের SUM যোগ করে সব COUNT-এর যোগফল দিয়ে ভাগ করো। Variance-এর জন্য তিনটি distributive measure লাগে (SUM, SUM of squares, COUNT):</p>
 <p><img alt="\text{Variance} = \frac{\sum x^2 - \frac{(\sum x)^2}{N}}{N}" src="images/formula-07.png" width="191" height="47" /></p>
@@ -1551,6 +1654,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <li>সঠিক পদ্ধতি (weighted): (10×80 + 30×60) / 40 = (800 + 1800) / 40 = <strong>65</strong>।</li>
 <li>কারণ: Class B-তে ছাত্র তিনগুণ, তাই তাদের গড়ের ওজন বেশি। তাই কিউবে গ্রুপের SUM ও COUNT রাখো, শুধু গড় নয়।</li>
 </ol>
+<p><img alt="গড় মেলাতে SUM ও COUNT মেলাও, গড় নয়" src="images/13-avg-of-avg.png" /></p>
+<p><em>গড় মেলাতে SUM ও COUNT মেলাও, গড় নয় (গড়ের গড় কেন ভুল · SUM ও COUNT দিয়ে সঠিক উপায়)</em></p>
+<p>এটি algebraic measure-এর সরাসরি প্রয়োগ: প্রতিটি গ্রুপের SUM ও COUNT রাখলে যেকোনো roll-up-এ (বিভাগ থেকে বিশ্ববিদ্যালয়, মাস থেকে বছর) সঠিক গড় পাওয়া যায়।</p>
 <h3>১১.৮ Data Warehouse-এর অসুবিধা (স্লাইড ৭৯)</h3>
 <ul>
 <li><strong>Unstructured data-র জন্য উপযুক্ত নয়:</strong> ছবি, ভিডিও, মুক্ত লেখা টেবিলে সহজে বসে না।</li>
@@ -1648,7 +1754,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 <p>ব্যবহারকারী চাইলে প্যাটার্নের একটি ছাঁচ (template) দিতে পারে, একে বলে <strong>metapattern</strong> (metarule বা metaquery)। উদাহরণ: “P(X, Y) ∧ Q(X, W) ⇒ buys(X, laptop)” দিলে সিস্টেম খুঁজবে এমন দুটি শর্ত যার পরে laptop কেনা হয়, যেমন age(X, 20..29) ∧ income(X, 40K..49K) ⇒ buys(X, laptop)।</p>
 <h3>১২.৪ Background Knowledge ও Concept Hierarchy (স্লাইড ৯০–৯১)</h3>
 <p>Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো <strong>concept hierarchy</strong>: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।</p>
-<p><img alt="শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ" src="images/10-concept-hierarchy.png" /></p>
+<p><img alt="শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ" src="images/14-concept-hierarchy.png" /></p>
 <p><em>শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)</em></p>
 <p>দোকান ক্রেতার শহর (Level 3) লিখে রাখে, কিন্তু বিশ্লেষণে সেটিকে রাজ্য (Level 2) বা দেশ (Level 1) পর্যন্ত সাধারণ করা যায়। বাংলাদেশের উদাহরণ: উপজেলা → জেলা → বিভাগ → দেশ।</p>
 <h3>১২.৫ Concept Hierarchy-এর চার ধরন (স্লাইড ৯২–৯৬)</h3>
@@ -1911,7 +2017,7 @@ where amount &gt; 50000
 </table>
 <p>উপমা: loose coupling = বাজার থেকে জিনিস কিনে বাড়িতে এনে রান্না; tight coupling = বাজারের ভেতরেই রান্নাঘর। কোনটি বেছে নেবে তা নির্ভর করে workload, ডেটা কোথায় আছে (data locality), ডেটার আকার (scale) ও নিয়ন্ত্রণ (governance)-এর ওপর।</p>
 <h3>১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)</h3>
-<p><img alt="ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়" src="images/11-dm-system-architecture.png" /></p>
+<p><img alt="ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়" src="images/15-dm-system-architecture.png" /></p>
 <p><em>ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)</em></p>
 <table>
 <thead>

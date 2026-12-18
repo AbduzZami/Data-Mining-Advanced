@@ -6,7 +6,7 @@ Study materials for Part 1 of the course (slides 1–117), based on *Data Mining
 | --- | --- |
 | `notes/index.html` | Full Bangla notes as a web page, with all diagrams and formulas as images |
 | `notes/bangla-notes-part1.md` | The same notes in Markdown |
-| `notes/images/` | The 11 diagrams and 7 formula images used by the notes |
+| `notes/images/` | The 15 diagrams and 7 formula images used by the notes |
 | `narrated-course/index.html` | Animated walkthrough of all 14 chapters with Bangla / English voice-over and captions |
 
 ## Running the pages

@@ -958,6 +958,27 @@ Latency হলো একটি কাজ শেষ হতে কত সময়
 
 Data cube হলো ডেটাকে অনেক dimension-এ সাজিয়ে রাখার উপায়, আর OLAP operation হলো সেই কিউবকে ঘুরিয়ে, কেটে, জুম করে দেখার উপায়।
 
+### ১১.০ কেন Data Cube দরকার?
+
+সমস্যাটা আগে বোঝো। একটি সুপারশপ চেইনের sales table-এ প্রতিটি বিক্রি একটি সারি, বছরে প্রায় এক কোটি সারি:
+
+| Date | Product | Branch | Region | Qty | Amount (টাকা) |
+| --- | --- | --- | --- | --- | --- |
+| 2026-04-03 | Phone | Gulshan | Dhaka | 1 | 25,000 |
+| 2026-04-03 | TV | Agrabad | Chattogram | 1 | 48,000 |
+| 2026-04-04 | Phone | Mirpur | Dhaka | 2 | 50,000 |
+| … | … | … | … | … | … |
+
+ম্যানেজার জিজ্ঞেস করলেন: “Q2-তে ঢাকায় কয়টি Phone বিক্রি হয়েছে?” কিউব না থাকলে কম্পিউটারকে এক কোটি সারি পড়ে, শর্ত মিলিয়ে, যোগ করতে হবে। পরের প্রশ্নে (“Q3-তে?”) আবার পুরো এক কোটি সারি। প্রতিটি প্রশ্নে কয়েক মিনিট লাগতে পারে।
+
+Data cube এই সমস্যার সমাধান: আগে থেকেই প্রতিটি (Product, Quarter, Region) সমন্বয়ের মোট বিক্রি হিসাব করে রাখা হয়। তিনটি পণ্য × চারটি quarter × তিনটি অঞ্চল = মাত্র ৩৬টি cell। প্রশ্ন এলে শুধু একটি cell পড়লেই উত্তর।
+
+![আগেই যোগ করে রাখা কিউব থেকে উত্তর আসে সাথে সাথে](images/08-why-cube.png)
+
+*আগেই যোগ করে রাখা কিউব থেকে উত্তর আসে সাথে সাথে (কিউব কেন দ্রুত · আগে থেকে যোগ করা থাকে)*
+
+তাই কিউবের তিনটি সুবিধা: (১) প্রশ্নের উত্তর দ্রুত, কারণ যোগ আগেই করা; (২) ম্যানেজার নিজে roll-up, slice-এর মতো সহজ operation দিয়ে নানা দিক থেকে দেখতে পারেন, SQL না জেনেও; (৩) data mining-এর জন্য সংক্ষিপ্ত, পরিষ্কার ইনপুট তৈরি হয়।
+
 ### ১১.১ Data Cube কী? (স্লাইড ৬৭)
 
 - এটি OLAP-এ ব্যবহৃত multidimensional রূপ, যাতে দ্রুত query, বিশ্লেষণ ও visualization করা যায়।
@@ -965,7 +986,7 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 - ভেতরের মানগুলো হলো **measure** (aggregated সংখ্যা): মোট বিক্রি, profit margin, inventory।
 - উদাহরণ: 3D cube-এ dimension = Product, Time, Region; measure = Sales। প্রতিটি cell = একটি product, একটি সময়, একটি অঞ্চলের বিক্রি।
 
-![ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales](images/08-data-cube.png)
+![ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales](images/09-data-cube.png)
 
 *ডেটা কিউব: প্রতিটি cell = তিন dimension-এর একটি সমন্বয়ের Sales (৩D ডেটা কিউব · Product × Time × Region, measure = Sales (সংখ্যাগুলো উদাহরণ))*
 
@@ -982,7 +1003,7 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 | 2-D | (product, time), (product, region), (time, region) | দুটি dimension ধরে টেবিল |
 | 3-D (base) | (product, time, region) | সবচেয়ে বিস্তারিত, উপরের ছবির কিউব |
 
-![৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ](images/09-cuboid-lattice.png)
+![৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ](images/10-cuboid-lattice.png)
 
 *৩টি dimension থেকে ৮টি cuboid: উপরে যত, তত বেশি যোগ (aggregate) (Cuboid lattice · ৩ dimension, ৮টি cuboid)*
 
@@ -999,6 +1020,22 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 | Slice | একটি dimension-এর একটি মান বেঁধে দিয়ে এক টুকরো কাটা | Region = Dhaka → শুধু সামনের মুখ (Product × Quarter টেবিল) |
 | Dice | দুই বা ততোধিক dimension-এ শর্ত দিয়ে ছোট sub-cube | Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}, Region ∈ {Dhaka, Khulna} |
 | Pivot (rotate) | অক্ষ অদলবদল, ডেটা একই থাকে | সারিতে Product, কলামে Region → সারিতে Region, কলামে Product |
+
+![পাঁচটি OLAP operation এক নজরে](images/11-olap-operations.png)
+
+*পাঁচটি OLAP operation এক নজরে (পাঁচটি OLAP operation · কী বদলায় তা ছবিতে)*
+
+প্রতিটি operation কোন প্রশ্নের উত্তর দেয়, কিউবের কী বদলায়, আর সাধারণ SQL-এ প্রায় কী লিখলে একই ফল আসত:
+
+| Operation | কোন ধরনের প্রশ্ন | কী বদলায় | SQL-এ প্রায় একই কাজ |
+| --- | --- | --- | --- |
+| Roll-up | "পুরো বছরে মোট কত?" | বিস্তারিত কমে, সংখ্যা যোগ হয়; dimension-এর স্তর ওপরে ওঠে বা একটি dimension বাদ যায় | GROUP BY product, year (quarter বাদ) |
+| Drill-down | "এই বছরের কোন quarter-এ কম বিক্রি?" | বিস্তারিত বাড়ে; স্তর নিচে নামে | GROUP BY product, year, quarter |
+| Slice | "শুধু ঢাকার অবস্থা দেখাও" | একটি dimension একটি মানে আটকে যায়, তাই dimension একটি কমে | WHERE region = ‘Dhaka’ |
+| Dice | “TV আর Phone-এর প্রথম দুই quarter দেখাও” | কয়েকটি dimension-এ মানের সেট বেছে নেওয়া; dimension সংখ্যা একই থাকে | WHERE product IN (‘TV’,’Phone’) AND quarter IN (‘Q1’,’Q2') |
+| Pivot | "অঞ্চলগুলো সারিতে দেখাও" | কিছুই যোগ বা বাদ হয় না, শুধু সারি-কলাম অদলবদল | একই ফল, শুধু উপস্থাপন (crosstab) ঘোরানো |
+
+কেন এগুলো আলাদা নাম পেয়েছে? কারণ ম্যানেজার সাধারণত এভাবেই ভাবেন: প্রথমে বড় ছবি (roll-up), তারপর কোথাও সমস্যা চোখে পড়লে সেখানে ঢোকা (drill-down), একটি অঞ্চলে মনোযোগ (slice), কয়েকটি পণ্য ও সময়ের তুলনা (dice), আর সুবিধামতো টেবিল ঘোরানো (pivot)। এই পাঁচটি দিয়েই প্রায় সব বিশ্লেষণী প্রশ্ন সামলানো যায়।
 
 স্লাইড ৭০-এ slice-কে "একটি dimension select" বলা হয়েছে; সঠিক অর্থ হলো একটি dimension-এর একটি মান নির্দিষ্ট করা (যেমন Year = 2026)। ফলে একটি dimension কমে যায়। Dice-এ কোনো dimension কমে না, শুধু প্রতিটিতে মানের পরিসর ছোট হয়।
 
@@ -1040,6 +1077,14 @@ Data cube হলো ডেটাকে অনেক dimension-এ সাজি�
 | Algebraic | কয়েকটি distributive measure দিয়ে একটি সূত্রে ফল | AVERAGE = SUM / COUNT, VARIANCE |
 | Holistic | পুরো ডেটা না দেখলে ফল পাওয়া যায় না | MEDIAN, MODE, PERCENTILE |
 
+![দুটি প্রশ্নেই measure-এর ধরন ঠিক হয়](images/12-measure-types.png)
+
+*দুটি প্রশ্নেই measure-এর ধরন ঠিক হয় (Measure-এর ধরন চেনার flowchart)*
+
+**কেন এই ভাগ জানা দরকার?** কিউবে উপরের cuboid (যেমন বছর অনুযায়ী মোট) নিচের cuboid (quarter অনুযায়ী) থেকে বানানো হয়। Distributive হলে নিচের cell-গুলো সরাসরি যোগ করলেই হয়, কাঁচা ডেটা আর লাগে না, তাই খুব সস্তা। Algebraic হলে প্রতিটি cell-এ কয়েকটি distributive মান রেখে দিলেই চলে (যেমন AVG-এর জন্য SUM ও COUNT), তাও সস্তা। Holistic হলে নিচের cell থেকে বানানো যায় না, প্রতিবার কাঁচা ডেটা ঘাঁটতে হয়, তাই ব্যয়বহুল; বাস্তবে এর আনুমানিক মান (approximation) রাখা হয়।
+
+একটি সহজ নিয়ম: কিউবে কখনো সরাসরি AVG বা VARIANCE জমিয়ে রেখো না; বরং SUM, COUNT আর দরকারে SUM of squares রাখো, তাহলে যেকোনো স্তরে সঠিক গড় ও variance বের করা যাবে।
+
 **Distributive উদাহরণ:** ঢাকা শাখার বিক্রি 500, খুলনা 300 → মোট SUM = 800। MAX-ও একইভাবে: দুই শাখার MAX-এর মধ্যে বড়টি।
 
 **Algebraic উদাহরণ (স্লাইড ৭৫):** কোম্পানির গড় বেতন চাই। প্রতি বিভাগে SUM(বেতন) ও COUNT(কর্মী) রাখো, পরে সব বিভাগের SUM যোগ করে সব COUNT-এর যোগফল দিয়ে ভাগ করো। Variance-এর জন্য তিনটি distributive measure লাগে (SUM, SUM of squares, COUNT):
@@ -1055,6 +1100,12 @@ Class A: ১০ জন, গড় 80। Class B: ৩০ জন, গড় 60।
 1. ভুল পদ্ধতি (unweighted): (80 + 60) / 2 = 70।
 2. সঠিক পদ্ধতি (weighted): (10×80 + 30×60) / 40 = (800 + 1800) / 40 = **65**।
 3. কারণ: Class B-তে ছাত্র তিনগুণ, তাই তাদের গড়ের ওজন বেশি। তাই কিউবে গ্রুপের SUM ও COUNT রাখো, শুধু গড় নয়।
+
+![গড় মেলাতে SUM ও COUNT মেলাও, গড় নয়](images/13-avg-of-avg.png)
+
+*গড় মেলাতে SUM ও COUNT মেলাও, গড় নয় (গড়ের গড় কেন ভুল · SUM ও COUNT দিয়ে সঠিক উপায়)*
+
+এটি algebraic measure-এর সরাসরি প্রয়োগ: প্রতিটি গ্রুপের SUM ও COUNT রাখলে যেকোনো roll-up-এ (বিভাগ থেকে বিশ্ববিদ্যালয়, মাস থেকে বছর) সঠিক গড় পাওয়া যায়।
 
 ### ১১.৮ Data Warehouse-এর অসুবিধা (স্লাইড ৭৯)
 
@@ -1146,7 +1197,7 @@ Primitive ইনপুট, সীমাবদ্ধতা (constraint) ও প�
 
 Background knowledge হলো বিষয়-সংক্রান্ত জ্ঞান, যা প্যাটার্ন খোঁজাকে দিক দেখায়, অনাকর্ষণীয় ফল বাদ দেয় ও ফল বোঝা সহজ করে। যেমন আর্থিক লেনদেন mining-এ fraud detection-এর জানা নিয়ম। সবচেয়ে শক্তিশালী রূপ হলো **concept hierarchy**: ডেটাকে একাধিক abstraction স্তরে সাজানো, যাতে সাধারণীকরণ (roll-up) ও drill-down করা যায়।
 
-![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/10-concept-hierarchy.png)
+![শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ](images/14-concept-hierarchy.png)
 
 *শহর → রাজ্য/প্রদেশ → দেশ → all: উপরে উঠলে সাধারণীকরণ (Location concept hierarchy · Level 0 থেকে Level 3)*
 
@@ -1342,7 +1393,7 @@ analyze-এর পরে class attribute লেখা হয়, অর্থা
 
 ### ১৪.২ প্রধান উপাদান (স্লাইড ১১১–১১৫)
 
-![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/11-dm-system-architecture.png)
+![ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায়](images/15-dm-system-architecture.png)
 
 *ডেটা নিচ থেকে উপরে ওঠে; Knowledge Base পাশ থেকে দিক দেখায় (Data Mining System-এর architecture · ছয় উপাদান + Knowledge Base)*
 

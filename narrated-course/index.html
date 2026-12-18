@@ -196,8 +196,10 @@ const C=[
 {bn:'১১. Data Cube',en:'11. Data cube',sl:'67–80',
  vis:{type:'cube'},
  sc:[
+ {op:'base',bn:'কেন কিউব? সেলস টেবিলে এক কোটি সারি থাকলে প্রতিটি প্রশ্নে সব সারি পড়তে হয়, তাই ধীর। কিউব আগেই প্রতিটি পণ্য, সময় আর অঞ্চলের মোট বিক্রি হিসাব করে রাখে, তাই উত্তর আসে সাথে সাথে।',en:'Why a cube? With ten million sales rows, every question would scan all of them, which is slow. A cube pre-computes the total for every product, time and region combination, so answers come instantly.'},
  {op:'base',bn:'Data cube-এ তিনটি dimension: Product, Time আর Region। প্রতিটি cell-এ থাকে একটি measure, যেমন Sales।',en:'This data cube has three dimensions: Product, Time and Region. Each cell holds a measure, here Sales.'},
  {op:'roll',bn:'Roll-up মানে উপরের স্তরে যোগ করা। Quarter থেকে Year: Phone-এর চার quarter মিলে মোট এক হাজার তিনশো চল্লিশ। উল্টোটা, আরও বিস্তারিত দেখা, হলো drill-down।',en:'Roll-up adds values to a higher level. Quarter to year: Phone’s four quarters sum to 1,340. The reverse, going into more detail, is drill-down.'},
+ {op:'drill',bn:'Drill-down হলো উল্টো দিকে যাওয়া: বছরের মোট এক হাজার তিনশো চল্লিশ ভেঙে আবার চার quarter-এ, তিনশো, দুইশো আশি, তিনশো পঞ্চাশ আর চারশো দশ। এতে বোঝা যায় কোন quarter-এ বিক্রি কম ছিল। তবে বিস্তারিত ডেটা সংরক্ষিত থাকলেই এটা সম্ভব।',en:'Drill-down goes the other way: the yearly 1,340 breaks back into the four quarters, 300, 280, 350 and 410, showing which quarter was weak. It only works if the detailed data is stored.'},
  {op:'slice',bn:'Slice মানে একটি dimension-এর একটি মান বেঁধে দেওয়া, যেমন Region সমান Dhaka। কিউব থেকে একটা টুকরো বেরিয়ে আসে।',en:'Slice fixes one value of one dimension, such as Region equals Dhaka, cutting one layer out of the cube.'},
  {op:'dice',bn:'Dice মানে একাধিক dimension-এ শর্ত দিয়ে ছোট কিউব বানানো, যেমন TV আর Phone, শুধু Q1 আর Q2।',en:'Dice sets conditions on several dimensions to get a smaller cube, such as TV and Phone in Q1 and Q2 only.'},
  {op:'pivot',bn:'Pivot মানে অক্ষ ঘুরিয়ে দেখা, যেমন সারিতে Product আর কলামে Region অদলবদল। ডেটা একই থাকে।',en:'Pivot rotates the view, for example swapping Product rows with Region columns. The data stays the same.'},
@@ -257,14 +259,14 @@ function scatH(st){const raw=st==='raw';let h=`<svg viewBox="0 0 760 300" role="
  if(st==='inter')h+=`<g stroke="#fff" stroke-width="2" stroke-dasharray="7 5"><line x1="150" y1="120" x2="380" y2="210"/><line x1="380" y1="210" x2="600" y2="110"/><line x1="150" y1="120" x2="600" y2="110"/></g><text x="375" y="98" text-anchor="middle" fill="#fff" font-size="16">inter: ${lang==='bn'?'বড়':'large'}</text>`;
  return h+'</svg>'}
 const VAL=[[120,95,140,160],[300,280,350,410],[80,70,90,120]];
-function cubeH(op){const x0=150,y0=130,w=70,h=44;const on=(r,q)=>op==='slice'||(op==='roll'&&r===1)||(op==='dice'&&r<2&&q<2);
+function cubeH(op){const x0=150,y0=130,w=70,h=44;const on=(r,q)=>op==='slice'||((op==='roll'||op==='drill')&&r===1)||(op==='dice'&&r<2&&q<2);
  const piv=op==='pivot';const P=['TV','Phone','Laptop'];let g=`<svg viewBox="0 0 760 330" role="img" aria-label="Data cube"><g fill="none" stroke="rgba(255,255,255,.7)"><polygon points="${x0},${y0} ${x0+280},${y0} ${x0+388},${y0-72} ${x0+108},${y0-72}" fill="rgba(255,255,255,.06)"/><polygon points="${x0+280},${y0} ${x0+388},${y0-72} ${x0+388},${y0+60} ${x0+280},${y0+132}" fill="rgba(255,255,255,.06)"/><path d="M${x0+36} ${y0-24}H${x0+316}M${x0+72} ${y0-48}H${x0+352}M${x0+70} ${y0}L${x0+178} ${y0-72}M${x0+140} ${y0}L${x0+248} ${y0-72}M${x0+210} ${y0}L${x0+318} ${y0-72}M${x0+316} ${y0-24}V${y0+108}M${x0+352} ${y0-48}V${y0+84}M${x0+280} ${y0+44}L${x0+388} ${y0-28}M${x0+280} ${y0+88}L${x0+388} ${y0+16}"/></g>`;
  for(let r=0;r<3;r++)for(let q=0;q<4;q++){const o=on(r,q);g+=`<rect x="${x0+q*w}" y="${y0+r*h}" width="${w}" height="${h}" fill="${o?'#ffd84a':'rgba(255,255,255,.1)'}" stroke="#fff"/><text x="${x0+q*w+35}" y="${y0+r*h+27}" text-anchor="middle" font-size="15" fill="${o?'#06311f':'#fff'}">${VAL[r][q]}</text>`}
  g+=P.map((p,r)=>`<text x="${x0-10}" y="${y0+r*h+27}" text-anchor="end" font-size="15" fill="${piv?'#ffd84a':'#fff'}">${p}</text>`).join('');
  g+=['Q1','Q2','Q3','Q4'].map((p,q)=>`<text x="${x0+q*w+35}" y="${y0+156}" text-anchor="middle" font-size="15" fill="#fff">${p}</text>`).join('');
  g+=`<text x="${x0+140}" y="${y0+182}" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Time</text><text x="${x0-10}" y="${y0-12}" text-anchor="end" font-size="15" fill="#fff" font-weight="700">Product</text><g font-size="15" fill="${piv?'#ffd84a':'#fff'}"><text x="${x0+408}" y="${y0-40}" font-weight="700">Region</text><text x="${x0+408}" y="${y0-18}">${lang==='bn'?'সামনে':'front'}: Dhaka</text><text x="${x0+408}" y="${y0+4}">Chattogram</text><text x="${x0+408}" y="${y0+26}">Khulna</text></g>`;
  return g+'</svg>'}
-const NOTE={roll:'Phone, Dhaka: 300 + 280 + 350 + 410 = 1340',slice:'Region = Dhaka',dice:'Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}',pivot:'Product ⇄ Region'};
+const NOTE={roll:'Phone, Dhaka: 300 + 280 + 350 + 410 = 1340',drill:'Phone, Dhaka: 1340 → 300, 280, 350, 410',slice:'Region = Dhaka',dice:'Product ∈ {TV, Phone}, Quarter ∈ {Q1, Q2}',pivot:'Product ⇄ Region'};
 function renderVis(){
  const ch=C[c],sc=ch.sc[s],vt=sc.vis||ch.vis.type,v=ch.vis,key=c+'|'+vt+'|'+lang+'|'+(sc.st||'')+'|'+(sc.op||'');
  const box=$('vis');
