@@ -1,13 +1,13 @@
 # Data Mining and Warehousing (CSE 6310) — Study Materials
 
-Study materials for Part 1 of the course (slides 1–117), based on *Data Mining: Concepts and Techniques* by Han, Kamber and Pei.
+Study materials for Part 1 (slides 1–117, chapters 1–14) and Part 2 (slides 1–115, chapters 15–23: data preprocessing, classification, SVM and evaluation) of the course, based on *Data Mining: Concepts and Techniques* by Han, Kamber and Pei.
 
 | Folder | What it is |
 | --- | --- |
 | `notes/index.html` | Full Bangla notes as a web page, with all diagrams and formulas as images |
 | `notes/bangla-notes-part1.md` | The same notes in Markdown |
-| `notes/images/` | The 18 diagrams and 8 formula images used by the notes |
-| `narrated-course/index.html` | Animated walkthrough of all 14 chapters with Bangla / English voice-over and captions |
+| `notes/images/` | The 28 diagrams and 26 formula images used by the notes |
+| `narrated-course/index.html` | Animated walkthrough of all 23 chapters with Bangla / English voice-over and captions |
 
 ## Running the pages
 
