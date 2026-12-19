@@ -30,6 +30,21 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .vctl input[type=range]{width:110px;accent-color:var(--green)}
 .vctl button{min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
 .vtip{font-size:13px;color:var(--soft);margin:6px 0 0}
+#dw{position:fixed;inset:0;z-index:50;background:#041f14;color:#fff;display:none;flex-direction:column;padding:14px clamp(12px,3vw,32px) 16px;gap:10px}
+#dw.open{display:flex}
+#dw .dwtop{display:flex;align-items:center;gap:12px}
+#dw .dwtop b{font:700 clamp(15px,1.8vw,19px)/1.2 "Space Grotesk","Hind Siliguri","Noto Sans Bengali",sans-serif;flex:1}
+#dw .dwtop span{opacity:.75;font-size:14px}
+#dw button{min-height:42px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+#dw button.main{background:#ffd84a;border-color:#ffd84a;color:#06311f}
+#dwstage{flex:1;min-height:0;display:flex}
+#dwstage .stage{flex:1;margin:0;min-height:0}
+#dwstage #vis{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#dwstage #vis svg{max-height:100%;width:auto;max-width:100%;margin:0 auto}
+#dwcap{background:rgba(0,0,0,.55);border-left:5px solid #ffd84a;border-radius:10px;padding:14px 18px;font-size:clamp(18px,2.3vw,26px);line-height:1.55;min-height:3.4em;max-height:32vh;overflow:auto}
+#dw .dwctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dw .dwprog{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;min-width:120px}
+#dw .dwprog i{display:block;height:100%;background:#ffd84a;width:0;transition:width .3s}
 </style>
 </head>
 <body>
@@ -114,6 +129,7 @@ svg{display:block;width:100%;height:auto}
    <button class="main" id="play">▶ চালাও</button>
    <button id="prev" aria-label="Previous">‹</button>
    <button id="next" aria-label="Next">›</button>
+   <button id="dwopen">⛶ <span id="dwlab">ডিসপ্লে উইন্ডো</span></button>
    <div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="true" lang="bn">বাংলা</button><button id="len" aria-pressed="false" lang="en">English</button></div>
   </div>
   <div class="vctl" id="vctl">
@@ -128,6 +144,12 @@ svg{display:block;width:100%;height:auto}
  </div>
 </section>
 
+<div id="dw" role="dialog" aria-modal="true" aria-label="Display window">
+ <div class="dwtop"><b id="dwtitle"></b><span id="dwmeta"></span><button id="dwfs" aria-label="Full screen">⛶</button><button id="dwclose" aria-label="Close">✕</button></div>
+ <div id="dwstage"></div>
+ <div id="dwcap" aria-live="polite"></div>
+ <div class="dwctl"><button id="dwprev" aria-label="Previous">‹</button><button class="main" id="dwplay"></button><button id="dwnext" aria-label="Next">›</button><div class="dwprog"><i id="dwbar"></i></div></div>
+</div>
 <script>
 {
 const N=(id,b,bn,en)=>({id,b,bn,en});
@@ -498,7 +520,19 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e
 window.claude?.hot?.snapshot(()=>({lang,c,s}));
 const start=d=>{if(d&&d.lang)lang=d.lang;if(Number.isInteger(d?.c)&&C[d.c])c=d.c;if(Number.isInteger(d?.s)&&C[c].sc[d.s])s=d.s;go(c,s,false)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+(function(){const dw=$('dw'),st=document.querySelector('.stage'),home=st.parentNode,nextSib=st.nextSibling;
+ const sync=()=>{$('dwcap').textContent=$('cap').textContent;$('dwplay').textContent=$('play').textContent;$('dwtitle').textContent=$('chH').textContent;$('dwmeta').textContent=$('meta').textContent;
+  let tot=0,done=0;C.forEach((x,k)=>{tot+=x.sc.length;if(k<c)done+=x.sc.length});done+=s+1;$('dwbar').style.width=(100*done/tot)+'%';$('dwlab').textContent=lang==='bn'?'ডিসপ্লে উইন্ডো':'Display window'};
+ const mo=new MutationObserver(sync);['cap','play','chH','meta'].forEach(i=>mo.observe($(i),{childList:true,characterData:true,subtree:true}));
+ const open=()=>{$('dwstage').appendChild(st);dw.classList.add('open');document.body.style.overflow='hidden';sync();$('dwplay').focus()};
+ const close=()=>{if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}home.insertBefore(st,nextSib);dw.classList.remove('open');document.body.style.overflow='';$('dwopen').focus()};
+ $('dwopen').onclick=open;$('dwclose').onclick=close;
+ $('dwfs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():dw.requestFullscreen()}catch(e){}};
+ $('dwplay').onclick=()=>$('play').click();$('dwprev').onclick=()=>$('prev').click();$('dwnext').onclick=()=>$('next').click();
+ document.addEventListener('keydown',e=>{if(!dw.classList.contains('open'))return;if(e.key==='Escape'&&!document.fullscreenElement){close()}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}});
+ sync();})();
 }
+
 </script>
 <script>(function(){var h=document.getElementById('home');if(!/github\.io$/.test(location.hostname))h.href='https://abduzzami.github.io/Data-Mining-Advanced/';})();</script>
 </body>
