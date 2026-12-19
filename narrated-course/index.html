@@ -528,7 +528,7 @@ function ui(){const u=U[lang];document.documentElement.lang=lang;if(ui.l!==lang)
  $('play').textContent=playing?u.pause:(done?u.again:u.play)}
 function stop(){playing=false;tok++;clearTimeout(timer);try{player&&player.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}ui()}
 function speak(txt,my,end){
- if(useRec()&&!speak.noRec){try{if(player)player.pause()}catch(e){}const sc0=C[c].sc[s],aid=sc0.aid||('c'+(c+1)+'-s'+(s+1-(C[c].sc[0].intro?1:0)));player=new Audio(AUD+aid+'.mp3?v=2');player.playbackRate=VR.bn/0.9;$('note').textContent='';
+ if(useRec()&&!speak.noRec){try{if(player)player.pause()}catch(e){}const sc0=C[c].sc[s],aid=sc0.aid||('c'+(c+1)+'-s'+(s+1-(C[c].sc[0].intro?1:0)));player=new Audio(AUD+aid+'.mp3?v=3');player.playbackRate=VR.bn/0.9;$('note').textContent='';
   player.onended=()=>{if(my===tok)timer=setTimeout(()=>my===tok&&end(),600)};
   player.onerror=()=>{speak.noRec=true;speak(txt,my,end);speak.noRec=false};
   player.play().catch(()=>{if(my===tok){speak.noRec=true;speak(txt,my,end);speak.noRec=false}});return}
@@ -547,7 +547,7 @@ function go(nc,ns,auto){c=nc;s=ns;done=false;draw();if(!auto)return;const my=++t
 $('vsel').onchange=e=>{VS[lang]=e.target.value;LS.set('v_'+lang,e.target.value)};
 $('vrate').oninput=e=>{VR[lang]=+e.target.value;LS.set('r_'+lang,e.target.value);$('rval').textContent=(+e.target.value).toFixed(2)+'×'};
 $('vpitch').oninput=e=>{VP[lang]=+e.target.value;LS.set('p_'+lang,e.target.value);$('pval').textContent=(+e.target.value).toFixed(2)};
-$('vtest').onclick=()=>{if(useRec()){stop();player=new Audio(AUD+'c1-s1.mp3?v=2');player.playbackRate=VR.bn/0.9;player.play().catch(()=>{});return}const v=voice(lang);if(!synth||!v)return;stop();const u=new SpeechSynthesisUtterance(lang==='bn'?'আমি এই কণ্ঠে পড়ব। Data mining মানে ডেটা থেকে জ্ঞান বের করা।':'I will read in this voice. Data mining means finding knowledge in data.');u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];try{synth.cancel()}catch(e){}synth.speak(u)};
+$('vtest').onclick=()=>{if(useRec()){stop();player=new Audio(AUD+'c1-s1.mp3?v=3');player.playbackRate=VR.bn/0.9;player.play().catch(()=>{});return}const v=voice(lang);if(!synth||!v)return;stop();const u=new SpeechSynthesisUtterance(lang==='bn'?'আমি এই কণ্ঠে পড়ব। Data mining মানে ডেটা থেকে জ্ঞান বের করা।':'I will read in this voice. Data mining means finding knowledge in data.');u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];try{synth.cancel()}catch(e){}synth.speak(u)};
 $('play').onclick=()=>{if(playing){stop();return}playing=true;if(done){go(0,0,true);return}go(c,s,true)};
 const jump=n=>{if(!n)return;const p=playing;stop();if(p)playing=true;go(n[0],n[1],p)};
 $('next').onclick=()=>jump(step(1));$('prev').onclick=()=>jump(step(-1));
