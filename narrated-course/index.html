@@ -334,7 +334,7 @@ const VS={bn:LS.get('v_bn',''),en:LS.get('v_en','')},VR={bn:+LS.get('r_bn',.9),e
 const isL=(v,l)=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l);
 const score=v=>(/natural|neural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
 const langVoices=l=>voices.filter(v=>isL(v,l)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
-const AUD=(/github\.io$/.test(location.hostname)?'':'https://abduzzami.github.io/Data-Mining-Advanced/narrated-course/')+'audio/bn/';
+const AUD='audio/bn/';
 const useRec=()=>lang==='bn'&&(VS.bn==='__rec'||!VS.bn);let player=null;
 const voice=l=>{const all=langVoices(l);if(VS[l]&&VS[l]!=='__rec'){const f=voices.find(v=>v.voiceURI===VS[l]||v.name===VS[l]);if(f)return f}return all[0]};
 function fillVoices(){const sel=$('vsel');if(!sel)return;const mine=langVoices(lang),others=voices.filter(v=>!isL(v,lang)).sort((a,b)=>a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)),cur=voice(lang);
