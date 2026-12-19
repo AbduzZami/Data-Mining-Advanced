@@ -22,6 +22,7 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .flowln{stroke-dasharray:6 6;animation:dash 1s linear infinite}
 .cc{transition:fill .4s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.home{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600;font-size:15px}.home:hover{background:rgba(255,255,255,.26)}
 </style>
 </head>
 <body>
@@ -77,6 +78,7 @@ svg{display:block;width:100%;height:auto}
 </style>
 <section class="band hero">
  <div class="wrap">
+  <a class="home" id="home" href="../">← হোম / Home</a>
   <h1 id="title">Data Mining ও Warehousing: পুরো স্লাইড, ধাপে ধাপে</h1>
   <p class="meta" id="meta"></p>
   <div class="chips" id="chips"></div>
@@ -462,5 +464,6 @@ const start=d=>{if(d&&d.lang)lang=d.lang;if(Number.isInteger(d?.c)&&C[d.c])c=d.c
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<script>(function(){var h=document.getElementById('home');if(!/github\.io$/.test(location.hostname))h.href='https://abduzzami.github.io/Data-Mining-Advanced/';})();</script>
 </body>
 </html>
