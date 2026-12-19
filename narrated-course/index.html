@@ -23,6 +23,13 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .cc{transition:fill .4s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .home{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600;font-size:15px}.home:hover{background:rgba(255,255,255,.26)}
+.vctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;font-size:15px}
+.vctl label{display:flex;align-items:center;gap:6px;font-weight:600}
+.vctl select{min-height:40px;max-width:min(100%,340px);border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);padding:0 8px;font:inherit}
+.vctl select option{color:#000}
+.vctl input[type=range]{width:110px;accent-color:var(--green)}
+.vctl button{min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.vtip{font-size:13px;color:var(--soft);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -109,6 +116,13 @@ svg{display:block;width:100%;height:auto}
    <button id="next" aria-label="Next">›</button>
    <div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="true" lang="bn">বাংলা</button><button id="len" aria-pressed="false" lang="en">English</button></div>
   </div>
+  <div class="vctl" id="vctl">
+   <label><span id="vlab">কণ্ঠ</span> <select id="vsel" aria-label="Voice"></select></label>
+   <label><span id="rlab">গতি</span> <input type="range" id="vrate" min="0.6" max="1.4" step="0.05" aria-label="Speed"><span id="rval"></span></label>
+   <label><span id="plab">স্বর</span> <input type="range" id="vpitch" min="0.6" max="1.4" step="0.05" aria-label="Pitch"><span id="pval"></span></label>
+   <button id="vtest">🔊 <span id="tlab">শুনে দেখো</span></button>
+  </div>
+  <p class="vtip" id="vtip"></p>
   <div class="steps" id="steps"></div>
   <p class="note" id="note"></p>
  </div>
@@ -314,8 +328,20 @@ const bnd=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=i=>document.getElementById(i);
 let lang='bn',c=0,s=0,playing=false,tok=0,timer=null,voices=[],done=false,shown='';
 const synth=window.speechSynthesis||null;
-const lv=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};lv();if(synth)synth.onvoiceschanged=lv;
-const voice=l=>voices.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+const lv=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}if(typeof fillVoices==='function'&&window.__vready)fillVoices()};
+const LS={get(k,d){try{const v=localStorage.getItem('dmv_'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('dmv_'+k,v)}catch(e){}}};
+const VS={bn:LS.get('v_bn',''),en:LS.get('v_en','')},VR={bn:+LS.get('r_bn',.9),en:+LS.get('r_en',1)},VP={bn:+LS.get('p_bn',1),en:+LS.get('p_en',1)};
+const isL=(v,l)=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l);
+const score=v=>(/natural|neural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
+const langVoices=l=>voices.filter(v=>isL(v,l)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
+const voice=l=>{const all=langVoices(l);if(VS[l]){const f=voices.find(v=>v.voiceURI===VS[l]||v.name===VS[l]);if(f)return f}return all[0]};
+function fillVoices(){const sel=$('vsel');if(!sel)return;const mine=langVoices(lang),others=voices.filter(v=>!isL(v,lang)).sort((a,b)=>a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)),cur=voice(lang);
+ const op=v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${cur&&v.voiceURI===cur.voiceURI?' selected':''}>${v.name} (${v.lang})</option>`;
+ sel.innerHTML=(mine.length?`<optgroup label="${lang==='bn'?'বাংলা কণ্ঠ':'English voices'}">${mine.map(op).join('')}</optgroup>`:`<option value="">${lang==='bn'?'বাংলা কণ্ঠ পাওয়া যায়নি':'No English voice found'}</option>`)+(others.length?`<optgroup label="${lang==='bn'?'অন্য ভাষার কণ্ঠ':'Other languages'}">${others.map(op).join('')}</optgroup>`:'');
+ $('vrate').value=VR[lang];$('vpitch').value=VP[lang];$('rval').textContent=(+VR[lang]).toFixed(2)+'×';$('pval').textContent=(+VP[lang]).toFixed(2);
+ const B=lang==='bn';$('vlab').textContent=B?'কণ্ঠ':'Voice';$('rlab').textContent=B?'গতি':'Speed';$('plab').textContent=B?'স্বর':'Pitch';$('tlab').textContent=B?'শুনে দেখো':'Test';
+ $('vtip').textContent=B?`এই ডিভাইসে ${mine.length}টি বাংলা কণ্ঠ আছে। সবচেয়ে স্বাভাবিক বাংলা কণ্ঠের জন্য Microsoft Edge ব্রাউজারে খোলো ("Online (Natural)" কণ্ঠ, যেমন Nabanita, Tanishaa, Bashkar, Pradeep)। Chrome-এ "Google বাংলা", Android-এ Settings → Text-to-speech → Google-এ বাংলা ভয়েস ডাউনলোড করো।`:`This device has ${mine.length} English voice(s). "Natural" or "Online" voices (Microsoft Edge) usually sound best.`}
+window.__vready=1;lv();if(synth)synth.onvoiceschanged=lv;
 const sub=n=>n[lang];
 function flowH(v){const lay=v.type==='col'?'flow col':'flow';const ar=v.type==='col'?'↑':'→';
  return`<div class="${lay}">`+v.n.map((n,k)=>(k?`<span class="ar">${ar}</span>`:'')+`<div class="n" data-k="${n.id}"><b>${n.b}</b><small>${sub(n)}</small></div>`).join('')+'</div>'}
@@ -435,7 +461,7 @@ function draw(){
  $('cap').textContent=sc[lang];$('cap').lang=lang;
  renderVis();ui();
 }
-function ui(){const u=U[lang];document.documentElement.lang=lang;
+function ui(){const u=U[lang];document.documentElement.lang=lang;if(ui.l!==lang){ui.l=lang;fillVoices()}
  $('lbn').setAttribute('aria-pressed',lang==='bn');$('len').setAttribute('aria-pressed',lang==='en');
  $('play').textContent=playing?u.pause:(done?u.again:u.play)}
 function stop(){playing=false;tok++;clearTimeout(timer);try{synth&&synth.cancel()}catch(e){}ui()}
@@ -444,7 +470,7 @@ function speak(txt,my,end){
  if(!synth||!v){timer=setTimeout(()=>my===tok&&end(),Math.max(4500,txt.length*(lang==='bn'?75:60)));return}
  try{synth.cancel()}catch(e){}
  const parts=txt.split(/(?<=[.!?।])\s+/).filter(Boolean);
- parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.voice=v;u.lang=v.lang;u.rate=lang==='bn'?.95:1;
+ parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];
   if(k===parts.length-1){u.onend=()=>{if(my===tok)timer=setTimeout(()=>my===tok&&end(),700)};u.onerror=u.onend}
   synth.speak(u)});
 }
@@ -452,6 +478,10 @@ function step(d){let nc=c,ns=s+d;if(ns>=C[nc].sc.length){nc++;ns=0}if(ns<0){nc--
  if(nc<0)return[0,0];if(nc>=C.length)return null;return[nc,ns]}
 function go(nc,ns,auto){c=nc;s=ns;done=false;draw();if(!auto)return;const my=++tok;
  speak(C[c].sc[s][lang],my,()=>{const n=step(1);if(n)go(n[0],n[1],true);else{playing=false;done=true;ui()}})}
+$('vsel').onchange=e=>{VS[lang]=e.target.value;LS.set('v_'+lang,e.target.value)};
+$('vrate').oninput=e=>{VR[lang]=+e.target.value;LS.set('r_'+lang,e.target.value);$('rval').textContent=(+e.target.value).toFixed(2)+'×'};
+$('vpitch').oninput=e=>{VP[lang]=+e.target.value;LS.set('p_'+lang,e.target.value);$('pval').textContent=(+e.target.value).toFixed(2)};
+$('vtest').onclick=()=>{const v=voice(lang);if(!synth||!v)return;stop();const u=new SpeechSynthesisUtterance(lang==='bn'?'আমি এই কণ্ঠে পড়ব। Data mining মানে ডেটা থেকে জ্ঞান বের করা।':'I will read in this voice. Data mining means finding knowledge in data.');u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];try{synth.cancel()}catch(e){}synth.speak(u)};
 $('play').onclick=()=>{if(playing){stop();return}playing=true;if(done){go(0,0,true);return}go(c,s,true)};
 const jump=n=>{if(!n)return;const p=playing;stop();if(p)playing=true;go(n[0],n[1],p)};
 $('next').onclick=()=>jump(step(1));$('prev').onclick=()=>jump(step(-1));
