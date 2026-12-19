@@ -357,14 +357,14 @@ const isL=(v,l)=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l);
 const score=v=>(/natural|neural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
 const langVoices=l=>voices.filter(v=>isL(v,l)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
 const AUD='audio/bn/';
-const useRec=()=>lang==='bn'&&(VS.bn==='__rec'||!VS.bn);let player=null;
+const useRec=()=>lang==='bn';let player=null;
 const voice=l=>{const all=langVoices(l);if(VS[l]&&VS[l]!=='__rec'){const f=voices.find(v=>v.voiceURI===VS[l]||v.name===VS[l]);if(f)return f}return all[0]};
 function fillVoices(){const sel=$('vsel');if(!sel)return;const mine=langVoices(lang),others=voices.filter(v=>!isL(v,lang)).sort((a,b)=>a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)),cur=voice(lang);
  const op=v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${cur&&v.voiceURI===cur.voiceURI&&!(lang==='bn'&&useRec())?' selected':''}>${v.name} (${v.lang})</option>`;
- sel.innerHTML=(lang==='bn'?`<option value="__rec"${VS.bn==='__rec'||!VS.bn?' selected':''}>★ রেকর্ড করা প্রাকৃতিক কণ্ঠ (Microsoft Neural)</option>`:'')+(mine.length?`<optgroup label="${lang==='bn'?'বাংলা কণ্ঠ':'English voices'}">${mine.map(op).join('')}</optgroup>`:`<option value="">${lang==='bn'?'বাংলা কণ্ঠ পাওয়া যায়নি':'No English voice found'}</option>`)+(others.length?`<optgroup label="${lang==='bn'?'অন্য ভাষার কণ্ঠ':'Other languages'}">${others.map(op).join('')}</optgroup>`:'');
- $('vrate').value=VR[lang];$('vpitch').value=VP[lang];$('rval').textContent=(+VR[lang]).toFixed(2)+'×';$('pval').textContent=(+VP[lang]).toFixed(2);
+ if(lang==='bn'){sel.innerHTML='<option>Microsoft Nabanita (বাংলা, রেকর্ড করা)</option>';sel.disabled=true}else{sel.disabled=false;sel.innerHTML=(mine.length?`<optgroup label="${lang==='bn'?'বাংলা কণ্ঠ':'English voices'}">${mine.map(op).join('')}</optgroup>`:`<option value="">${lang==='bn'?'বাংলা কণ্ঠ পাওয়া যায়নি':'No English voice found'}</option>`)+'';}
+ $('vpitch').parentNode.style.display=lang==='bn'?'none':'';$('vrate').value=VR[lang];$('vpitch').value=VP[lang];$('rval').textContent=(+VR[lang]).toFixed(2)+'×';$('pval').textContent=(+VP[lang]).toFixed(2);
  const B=lang==='bn';$('vlab').textContent=B?'কণ্ঠ':'Voice';$('rlab').textContent=B?'গতি':'Speed';$('plab').textContent=B?'স্বর':'Pitch';$('tlab').textContent=B?'শুনে দেখো':'Test';
- $('vtip').textContent=B?`এই ডিভাইসে ${mine.length}টি বাংলা কণ্ঠ আছে। সবচেয়ে স্বাভাবিক বাংলা কণ্ঠের জন্য Microsoft Edge ব্রাউজারে খোলো ("Online (Natural)" কণ্ঠ, যেমন Nabanita, Tanishaa, Bashkar, Pradeep)। Chrome-এ "Google বাংলা", Android-এ Settings → Text-to-speech → Google-এ বাংলা ভয়েস ডাউনলোড করো।`:`This device has ${mine.length} English voice(s). "Natural" or "Online" voices (Microsoft Edge) usually sound best.`}
+ $('vtip').textContent=B?'বাংলা: Microsoft Nabanita-র রেকর্ড করা প্রাকৃতিক কণ্ঠ, সব ব্রাউজারে একই রকম।':`English: ${mine.length} voice(s) on this device. "Google", "Natural" or "Online" voices usually sound best.`}
 window.__vready=1;lv();if(synth)synth.onvoiceschanged=lv;
 const sub=n=>n[lang];
 function flowH(v){const lay=v.type==='col'?'flow col':'flow';const ar=v.type==='col'?'↑':'→';
