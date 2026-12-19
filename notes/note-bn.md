@@ -12,7 +12,7 @@ Data Mining মানে বিশাল ডেটা থেকে এমন প
 
 ### ১.১ কোর্সের উপকরণ (স্লাইড ১–২)
 
-কোর্স: CSE 6310, শিক্ষক Julia Rahman। মূল বই: *Data Mining: Concepts and Techniques* — Jiawei Han, Micheline Kamber, Jian Pei। সাথে স্লাইড ও ইন্টারনেট রিসোর্স।
+কোর্স: CSE 6310, শিক্ষক ড. জুলিয়া রহমান, প্রফেসর, সিএসই বিভাগ, রুয়েট। মূল বই: *Data Mining: Concepts and Techniques* — Jiawei Han, Micheline Kamber, Jian Pei। সাথে স্লাইড ও ইন্টারনেট রিসোর্স।
 
 ### ১.২ ডেটা সর্বত্র এবং কোথা থেকে আসে (স্লাইড ৪–৫)
 

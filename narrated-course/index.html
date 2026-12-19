@@ -113,6 +113,7 @@ svg{display:block;width:100%;height:auto}
  <div class="wrap">
   <a class="home" id="home" href="../">← হোম / Home</a>
   <h1 id="title">Data Mining ও Warehousing: পুরো স্লাইড, ধাপে ধাপে</h1>
+  <p class="credit" id="credit" style="margin:10px 0 4px;font-size:15px;opacity:.9"></p>
   <p class="meta" id="meta"></p>
   <div class="chips" id="chips"></div>
   <div class="stage"><h2 id="chH"></h2><div id="vis"></div><div class="vnote" id="vnote"></div></div>
@@ -523,7 +524,7 @@ function draw(){
  $('cap').textContent=sc[lang];$('cap').lang=lang;
  renderVis();ui();
 }
-function ui(){const u=U[lang];document.documentElement.lang=lang;if(ui.l!==lang){ui.l=lang;fillVoices()}
+function ui(){const u=U[lang];document.documentElement.lang=lang;$('credit').textContent=lang==='bn'?'কৃতজ্ঞতা: ড. জুলিয়া রহমান, প্রফেসর, কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ, রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়':'Courtesy: Dr. Julia Rahman, Professor, Department of Computer Science and Engineering, Rajshahi University of Engineering and Technology';if(ui.l!==lang){ui.l=lang;fillVoices()}
  $('lbn').setAttribute('aria-pressed',lang==='bn');$('len').setAttribute('aria-pressed',lang==='en');
  $('play').textContent=playing?u.pause:(done?u.again:u.play)}
 function stop(){playing=false;tok++;clearTimeout(timer);try{player&&player.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}ui()}

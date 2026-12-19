@@ -12,7 +12,7 @@ Data mining means finding patterns in large amounts of data that nobody knew bef
 
 ### 1.1 Course materials (slides 1–2)
 
-Course: CSE 6310, teacher Julia Rahman. Main textbook: *Data Mining: Concepts and Techniques* by Jiawei Han, Micheline Kamber and Jian Pei, along with the slides and online resources.
+Course: CSE 6310, teacher Dr. Julia Rahman, Professor, Department of CSE, RUET. Main textbook: *Data Mining: Concepts and Techniques* by Jiawei Han, Micheline Kamber and Jian Pei, along with the slides and online resources.
 
 ### 1.2 Data is everywhere, and where it comes from (slides 4–5)
 
