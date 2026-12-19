@@ -334,10 +334,12 @@ const VS={bn:LS.get('v_bn',''),en:LS.get('v_en','')},VR={bn:+LS.get('r_bn',.9),e
 const isL=(v,l)=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l);
 const score=v=>(/natural|neural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
 const langVoices=l=>voices.filter(v=>isL(v,l)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
-const voice=l=>{const all=langVoices(l);if(VS[l]){const f=voices.find(v=>v.voiceURI===VS[l]||v.name===VS[l]);if(f)return f}return all[0]};
+const AUD=(/github\.io$/.test(location.hostname)?'':'https://abduzzami.github.io/Data-Mining-Advanced/narrated-course/')+'audio/bn/';
+const useRec=()=>lang==='bn'&&(VS.bn==='__rec'||!VS.bn);let player=null;
+const voice=l=>{const all=langVoices(l);if(VS[l]&&VS[l]!=='__rec'){const f=voices.find(v=>v.voiceURI===VS[l]||v.name===VS[l]);if(f)return f}return all[0]};
 function fillVoices(){const sel=$('vsel');if(!sel)return;const mine=langVoices(lang),others=voices.filter(v=>!isL(v,lang)).sort((a,b)=>a.lang.localeCompare(b.lang)||a.name.localeCompare(b.name)),cur=voice(lang);
- const op=v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${cur&&v.voiceURI===cur.voiceURI?' selected':''}>${v.name} (${v.lang})</option>`;
- sel.innerHTML=(mine.length?`<optgroup label="${lang==='bn'?'বাংলা কণ্ঠ':'English voices'}">${mine.map(op).join('')}</optgroup>`:`<option value="">${lang==='bn'?'বাংলা কণ্ঠ পাওয়া যায়নি':'No English voice found'}</option>`)+(others.length?`<optgroup label="${lang==='bn'?'অন্য ভাষার কণ্ঠ':'Other languages'}">${others.map(op).join('')}</optgroup>`:'');
+ const op=v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${cur&&v.voiceURI===cur.voiceURI&&!(lang==='bn'&&useRec())?' selected':''}>${v.name} (${v.lang})</option>`;
+ sel.innerHTML=(lang==='bn'?`<option value="__rec"${VS.bn==='__rec'||!VS.bn?' selected':''}>★ রেকর্ড করা প্রাকৃতিক কণ্ঠ (Microsoft Neural)</option>`:'')+(mine.length?`<optgroup label="${lang==='bn'?'বাংলা কণ্ঠ':'English voices'}">${mine.map(op).join('')}</optgroup>`:`<option value="">${lang==='bn'?'বাংলা কণ্ঠ পাওয়া যায়নি':'No English voice found'}</option>`)+(others.length?`<optgroup label="${lang==='bn'?'অন্য ভাষার কণ্ঠ':'Other languages'}">${others.map(op).join('')}</optgroup>`:'');
  $('vrate').value=VR[lang];$('vpitch').value=VP[lang];$('rval').textContent=(+VR[lang]).toFixed(2)+'×';$('pval').textContent=(+VP[lang]).toFixed(2);
  const B=lang==='bn';$('vlab').textContent=B?'কণ্ঠ':'Voice';$('rlab').textContent=B?'গতি':'Speed';$('plab').textContent=B?'স্বর':'Pitch';$('tlab').textContent=B?'শুনে দেখো':'Test';
  $('vtip').textContent=B?`এই ডিভাইসে ${mine.length}টি বাংলা কণ্ঠ আছে। সবচেয়ে স্বাভাবিক বাংলা কণ্ঠের জন্য Microsoft Edge ব্রাউজারে খোলো ("Online (Natural)" কণ্ঠ, যেমন Nabanita, Tanishaa, Bashkar, Pradeep)। Chrome-এ "Google বাংলা", Android-এ Settings → Text-to-speech → Google-এ বাংলা ভয়েস ডাউনলোড করো।`:`This device has ${mine.length} English voice(s). "Natural" or "Online" voices (Microsoft Edge) usually sound best.`}
@@ -464,8 +466,12 @@ function draw(){
 function ui(){const u=U[lang];document.documentElement.lang=lang;if(ui.l!==lang){ui.l=lang;fillVoices()}
  $('lbn').setAttribute('aria-pressed',lang==='bn');$('len').setAttribute('aria-pressed',lang==='en');
  $('play').textContent=playing?u.pause:(done?u.again:u.play)}
-function stop(){playing=false;tok++;clearTimeout(timer);try{synth&&synth.cancel()}catch(e){}ui()}
+function stop(){playing=false;tok++;clearTimeout(timer);try{player&&player.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}ui()}
 function speak(txt,my,end){
+ if(useRec()&&!speak.noRec){try{if(player)player.pause()}catch(e){}player=new Audio(AUD+'c'+(c+1)+'-s'+(s+1)+'.mp3');player.playbackRate=VR.bn/0.9;$('note').textContent='';
+  player.onended=()=>{if(my===tok)timer=setTimeout(()=>my===tok&&end(),600)};
+  player.onerror=()=>{speak.noRec=true;speak(txt,my,end);speak.noRec=false};
+  player.play().catch(()=>{if(my===tok){speak.noRec=true;speak(txt,my,end);speak.noRec=false}});return}
  const v=voice(lang);$('note').textContent=v?'':U[lang].nov;
  if(!synth||!v){timer=setTimeout(()=>my===tok&&end(),Math.max(4500,txt.length*(lang==='bn'?75:60)));return}
  try{synth.cancel()}catch(e){}
@@ -481,7 +487,7 @@ function go(nc,ns,auto){c=nc;s=ns;done=false;draw();if(!auto)return;const my=++t
 $('vsel').onchange=e=>{VS[lang]=e.target.value;LS.set('v_'+lang,e.target.value)};
 $('vrate').oninput=e=>{VR[lang]=+e.target.value;LS.set('r_'+lang,e.target.value);$('rval').textContent=(+e.target.value).toFixed(2)+'×'};
 $('vpitch').oninput=e=>{VP[lang]=+e.target.value;LS.set('p_'+lang,e.target.value);$('pval').textContent=(+e.target.value).toFixed(2)};
-$('vtest').onclick=()=>{const v=voice(lang);if(!synth||!v)return;stop();const u=new SpeechSynthesisUtterance(lang==='bn'?'আমি এই কণ্ঠে পড়ব। Data mining মানে ডেটা থেকে জ্ঞান বের করা।':'I will read in this voice. Data mining means finding knowledge in data.');u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];try{synth.cancel()}catch(e){}synth.speak(u)};
+$('vtest').onclick=()=>{if(useRec()){stop();player=new Audio(AUD+'c1-s1.mp3');player.playbackRate=VR.bn/0.9;player.play().catch(()=>{});return}const v=voice(lang);if(!synth||!v)return;stop();const u=new SpeechSynthesisUtterance(lang==='bn'?'আমি এই কণ্ঠে পড়ব। Data mining মানে ডেটা থেকে জ্ঞান বের করা।':'I will read in this voice. Data mining means finding knowledge in data.');u.voice=v;u.lang=v.lang;u.rate=VR[lang];u.pitch=VP[lang];try{synth.cancel()}catch(e){}synth.speak(u)};
 $('play').onclick=()=>{if(playing){stop();return}playing=true;if(done){go(0,0,true);return}go(c,s,true)};
 const jump=n=>{if(!n)return;const p=playing;stop();if(p)playing=true;go(n[0],n[1],p)};
 $('next').onclick=()=>jump(step(1));$('prev').onclick=()=>jump(step(-1));
