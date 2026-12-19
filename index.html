@@ -5,27 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Mining study materials</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bdb2);--rule:light-dark(#d5e6dc,#1f3a2c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4a4f57,#a9bdb2);--rule:light-dark(#d5e6dc,#1f3a2c);--bar:light-dark(rgba(255,255,255,.92),rgba(7,19,13,.92));--green:#00a862}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif}
-header{background:#00a862;color:#fff;padding:48px max(5vw,16px) 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif;padding-top:56px}
+#tbar{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;gap:10px;padding:0 max(3vw,10px);background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+#tbar a.home{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid var(--green)}
+#tbsel{flex:1;min-width:0;max-width:520px;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-left:auto}
+.lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff}
+header.hero{background:var(--green);color:#fff;padding:48px max(5vw,16px) 40px}
 h1{font:700 clamp(30px,5vw,46px)/1.05 "Space Grotesk",sans-serif;margin:0 0 8px}
-header p{margin:0;opacity:.92}
+header.hero p{margin:0;opacity:.92}
 main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px) 48px}
 a.card{display:block;padding:20px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
-a.card b{display:block;font:700 22px/1.2 "Space Grotesk",sans-serif;color:#00a862}
+a.card b{display:block;font:700 22px/1.2 "Space Grotesk",sans-serif;color:var(--green)}
 a.card span{color:var(--soft)}
 a.card:hover b,a.card:focus-visible b{text-decoration:underline}
 </style>
 </head>
 <body>
-<header>
+<nav id="tbar">
+<a class="home" href="./" title="Home">⌂ <span data-en="Home" data-bn="হোম">Home</span></a>
+<select id="tbsel" aria-label="Topic">
+<option value="" data-en="Choose a topic…" data-bn="একটি বিষয় বেছে নাও…">Choose a topic…</option>
+<option value="narrated-course/" data-en="▶ Narrated course" data-bn="▶ ভয়েসসহ কোর্স">▶ Narrated course</option>
+<optgroup label="Note"><option value="notes/#ch-0" data-bn="কীভাবে পড়বে" data-en="How to read this note">How to read this note</option><option value="notes/#ch-1" data-bn="অধ্যায় ১: ডেটা মাইনিং পরিচিতি (স্লাইড ১–১৬)" data-en="Chapter 1: Introduction to Data Mining (slides 1–16)">Chapter 1: Introduction to Data Mining (slides 1–16)</option><option value="notes/#ch-2" data-bn="অধ্যায় ২: KDD প্রক্রিয়া (স্লাইড ১৭–২০)" data-en="Chapter 2: The KDD process (slides 17–20)">Chapter 2: The KDD process (slides 17–20)</option><option value="notes/#ch-3" data-bn="অধ্যায় ৩: Predictive বনাম Descriptive, Regression (স্লাইড ২১–২৫)" data-en="Chapter 3: Predictive vs Descriptive, Regression (slides 21–25)">Chapter 3: Predictive vs Descriptive, Regression (slides 21–25)</option><option value="notes/#ch-4" data-bn="অধ্যায় ৪: Classification (স্লাইড ২৬–২৯)" data-en="Chapter 4: Classification (slides 26–29)">Chapter 4: Classification (slides 26–29)</option><option value="notes/#ch-5" data-bn="অধ্যায় ৫: Collaborative Filtering ও Clustering (স্লাইড ৩০–৩৪)" data-en="Chapter 5: Collaborative Filtering and Clustering (slides 30–34)">Chapter 5: Collaborative Filtering and Clustering (slides 30–34)</option><option value="notes/#ch-6" data-bn="অধ্যায় ৬: Frequent Itemsets ও Association Rules (স্লাইড ৩৫–৩৭)" data-en="Chapter 6: Frequent Itemsets and Association Rules (slides 35–37)">Chapter 6: Frequent Itemsets and Association Rules (slides 35–37)</option><option value="notes/#ch-7" data-bn="অধ্যায় ৭: Evaluation, Confusion Matrix ও Challenges (স্লাইড ৩৮–৪১)" data-en="Chapter 7: Evaluation, Confusion Matrix and Challenges (slides 38–41)">Chapter 7: Evaluation, Confusion Matrix and Challenges (slides 38–41)</option><option value="notes/#ch-8" data-bn="অধ্যায় ৮: Data Warehouse ও এর চার বৈশিষ্ট্য (স্লাইড ৪২–৫০)" data-en="Chapter 8: The Data Warehouse and its Four Properties (slides 42–50)">Chapter 8: The Data Warehouse and its Four Properties (slides 42–50)</option><option value="notes/#ch-9" data-bn="অধ্যায় ৯: Architecture, Warehouse Models, ETL ও Metadata (স্লাইড ৫১–৫৭)" data-en="Chapter 9: Architecture, Warehouse Models, ETL and Metadata (slides 51–57)">Chapter 9: Architecture, Warehouse Models, ETL and Metadata (slides 51–57)</option><option value="notes/#ch-10" data-bn="অধ্যায় ১০: OLTP বনাম OLAP (স্লাইড ৫৮–৬৬)" data-en="Chapter 10: OLTP vs OLAP (slides 58–66)">Chapter 10: OLTP vs OLAP (slides 58–66)</option><option value="notes/#ch-11" data-bn="অধ্যায় ১১: Data Cube, OLAP Operations ও Measures (স্লাইড ৬৭–৮০)" data-en="Chapter 11: Data Cube, OLAP Operations and Measures (slides 67–80)">Chapter 11: Data Cube, OLAP Operations and Measures (slides 67–80)</option><option value="notes/#ch-12" data-bn="অধ্যায় ১২: Data Mining Primitives (স্লাইড ৮১–১০০)" data-en="Chapter 12: Data Mining Primitives (slides 81–100)">Chapter 12: Data Mining Primitives (slides 81–100)</option><option value="notes/#ch-13" data-bn="অধ্যায় ১৩: Data Mining Query Language — DMQL (স্লাইড ১০১–১০৮)" data-en="Chapter 13: Data Mining Query Language — DMQL (slides 101–108)">Chapter 13: Data Mining Query Language — DMQL (slides 101–108)</option><option value="notes/#ch-14" data-bn="অধ্যায় ১৪: Data Mining System Architecture (স্লাইড ১০৯–১১৭)" data-en="Chapter 14: Data Mining System Architecture (slides 109–117)">Chapter 14: Data Mining System Architecture (slides 109–117)</option><option value="notes/#ch-15" data-bn="অধ্যায় ১৫: Data Preprocessing কেন ও কী (Part 2: স্লাইড ১–১৪)" data-en="Chapter 15: Data Preprocessing, Why and What (Part 2: slides 1–14)">Chapter 15: Data Preprocessing, Why and What (Part 2: slides 1–14)</option><option value="notes/#ch-16" data-bn="অধ্যায় ১৬: Data Cleaning (Part 2: স্লাইড ১৫–২৫)" data-en="Chapter 16: Data Cleaning (Part 2: slides 15–25)">Chapter 16: Data Cleaning (Part 2: slides 15–25)</option><option value="notes/#ch-17" data-bn="অধ্যায় ১৭: Data Transformation ও Data Leakage (Part 2: স্লাইড ২৬–৩৪)" data-en="Chapter 17: Data Transformation and Data Leakage (Part 2: slides 26–34)">Chapter 17: Data Transformation and Data Leakage (Part 2: slides 26–34)</option><option value="notes/#ch-18" data-bn="অধ্যায় ১৮: Data Reduction (Part 2: স্লাইড ৩৫–৩৬)" data-en="Chapter 18: Data Reduction (Part 2: slides 35–36)">Chapter 18: Data Reduction (Part 2: slides 35–36)</option><option value="notes/#ch-19" data-bn="অধ্যায় ১৯: Classification-এর কাঠামো ও পদ্ধতি (Part 2: স্লাইড ৩৭–৪৭)" data-en="Chapter 19: The Classification Framework and Methods (Part 2: slides 37–47)">Chapter 19: The Classification Framework and Methods (Part 2: slides 37–47)</option><option value="notes/#ch-20" data-bn="অধ্যায় ২০: Support Vector Machine (১): Hyperplane, Margin ও Support Vector (Part 2: স্লাইড ৪৮–৬৭)" data-en="Chapter 20: Support Vector Machine (1): Hyperplane, Margin and Support Vectors (Part 2: slides 48–67)">Chapter 20: Support Vector Machine (1): Hyperplane, Margin and Support Vectors (Part 2: slides 48–67)</option><option value="notes/#ch-21" data-bn="অধ্যায় ২১: Support Vector Machine (২): Optimization, Lagrangian ও Dual (Part 2: স্লাইড ৬৮–৮৯)" data-en="Chapter 21: Support Vector Machine (2): Optimization, Lagrangian and Dual (Part 2: slides 68–89)">Chapter 21: Support Vector Machine (2): Optimization, Lagrangian and Dual (Part 2: slides 68–89)</option><option value="notes/#ch-22" data-bn="অধ্যায় ২২: Support Vector Machine (৩): Soft Margin ও Kernel (Part 2: স্লাইড ৯০–১০৯)" data-en="Chapter 22: Support Vector Machine (3): Soft Margin and Kernels (Part 2: slides 90–109)">Chapter 22: Support Vector Machine (3): Soft Margin and Kernels (Part 2: slides 90–109)</option><option value="notes/#ch-23" data-bn="অধ্যায় ২৩: Classifier-এর মূল্যায়ন (Part 2: স্লাইড ১১০–১১৫)" data-en="Chapter 23: Evaluating Classifiers (Part 2: slides 110–115)">Chapter 23: Evaluating Classifiers (Part 2: slides 110–115)</option><option value="notes/#ch-24" data-bn="দ্রুত রিভিশন ও সম্ভাব্য প্রশ্ন" data-en="Quick Revision and Likely Questions">Quick Revision and Likely Questions</option><option value="notes/#ch-25" data-bn="শব্দকোষ (Glossary)" data-en="Glossary">Glossary</option></optgroup>
+</select>
+<div class="lang" role="group" aria-label="Language"><button id="lbn" aria-pressed="false">বাংলা</button><button id="len" aria-pressed="true">English</button></div>
+</nav>
+<header class="hero">
  <h1>Data Mining and Warehousing</h1>
- <p>CSE 6310 · Part 1 &amp; Part 2 · study materials in Bangla and English</p>
+ <p data-en="CSE 6310 · Part 1 &amp; Part 2 · study materials in Bangla and English" data-bn="CSE 6310 · Part 1 ও Part 2 · বাংলা ও ইংরেজিতে পড়ার উপকরণ">CSE 6310 · Part 1 &amp; Part 2 · study materials in Bangla and English</p>
 </header>
 <main>
- <a class="card" href="narrated-course/"><b>Narrated course</b><span>23 animated chapters with Bangla / English voice-over and captions.</span></a>
- <a class="card" href="notes/"><b>বাংলা নোট</b><span>Full chapter-by-chapter Bangla notes with examples and exercise answers.</span></a>
+ <a class="card" href="narrated-course/"><b data-en="Narrated course" data-bn="ভয়েসসহ কোর্স">Narrated course</b><span data-en="23 animated chapters with Bangla / English voice-over and captions." data-bn="২৩টি অ্যানিমেটেড অধ্যায়, বাংলা / ইংরেজি ভয়েস ও ক্যাপশনসহ।">23 animated chapters with Bangla / English voice-over and captions.</span></a>
+ <a class="card" id="notecard" href="notes/"><b>Note</b><span data-en="Full chapter-by-chapter notes in English and Bangla, with examples and exercise answers." data-bn="অধ্যায় ধরে পূর্ণ নোট, ইংরেজি ও বাংলায়, উদাহরণ ও অনুশীলনের উত্তরসহ।">Full chapter-by-chapter notes in English and Bangla, with examples and exercise answers.</span></a>
 </main>
+<script>
+(function(){
+var sel=document.getElementById('tbsel'),lang='en';
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.getElementById('lbn').setAttribute('aria-pressed',l==='bn');document.getElementById('len').setAttribute('aria-pressed',l==='en');
+ document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[l]});
+ document.getElementById('notecard').href='notes/?lang='+l;put('dmNoteLang',l);}
+document.getElementById('lbn').onclick=function(){setLang('bn')};
+document.getElementById('len').onclick=function(){setLang('en')};
+sel.onchange=function(){var v=sel.value;if(!v)return;if(v.indexOf('notes/')===0)v=v.replace('notes/','notes/?lang='+lang);location.href=v};
+setLang(get('dmNoteLang')||'bn');
+})();
+</script>
 </body>
 </html>

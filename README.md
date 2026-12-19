@@ -4,8 +4,9 @@ Study materials for Part 1 (slides 1–117, chapters 1–14) and Part 2 (slides 
 
 | Folder | What it is |
 | --- | --- |
-| `notes/index.html` | Full Bangla notes as a web page, with all diagrams and formulas as images |
-| `notes/bangla-notes-part1.md` | The same notes in Markdown |
+| `notes/index.html` | The Note: full notes as a web page with a fixed top bar (home, topic picker, English/Bangla switch), all diagrams and formulas as images |
+| `notes/note-en.md` | The Note in English, Markdown |
+| `notes/note-bn.md` | The Note in Bangla, Markdown |
 | `notes/images/` | The 28 diagrams and 26 formula images used by the notes |
 | `narrated-course/index.html` | Animated walkthrough of all 23 chapters with Bangla / English voice-over and captions |
 
